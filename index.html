@@ -784,6 +784,32 @@
   .tv-waiting{text-align:center;padding:clamp(28px,6vw,64px) 20px}
   .identity-btn.mando{grid-column:1/-1;background:var(--red);color:#fff}
   .identity-btn.mando small{display:block;font-size:.85rem;font-weight:700;opacity:.9;margin-top:2px}
+  .sb-toggle{border:2px solid var(--line);border-radius:999px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.82rem;padding:5px 13px;min-height:40px;box-shadow:2px 2px 0 var(--shadow)}
+  .sb-toggle[aria-pressed="true"]{background:var(--red);color:#fff}
+  .scorebar .sb-label{flex-wrap:wrap}
+  .sb-sealed{font-family:"Lilita One","Archivo",sans-serif;font-size:1.3rem;line-height:1.15}
+  .sb-sealed small{font-family:"Archivo",sans-serif;font-size:.72rem;font-weight:700;color:var(--muted)}
+  /* En el mando de Miguel la clasificación se ve siempre, también
+     durante la ceremonia; la máscara solo tapa la pantalla compartida. */
+  body.remote-mode.ceremony-mask .scorebar{display:block}
+  /* ---------- Guion de Miguel (solo presentador) ---------- */
+  .script-panel{margin-bottom:22px;border-top:12px solid var(--red)}
+  .script-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .script-head h2{font-size:1.7rem;color:var(--ink);text-shadow:none;margin-right:auto}
+  .script-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .script-chip{border:2.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:800;padding:7px 15px;min-height:44px;box-shadow:3px 3px 0 var(--shadow)}
+  .script-chip[aria-current="true"]{background:var(--red);color:#fff}
+  .script-body{font-size:1.28rem;line-height:1.55}
+  .script-body p{margin:0 0 14px}
+  .script-body .say{font-weight:700}
+  .script-body .stage{color:var(--muted);font-style:italic;font-size:1.05rem}
+  .script-body .script-now{background:#ffe9bd;border:3px solid var(--line);border-radius:14px 5px 14px 5px;padding:12px 16px}
+  @media (max-width:560px){.script-body{font-size:1.18rem}}
+  @media (max-width:640px){
+    .scorebar .stars8{display:none}
+    .sb-toggle{font-size:.76rem;padding:4px 10px;min-height:38px}
+    .sb-chip .sb-top{font-size:.68rem}
+  }
 </style>
 </head>
 <body>
@@ -798,12 +824,12 @@
     <div class="role-grid">
       <div class="role-card role-tv">
         <h3>📺 Pantalla de tele</h3>
-        <p>Para proyectar en grande. Crea la sala, enseña el código y el QR, y muestra la portada, la prueba en curso, la clasificación y la ceremonia. Sin botones de control y sin ningún secreto.</p>
+        <p>Para proyectar en grande. Crea la sala, enseña el código y el QR, y muestra la portada, la prueba en curso y la ceremonia. La clasificación en directo va sellada: solo la ve Miguel en su mando y aquí se revela en la ceremonia final. Sin botones de control y sin ningún secreto.</p>
         <button class="btn btn-primary" id="role-tv-btn">Soy la tele · crear la sala</button>
       </div>
       <div class="role-card role-all">
         <h3>🎤 Presentador todo-en-uno</h3>
-        <p>Una sola pantalla con controles, como hasta ahora: Miguel presenta y controla desde aquí, y los concursantes se unen a su sala desde el móvil. Úsalo si no hay tele o si algo falla.</p>
+        <p>Una sola pantalla con controles, como hasta ahora: Miguel presenta y controla desde aquí, y los concursantes se unen a su sala desde el móvil. La clasificación va oculta por defecto y Miguel puede mostrarla u ocultarla con un interruptor. Úsalo si no hay tele o si algo falla.</p>
         <button class="btn" id="role-all-btn">Presentador con controles</button>
       </div>
     </div>
@@ -819,7 +845,7 @@
       <div class="role-grid" style="margin-top:16px">
         <div class="role-card role-remote" style="box-shadow:none">
           <h3>🎛️ Mando de Miguel</h3>
-          <p>Todos los controles en tu móvil: fases, Wrapped, la urna de Clara, el estribillo, la canción secreta, el modo guion y la ceremonia. Solo puede haber un mando activo y hace falta la clave que enseña la tele solo para ti.</p>
+          <p>Todos los controles en tu móvil: fases, Wrapped, la urna de Clara, el estribillo, la canción secreta, el modo guion, la ceremonia y la clasificación en directo, que solo ves tú. Solo puede haber un mando activo y hace falta la clave que enseña la tele solo para ti.</p>
           <div class="field" style="margin-top:14px">
             <label for="gate-remote-key">Clave del mando (la enseña la tele)</label>
             <input type="text" id="gate-remote-key" placeholder="Ej.: 7KQ2XM" maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:.14em;font-weight:800">
@@ -837,8 +863,8 @@
     </div>
   </section>
 
-  <div class="scorebar" id="scorebar-wrap" aria-label="Clasificación en directo" hidden>
-    <p class="sb-label"><span>Clasificación en directo · sobre 100</span><span class="stars8" aria-hidden="true">★★★★★★★★</span></p>
+  <div class="scorebar" id="scorebar-wrap" aria-label="Clasificación del concurso" hidden>
+    <p class="sb-label"><span id="sb-label-text">Sellada · solo Miguel</span><span class="stars8" aria-hidden="true">★★★★★★★★</span><button type="button" class="sb-toggle" id="sb-toggle" aria-pressed="false" hidden>🔒 Mostrar clasificación · solo Miguel</button></p>
     <div class="sb-grid" id="scorebar"></div>
   </div>
 
@@ -894,6 +920,20 @@
   </main>
 
   <main id="presenter-main" hidden>
+    <!-- ============ GUION DE MIGUEL (solo presentador) ============ -->
+    <section class="card script-panel" id="script-panel" aria-label="Guion de Miguel">
+      <div class="script-head">
+        <h2>🎙️ Guion de Miguel</h2>
+        <span class="badge-nopremium">Solo para ti</span>
+        <button type="button" class="btn btn-coral" id="script-toggle" aria-expanded="false">Mostrar guion</button>
+      </div>
+      <div id="script-content" hidden>
+        <nav class="script-nav" id="script-nav" aria-label="Secciones del guion"></nav>
+        <div class="script-body" id="script-body"></div>
+        <p class="stage" style="color:var(--muted);font-style:italic">En todo-en-uno, oculta el guion antes de compartir o proyectar esta pantalla. En tu mando, nadie más lo ve.</p>
+      </div>
+    </section>
+
     <!-- ============ INICIO ============ -->
     <section class="screen" id="screen-inicio">
       <div class="hero">
@@ -1024,7 +1064,7 @@
       </div>
 
       <h2 id="pruebas">Las cinco pruebas</h2>
-      <p class="muted" style="margin-top:8px;max-width:62ch">Ponderación de quant serio para un concurso nada serio. Cada prueba vale un porcentaje de la nota final y la clasificación de arriba se actualiza en directo.</p>
+      <p class="muted" style="margin-top:8px;max-width:62ch">Ponderación de quant serio para un concurso nada serio. Cada prueba vale un porcentaje de la nota final. La clasificación va sellada durante las pruebas: solo la ve Miguel y se revela en la ceremonia final.</p>
       <div class="weights">
         <div class="weight-card">
           <div class="pct" style="color:#0a5f96">20%</div>
@@ -1035,7 +1075,7 @@
         <div class="weight-card">
           <div class="pct" style="color:var(--coral)">30%</div>
           <h3>Quiz Quevedo</h3>
-          <p>Tres preguntas por aspirante, cada ronda más jodida y con más puntos: fácil, media y nivel enfermo. Fallar resta 3 y quedarse en blanco, 1.</p>
+          <p>Cuatro preguntas por aspirante en 4 niveles cada vez más jodidos y con más puntos: difícil, muy jodida, nivel enfermo y nivel imposible. Nada de preguntas de relleno: créditos, fechas, fondos, mensajes de voz y era El Baifo. Fallar resta 3 y quedarse en blanco, 1.</p>
           <div class="weight-bar"><i style="width:30%;background:var(--coral)"></i></div>
         </div>
         <div class="weight-card">
@@ -1047,13 +1087,13 @@
         <div class="weight-card">
           <div class="pct" style="color:#0d7a43">15%</div>
           <h3>Adivina con emojis</h3>
-          <p>Seis pistas indirectas, de menos a más jodidas y cada vez con más puntos en juego. Pulsar y fallar el título resta 1 y te bloquea en esa pista.</p>
+          <p>Seis pistas indirectas repartidas en 4 niveles de dificultad, cada vez con más puntos en juego. Pulsar y fallar el título resta 1 y te bloquea en esa pista.</p>
           <div class="weight-bar"><i style="width:15%;background:#17a05a"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#d95d04">15%</div>
           <h3>Adivina por el sonido</h3>
-          <p>Seis canciones cada vez menos evidentes, con fragmentos más cortos y lejos del estribillo en los niveles altos. Gritar un título equivocado resta 1 y te bloquea en esa canción.</p>
+          <p>Seis canciones repartidas en 4 niveles de dificultad, cada vez menos evidentes, con fragmentos más cortos y lejos del estribillo en los niveles altos. Gritar un título equivocado resta 1 y te bloquea en esa canción.</p>
           <div class="weight-bar"><i style="width:15%;background:#ff7a1a"></i></div>
         </div>
       </div>
@@ -1072,7 +1112,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 1 · 20 puntos</span>
         <h2>Spotify Wrapped</h2>
-        <p>Que cada aspirante enseñe su captura y metemos aquí sus datos. Los puntos se calculan solos, en directo. Clara no tiene Spotify Premium y no hay captura: su puesto lo decide el tribunal.</p>
+        <p>Que cada aspirante enseñe su captura y metemos aquí sus datos. Los puntos se calculan solos y quedan sellados: solo los ve Miguel hasta la ceremonia final. Clara no tiene Spotify Premium y no hay captura: su puesto lo decide el tribunal.</p>
       </div>
       <div class="formula">
         <strong>La fórmula (transparencia total):</strong>
@@ -1096,7 +1136,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 2 · 30 puntos</span>
         <h2>Quiz Quevedo</h2>
-        <p>Tres preguntas por aspirante y dificultad creciente con recompensa creciente: ronda fácil, 4 puntos + hasta 2 por velocidad; ronda media, 9 + hasta 1; nivel enfermo, 13,5 + hasta 0,5. Máximo por aspirante: 30. Ojo: <strong>respuesta incorrecta, −3 puntos</strong>; quedarse sin responder al acabarse el tiempo, <strong>−1</strong>. El total nunca baja de 0.</p>
+        <p>Cuatro preguntas por aspirante en 4 niveles de dificultad creciente con recompensa creciente: nivel 1 difícil, 2,5 puntos + hasta 1 por velocidad; nivel 2 muy jodida, 4,5 + hasta 1; nivel 3 enfermo, 7,5 + hasta 0,5; nivel 4 imposible, 12,5 + hasta 0,5. Detalles de discografía, colaboraciones, productores, fechas y letras poco obvias: quien no sea fan de verdad, a sufrir. Máximo por aspirante: 30. Ojo: <strong>respuesta incorrecta, −3 puntos</strong>; quedarse sin responder al acabarse el tiempo, <strong>−1</strong>. El total nunca baja de 0.</p>
       </div>
       <div class="card" id="quiz-card"></div>
       <div class="btn-row">
@@ -1124,7 +1164,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 4 · 15 puntos</span>
         <h2>Adivina con emojis</h2>
-        <p>Los cuatro a la vez. Seis pistas indirectas —versos, colaboraciones y títulos que no se ven venir— ordenadas de menor a mayor dificultad: el primer acierto vale de 1,5 a 3,5 puntos según la pista (2º acierto: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). Quien pulsa dice el título: si acierta, cobra según su orden de acierto; <strong>si falla, −1 punto y queda bloqueado en esa pista</strong> mientras los demás siguen. No pulsar no penaliza.</p>
+        <p>Los cuatro a la vez. Seis pistas indirectas —versos, colaboraciones y títulos que no se ven venir— repartidas en 4 niveles de dificultad: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4 (2º acierto: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). Quien pulsa dice el título: si acierta, cobra según su orden de acierto; <strong>si falla, −1 punto y queda bloqueado en esa pista</strong> mientras los demás siguen. No pulsar no penaliza.</p>
       </div>
       <div class="card" id="guess-card"></div>
       <div class="btn-row">
@@ -1138,7 +1178,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 5 · 15 puntos</span>
         <h2>Adivina por el sonido</h2>
-        <p>Seis canciones de menor a mayor dificultad y con más puntos en juego: el primer acierto vale de 1,5 a 3,5 según la canción (2º: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). La página le dice en secreto a Miguel qué poner y qué fragmento usar: en los niveles altos, solo 3 segundos de una estrofa, lejos del estribillo. Quien grita un título y falla: <strong>−1 punto y bloqueado en esa canción</strong>; los demás siguen. No decir nada no penaliza. Que nadie mire la pantalla de Miguel ni el Spotify.</p>
+        <p>Seis canciones repartidas en 4 niveles de dificultad y con más puntos en juego: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4 (2º: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). La página le dice en secreto a Miguel qué poner y qué fragmento usar: en los niveles altos, solo 3 segundos de una estrofa, lejos del estribillo. Quien grita un título y falla: <strong>−1 punto y bloqueado en esa canción</strong>; los demás siguen. No decir nada no penaliza. Que nadie mire la pantalla de Miguel ni el Spotify.</p>
       </div>
       <div class="card" id="sound-card"></div>
       <div class="btn-row">
@@ -1228,54 +1268,68 @@ function resetClaraVote() {
 }
 
 /* Dificultad creciente con recompensa creciente, máximos intactos:
-   quiz 30 (6 + 10 + 14), estribillo 20 (6 + 14), emojis 15 y
-   sonido 15 (primeros aciertos: 1,5+2+2,5+2,5+3+3,5).
+   quiz 30 en 4 niveles (3,5 + 5,5 + 8 + 13), estribillo 20 (6 + 14),
+   emojis 15 y sonido 15 en 4 niveles (primeros aciertos por pista:
+   1,5 + 2 + 2 + 2,5 + 3,5 + 3,5 = 15).
    Penalizaciones: quiz −3 si falla y −1 si no responde; emojis y
    sonido −1 si pulsa/grita y falla el título; estribillo −5 si
    Miguel marca «la ha liado». Wrapped y votación de Clara: sin
    penalización. El total de cada concursante nunca baja de 0. */
 var QUIZ_LEVELS = [
-  { label: "Nivel 1 · Fácil", base: 4, bonus: 2 },
-  { label: "Nivel 2 · Media", base: 9, bonus: 1 },
-  { label: "Nivel 3 · Nivel enfermo", base: 13.5, bonus: 0.5 }
+  { label: "Nivel 1 · Difícil", base: 2.5, bonus: 1 },
+  { label: "Nivel 2 · Muy jodida", base: 4.5, bonus: 1 },
+  { label: "Nivel 3 · Nivel enfermo", base: 7.5, bonus: 0.5 },
+  { label: "Nivel 4 · Nivel imposible", base: 12.5, bonus: 0.5 }
 ];
 var QUIZ = [
-  { q: "¿Quién firma con Quevedo la intro de «Donde quiero estar», «Speech Cruzzi»?",
-    opts: ["Cruz Cafuné", "La Pantera", "Bejo", "Abhir Hathi"],
-    fact: "Cruz Cafuné, compañero de escena canaria y del remix de «Cayó la noche»." },
-  { q: "En «Donde quiero estar», la canción «Dame» es con…",
-    opts: ["Omar Montes", "JC Reyes", "Myke Towers", "Cruz Cafuné"],
-    fact: "Con Omar Montes. Myke Towers está en «Playa del Inglés» y JC Reyes en «Muñeca»." },
-  { q: "¿Qué canción abre el álbum «Buenas noches»?",
-    opts: ["Kassandra", "Duro", "Iguales", "Gran Vía"],
-    fact: "«Kassandra» abre el disco; «Duro» fue el adelanto que marcó su vuelta." },
-  { q: "En «Buenas noches», ¿con quién canta Quevedo «Gran Vía»?",
-    opts: ["Aitana", "Sech", "Rels B", "Yung Beef"],
-    fact: "Con Aitana. «Gran Vía» es la cuarta canción de «Buenas noches» (2024)." },
-  { q: "«Muñeca», de «Donde quiero estar», es con…",
-    opts: ["JC Reyes", "Omar Montes", "Myke Towers", "Ovy on the Drums"],
-    fact: "Con JC Reyes. Ovy on the Drums firma «Sin señal»." },
-  { q: "En «El Baifo», «La Graciosa» la canta con el merenguero…",
-    opts: ["Elvis Crespo", "Tonny Tun Tun", "Los Gofiones", "Nueva Línea"],
-    fact: "Con Elvis Crespo. Tonny Tun Tun está en «Gáldar» y Los Gofiones cierran el disco." },
-  { q: "¿Con quién canta «Los días contados» en «Buenas noches»?",
-    opts: ["Rels B", "Sech", "De La Ghetto", "Pitbull"],
-    fact: "Con Rels B. Sech aparece en «Te fallé» y De La Ghetto en «Amaneció»." },
-  { q: "«La 125», de «Buenas noches», es una colaboración con…",
-    opts: ["Yung Beef", "La Pantera", "Pitbull", "Sin Nombre"],
-    fact: "Con Yung Beef. La Pantera está en «Halo» y Pitbull en «Mr. Moondial»." },
-  { q: "¿Qué tema de «El Baifo» junta a La Pantera, Lucho RK y Juseph?",
-    opts: ["Algo va a pasar", "Al golpito", "Gáldar", "2010YPICO"],
-    fact: "«Algo va a pasar». «Al golpito» es con Nueva Línea y «Gáldar» con Tonny Tun Tun." },
-  { q: "¿Qué canción de «Buenas noches» firma Quevedo con Sin Nombre?",
-    opts: ["14 febreros", "Halo", "La 125", "Te fallé"],
-    fact: "«14 febreros». «Halo» es con La Pantera y «Te fallé» con Sech." },
-  { q: "¿Qué canción cierra «El Baifo» junto a Los Gofiones?",
-    opts: ["Hijo del volcán", "Mi balcón", "Ni borracho", "La Graciosa"],
-    fact: "«Hijo del volcán», el cierre folclórico del disco, con Los Gofiones." },
-  { q: "En pleno parón de 2024 publicó en secreto, como Peter Lewis, la canción…",
-    opts: ["7", "Duro", "La última", "Ahora qué"],
-    fact: "«7», firmada por Peter Lewis: Pedro Luis en inglés. Salió el 7 de julio de 2024." }
+  { q: "Bajo el speech de Cruz Cafuné en la intro de «Donde quiero estar» suena de fondo otra canción del disco. ¿Cuál?",
+    opts: ["Ahora qué", "Yankee", "Vista al mar", "Ahora y siempre"],
+    fact: "«Ahora qué», la segunda pista. La intro de Cruzzi la deja sonando por debajo." },
+  { q: "«Columbia» (7 de julio de 2023) la produjeron…",
+    opts: ["Bluefire, KIDDO y Garabatto", "Linton, Gio y Bluefire", "Ovy on the Drums, KIDDO y Gio", "Garabatto, Zecca y Linton"],
+    fact: "Bluefire, KIDDO y Garabatto. La adelantó en el WiZink en mayo y la confirmó en La Velada el 1 de julio." },
+  { q: "¿Qué canción abre «Buenas noches» y salió como single de enfoque el mismo día que el álbum, el 22 de noviembre de 2024?",
+    opts: ["Kassandra", "Duro", "Iguales", "Buenas noches"],
+    fact: "«Kassandra». «Duro» había sido el adelanto de la vuelta, el 30 de octubre." },
+  { q: "En «El Baifo», la pista 6, con la Orquesta Nueva Línea, es…",
+    opts: ["Al golpito", "Gáldar", "Algo va a pasar", "La Graciosa"],
+    fact: "«Al golpito». Salió además como sencillo el 7 de julio de 2026." },
+  { q: "Garabatto coprodujo en «Donde quiero estar» «Dame» y «Cuéntale» —que iba a ser balada hasta que se filtró— y también…",
+    opts: ["Muñeca", "Wanda", "Lisboa", "Punto G"],
+    fact: "«Muñeca», con JC Reyes. «Wanda» la produjo Ovy on the Drums." },
+  { q: "Además del equipo habitual, ¿qué colectivo de productores firma «Duro», el tema de la vuelta tras el parón?",
+    opts: ["The Ozakis", "The Rudeboyz", "Los Legendarios", "Mambo Kingz"],
+    fact: "The Ozakis (con Frank King en los créditos), junto a Bluefire, Garabatto, Gio y KIDDO." },
+  { q: "«Amaneció», de «Buenas noches», junta a Quevedo con…",
+    opts: ["De La Rose y De La Ghetto", "Sech y Rels B", "Pitbull y Yung Beef", "La Pantera y Sin Nombre"],
+    fact: "De La Rose y De La Ghetto. Sech está en «Te fallé» y Rels B en «Los días contados»." },
+  { q: "¿Qué adelanto de «El Baifo» salió el 20 de marzo de 2026, con videoclip grabado en La Palma (Porís de la Candelaria, Cumbre Vieja)?",
+    opts: ["Scandic", "Ni borracho", "La Graciosa", "Al golpito"],
+    fact: "«Scandic», segundo single. «Ni borracho» había abierto la era el 13 de febrero." },
+  { q: "¿Quién masterizó «El Baifo» entero?",
+    opts: ["Colin Leonard", "Dale Becker", "Josh Gudwin", "Mosty"],
+    fact: "Colin Leonard. Josh Gudwin mezcló; Dale Becker había masterizado «Buenas noches»." },
+  { q: "¿En qué canción de «Buenas noches» se oye un mensaje de voz de despedida: «No fuiste tú quien cambió, soy yo la que cambié»?",
+    opts: ["Noemú", "El estribillo", "Qué asco de todo", "Shibatto"],
+    fact: "En «Noemú», la pista 12. Madrid a −1 y nadie contesta al otro lado." },
+  { q: "En pleno parón de 2024 publicó en secreto como Peter Lewis una canción. ¿Título y fecha?",
+    opts: ["«7», el 7 de julio de 2024", "«7», el 7 de diciembre de 2024", "«La última», el 1 de febrero de 2024", "«Duro», el 30 de octubre de 2024"],
+    fact: "«7», el 7 de julio de 2024. Peter Lewis es Pedro Luis en inglés; lo reveló meses después." },
+  { q: "¿Qué canción de «Buenas noches» no tiene estribillo porque, según la letra, prefirió imaginar la voz de ella cantándolo?",
+    opts: ["El estribillo", "Noemú", "Iguales", "Te fallé"],
+    fact: "«El estribillo»: «siempre quise sacar esta canción como sencillo, pero prefiero imaginar tu voz cantándola; por eso le quité el estribillo»." },
+  { q: "«Está en casa», la apertura de «El Baifo», la produjeron…",
+    opts: ["Garabatto y Kiddo", "Gio y BDP Music", "Pana YMB y BDP Music", "Bluefire y Gio"],
+    fact: "Garabatto y Kiddo, con mezcla de Josh Gudwin y mastering de Colin Leonard." },
+  { q: "En «Gran Vía», además del equipo de Quevedo, firman como autores los compositores habituales de Aitana…",
+    opts: ["Andrés Torres y Mauricio Rengifo", "C. Tangana y Alizzz", "Pablo López y Antonio Orozco", "Sebastián Yatra y Manuel Turizo"],
+    fact: "Andrés Torres y Mauricio Rengifo. En la producción también entró Zecca." },
+  { q: "«Buenas noches» salió el 22 de noviembre de 2024 con…",
+    opts: ["18 canciones", "14 canciones", "16 canciones", "20 canciones"],
+    fact: "18 canciones, de «Kassandra» a «Buenas noches». «El Baifo» tiene 14 y «Donde quiero estar», 16." },
+  { q: "La canción más larga de «El Baifo», con diferencia, es…",
+    opts: ["Hijo de volcán (5:48)", "Mi balcón (4:16)", "La Graciosa (4:17)", "Ni borracho (4:08)"],
+    fact: "«Hijo de volcán», el cierre con Los Gofiones: casi seis minutos." }
 ];
 var LYRICS_SONGS = [
   { title: "Kassandra", level: 1, max: 6 },
@@ -1295,18 +1349,18 @@ function racePointsFor(top) {
 var GUESS_CLUES = [
   { level: 1, top: 1.5, clue: "🛣️ 🌃 👩‍🎤", hint: "Una calle madrileña que no duerme, a dúo con Aitana.", answer: "Gran Vía" },
   { level: 2, top: 2, clue: "🔮 🇬🇷 👩", hint: "Profetisa griega a la que nadie creyó; se escribe con K.", answer: "Kassandra" },
-  { level: 3, top: 2.5, clue: "🚓 💙 🌃", hint: "Sirenas de madrugada en «Donde quiero estar».", answer: "Luces azules" },
-  { level: 4, top: 2.5, clue: "📆 💘 ×14", hint: "No es un San Valentín: son catorce, con Sin Nombre.", answer: "14 febreros" },
-  { level: 5, top: 3, clue: "⏳ 📆 💔", hint: "El tiempo se acaba, a dúo con Rels B.", answer: "Los días contados" },
-  { level: 6, top: 3.5, clue: "🌋 👶 🇮🇨 🎻", hint: "Cierre de «El Baifo» con Los Gofiones: raíces y lava.", answer: "Hijo del volcán" }
+  { level: 2, top: 2, clue: "🚓 💙 🌃", hint: "Sirenas de madrugada en «Donde quiero estar».", answer: "Luces azules" },
+  { level: 3, top: 2.5, clue: "📆 💘 ×14", hint: "No es un San Valentín: son catorce, con Sin Nombre.", answer: "14 febreros" },
+  { level: 4, top: 3.5, clue: "⏳ 📆 💔", hint: "El tiempo se acaba, a dúo con Rels B.", answer: "Los días contados" },
+  { level: 4, top: 3.5, clue: "🌋 👶 🇮🇨 🎻", hint: "Cierre de «El Baifo» con Los Gofiones: raíces y lava.", answer: "Hijo del volcán" }
 ];
 var SOUND_SONGS = [
   { level: 1, top: 1.5, title: "Gran Vía", search: "Gran Vía — Quevedo y Aitana", fragment: "Primeros 5 segundos, con la entrada reconocible." },
   { level: 2, top: 2, title: "Kassandra", search: "Kassandra — Quevedo", fragment: "Primeros 5 segundos de la apertura de «Buenas noches»." },
-  { level: 3, top: 2.5, title: "Wanda", search: "Wanda — Quevedo", fragment: "4 segundos de la intro, sin llegar al estribillo." },
-  { level: 4, top: 2.5, title: "La 125", search: "La 125 — Quevedo y Yung Beef", fragment: "4 segundos de una estrofa, lejos del estribillo." },
-  { level: 5, top: 3, title: "Shibatto", search: "Shibatto — Quevedo", fragment: "Solo 3 segundos de una estrofa, sin el título." },
-  { level: 6, top: 3.5, title: "Hijo del volcán", search: "Hijo del volcán — Quevedo y Los Gofiones", fragment: "Solo 3 segundos de un pasaje instrumental o de una estrofa, lejos del estribillo." }
+  { level: 2, top: 2, title: "Wanda", search: "Wanda — Quevedo", fragment: "4 segundos de la intro, sin llegar al estribillo." },
+  { level: 3, top: 2.5, title: "La 125", search: "La 125 — Quevedo y Yung Beef", fragment: "4 segundos de una estrofa, lejos del estribillo." },
+  { level: 4, top: 3.5, title: "Shibatto", search: "Shibatto — Quevedo", fragment: "Solo 3 segundos de una estrofa, sin el título." },
+  { level: 4, top: 3.5, title: "Hijo del volcán", search: "Hijo del volcán — Quevedo y Los Gofiones", fragment: "Solo 3 segundos de un pasaje instrumental o de una estrofa, lejos del estribillo." }
 ];
 
 /* ================= Estado ================= */
@@ -1346,6 +1400,10 @@ var remotePresence = { connected: [false, false, false, false], guests: 0 };
 var remoteNotice = "";
 var tvSnap = null;
 var tvStageSeen = -1;
+/* Clasificación sellada: en tele y móviles nunca se muestra durante
+   las pruebas. Solo la ve Miguel en su mando; en todo-en-uno puede
+   mostrarla con un interruptor (oculta por defecto). */
+var showLiveScores = false;
 var tvCountSeen = null;
 function guestCount() {
   if (remoteMode) return remotePresence.guests || 0;
@@ -1420,41 +1478,195 @@ function ranking() {
   return [0, 1, 2, 3].slice().sort(function (a, b) { return totalScore(b) - totalScore(a); });
 }
 
-/* ================= Clasificación en directo ================= */
-function renderScorebar() {
-  if (tvMode) {
-    var tvMasked = !!tvSnap && tvSnap.screen === "final" && tvSnap.final.stage < 8;
-    var tvScores = tvSnap ? tvSnap.scores : [0, 0, 0, 0];
-    var tvPens = tvSnap ? tvSnap.penalties : [0, 0, 0, 0];
-    var tvNames = tvSnap ? tvSnap.names : players.map(function (p) { return p.name; });
-    var tvOrder = tvMasked ? [0, 1, 2, 3]
-      : [0, 1, 2, 3].slice().sort(function (a, b) { return tvScores[b] - tvScores[a]; });
-    $("scorebar").innerHTML = tvOrder.map(function (i, pos) {
-      var pen = tvMasked ? 0 : (tvPens[i] || 0);
-      return '<div class="sb-chip">' +
-        '<div class="sb-top"><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span>' +
-        '<span class="sb-name">' + esc(tvNames[i] || "—") + '</span>' +
-        (tvMasked ? "" : '<span class="sb-rank">' + (pos + 1) + 'º</span>') + '</div>' +
-        '<div class="sb-score">' + (tvMasked ? "?" : fmt(tvScores[i] || 0)) + ' <small>pts</small></div>' +
-        (pen < 0 ? '<span class="sb-penalty">' + fmt(pen) + ' en fallos</span>' : "") + '</div>';
-    }).join("");
-    return;
-  }
-  var masked = typeof playerMode !== "undefined" && playerMode && remoteScores &&
-    remoteScores.some(function (v) { return v == null; });
-  var order = masked ? [0, 1, 2, 3] : ranking();
-  $("scorebar").innerHTML = order.map(function (i, pos) {
-    var score = masked ? "?" : fmt(totalScore(i));
-    var pen = masked ? 0 : totalPenalties(i);
+/* ================= Clasificación sellada =================
+   Tele y móviles de concursantes/tribunal: ni puntos ni posiciones
+   durante las pruebas (solo resultados inmediatos de cada acción).
+   La clasificación completa solo se ve en el mando de Miguel, en
+   todo-en-uno si Miguel la muestra con el interruptor, y para todos
+   cuando la ceremonia final ya la ha revelado del todo. */
+function classificationRevealed() {
+  return currentScreen === "final" && finalStage >= 8;
+}
+function scoresVisibleHere() {
+  return remoteMode || showLiveScores || classificationRevealed();
+}
+function scoreChips(order, names, scoreOf, penOf) {
+  return order.map(function (i, pos) {
+    var pen = penOf(i) || 0;
     return '<div class="sb-chip">' +
       '<div class="sb-top"><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span>' +
-      '<span class="sb-name">' + esc(players[i].name || "—") + '</span>' +
-      (masked ? "" : '<span class="sb-rank">' + (pos + 1) + 'º</span>') + '</div>' +
-      '<div class="sb-score">' + score + ' <small>pts</small></div>' +
+      '<span class="sb-name">' + esc(names[i] || "—") + '</span>' +
+      '<span class="sb-rank">' + (pos + 1) + 'º</span></div>' +
+      '<div class="sb-score">' + fmt(scoreOf(i) || 0) + ' <small>pts</small></div>' +
       (pen < 0 ? '<span class="sb-penalty">' + fmt(pen) + ' en fallos</span>' : "") + '</div>';
   }).join("");
+}
+function renderScorebar() {
+  var wrap = $("scorebar-wrap"), toggle = $("sb-toggle"), label = $("sb-label-text");
+  if (!wrap) return;
+  if (tvMode) {
+    var tvRevealed = !!(tvSnap && tvSnap.screen === "final" && tvSnap.final.stage >= 8);
+    wrap.hidden = !tvRevealed;
+    if (toggle) toggle.hidden = true;
+    if (!tvRevealed) { $("scorebar").innerHTML = ""; return; }
+    if (label) label.textContent = "Clasificación final";
+    var tvScores = tvSnap.scores || [0, 0, 0, 0];
+    var tvPens = tvSnap.penalties || [0, 0, 0, 0];
+    var tvOrder = [0, 1, 2, 3].slice().sort(function (a, b) { return (tvScores[b] || 0) - (tvScores[a] || 0); });
+    $("scorebar").innerHTML = scoreChips(tvOrder, tvSnap.names,
+      function (i) { return tvScores[i]; }, function (i) { return tvPens[i]; });
+    return;
+  }
+  if (typeof playerMode !== "undefined" && playerMode) {
+    var pRevealed = !!(remoteState && remoteState.screen === "final" &&
+      remoteState.final.stage >= 8 && myPlayer !== TRIBUNAL);
+    wrap.hidden = !pRevealed;
+    if (toggle) toggle.hidden = true;
+    if (!pRevealed) { $("scorebar").innerHTML = ""; return; }
+    if (label) label.textContent = "Clasificación final";
+    $("scorebar").innerHTML = scoreChips(ranking(),
+      players.map(function (p) { return p.name; }),
+      function (i) { return totalScore(i); },
+      function (i) { return totalPenalties(i); });
+    return;
+  }
+  /* Presentador: mando de Miguel (siempre visible) o todo-en-uno
+     (oculta por defecto, interruptor solo para Miguel). */
+  wrap.hidden = $("presenter-main").hidden;
+  if (toggle) {
+    toggle.hidden = remoteMode;
+    toggle.setAttribute("aria-pressed", showLiveScores ? "true" : "false");
+    toggle.textContent = showLiveScores
+      ? "👁️ Ocultar clasificación"
+      : "🔒 Mostrar clasificación · solo Miguel";
+  }
+  if (scoresVisibleHere()) {
+    if (label) label.textContent = classificationRevealed()
+      ? "Clasificación final"
+      : remoteMode ? "En directo · solo la ves tú"
+                   : "En directo · visible aquí";
+    $("scorebar").innerHTML = scoreChips(ranking(),
+      players.map(function (p) { return p.name; }),
+      function (i) { return totalScore(i); },
+      function (i) { return totalPenalties(i); });
+  } else {
+    if (label) label.textContent = "Sellada · solo Miguel";
+    $("scorebar").innerHTML = [0, 1, 2, 3].map(function (i) {
+      return '<div class="sb-chip">' +
+        '<div class="sb-top"><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span>' +
+        '<span class="sb-name">' + esc(players[i].name || "—") + '</span></div>' +
+        '<div class="sb-sealed">🔒 <small>sellada</small></div></div>';
+    }).join("");
+  }
   if (typeof scheduleBroadcast === "function") scheduleBroadcast();
 }
+
+
+/* ================= Guion de Miguel =================
+   Solo vive en la pantalla del presentador (mando o todo-en-uno):
+   nunca viaja a la tele ni a los móviles. Avanza con la fase en
+   curso y se puede navegar por secciones. */
+var scriptSection = "inicio";
+var scriptOpen = false;
+var SCRIPT_SECTIONS = [
+  { id: "inicio", label: "Bienvenida", html:
+    '<p class="stage">[Espera a que estén los cuatro dentro de la sala y la tele enseñe la portada. Lee despacio, como presentador de verdad.]</p>' +
+    '<p class="say">«Buenas noches. Bienvenidos a Operación Quédate.»</p>' +
+    '<p class="say">«Tenemos cuatro entradas para ver a Quevedo y somos cinco. Yo ya tengo mi plaza —las entradas las compré yo, que para eso es mi cumpleaños—, así que quedan tres plazas para cuatro aspirantes: Guti, Clara, Calvo y Franches. Uno de vosotros se queda fuera.»</p>' +
+    '<p class="say">«Cinco pruebas, cien puntos en juego. Spotify Wrapped, 20. Quiz, 30. Canta el estribillo, 20. Adivina con emojis, 15. Y adivina por el sonido, 15. Y ojo: fallar también resta, así que nada de disparar a lo loco.»</p>' +
+    '<p class="say">«La clasificación va sellada: solo la veo yo. Nadie sabrá cómo va hasta la ceremonia final, donde se anunciará plaza a plaza. El resto de la fiesta puede entrar como tribunal invitado, sin nombre, para una votación secreta que ya llegará.»</p>' +
+    '<p class="stage">[Pausa. Mira a los cuatro.]</p>' +
+    '<p class="say">«Que gane el más quevedista. Empezamos.»</p>' },
+  { id: "wrapped", label: "1 · Wrapped", html:
+    '<p class="stage">[Antes de meter datos. Que enseñen las capturas.]</p>' +
+    '<p class="say">«Primera prueba: Spotify Wrapped. Vale 20 puntos. Capturas sobre la mesa.»</p>' +
+    '<p class="say">«La fórmula, transparencia total: minutos escuchando a Quevedo, hasta 10 puntos, en proporción al que más minutos tenga. Puesto de Quevedo en vuestro top de artistas: número 1, cinco puntos; número 2, cuatro; número 3, tres; número 4, dos; número 5, uno; fuera del top 5, cero. Y si vuestra canción más escuchada es de Quevedo, cinco puntos más.»</p>' +
+    '<p class="say">«Clara no tiene Spotify Premium, así que no hay captura que valga. Clara: tienes 30 segundos para defender que eres la mayor fan de Quevedo. Cuando acabes, abro la urna.»</p>' +
+    '<p class="stage">[Cronometra la defensa. Al terminar, abre la votación.]</p>' +
+    '<p class="say">«Urna abierta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil, todos valen igual y es secreto de verdad: ni yo veo quién votó qué, solo cuántos votos han llegado. Votad el puesto que ocuparía Clara en el Wrapped, del 1 al 4.»</p>' +
+    '<p class="stage">[Cuando estén todos, cierra la urna.]</p>' +
+    '<p class="say">«Urna cerrada. El puesto resultante es la mediana de los votos, y los puntos de Clara se imputan a partir de los Wrapped de los demás: si sale primera, los del mejor; segunda, la media entre el primero y el segundo; tercera, la media entre el segundo y el tercero; cuarta, tres puntos menos que el peor. Sí, es imputación estadística. No, no hay recurso.»</p>' +
+    '<p class="say">«Wrapped cerrado. Los puntos quedan sellados conmigo. A la segunda prueba.»</p>' },
+  { id: "quiz", label: "2 · Quiz", html:
+    '<p class="stage">[Antes de la primera pregunta.]</p>' +
+    '<p class="say">«Segunda prueba: el quiz. Vale 30 puntos y aviso: las preguntas son jodidas. Nada de relleno.»</p>' +
+    '<p class="say">«Cuatro preguntas por aspirante, en 4 niveles. Nivel 1, difícil: 2,5 puntos más hasta 1 por velocidad. Nivel 2, muy jodida: 4,5 más hasta 1. Nivel 3, nivel enfermo: 7,5 más hasta medio punto. Y nivel 4, nivel imposible: 12,5 más hasta medio punto. Máximo: 30.»</p>' +
+    '<p class="say">«Veinte segundos por pregunta. Y cuidado: fallar resta 3 puntos, y quedarse sin responder resta 1. Prohibido soplar, prohibido mirar el móvil. El total nunca baja de cero, pero podéis haceros mucho daño.»</p>' +
+    '<p class="stage">[En cada turno anuncia el nombre y el nivel. Tras responder, lee el dato de la explicación antes de pasar.]</p>' +
+    '<p class="say">«Quiz terminado. No pregunten cómo van: la clasificación sigue sellada. A cantar.»</p>' },
+  { id: "letras", label: "3 · Estribillo", html:
+    '<p class="stage">[Antes del primer turno.]</p>' +
+    '<p class="say">«Tercera prueba: canta el estribillo. Vale 20 puntos. Dos canciones por aspirante, de memoria, sin mirar el móvil.»</p>' +
+    '<p class="say">«La primera es asequible y vale hasta 6: si la clavas, 6; a medias, 3; ni idea, cero. La segunda es muy jodida y vale hasta 14: clavada, 14; a medias, 7; ni idea, cero. Tenéis 30 segundos.»</p>' +
+    '<p class="say">«Y ojo: si la liáis de verdad, puedo marcar “la ha liado” y son 5 puntos menos además de la nota. Yo escucho y yo puntúo. Mi oído, mi ley.»</p>' +
+    '<p class="stage">[Da la cuenta atrás solo cuando el aspirante esté listo. No cantes tú la respuesta.]</p>' +
+    '<p class="say">«Estribillos terminados. La clasificación, sellada. Ahora, los cuatro a la vez.»</p>' },
+  { id: "adivina", label: "4 · Emojis", html:
+    '<p class="stage">[Antes de mostrar la primera pista. Dedos en los zumbadores.]</p>' +
+    '<p class="say">«Cuarta prueba: adivina con emojis. Vale 15 puntos. Los cuatro a la vez.»</p>' +
+    '<p class="say">«Seis pistas repartidas en 4 niveles. El primer acierto vale 1,5 puntos en el nivel 1, 2 en el nivel 2, 2,5 en el nivel 3 y 3,5 en el nivel 4. El segundo acierto cobra el 60 por ciento, el tercero el 40 y el cuarto el 20.»</p>' +
+    '<p class="say">«Quien pulse dice el título en voz alta. Si acierta, cobra según su orden de acierto. Si falla, menos 1 punto y queda bloqueado en esa pista mientras los demás siguen. No pulsar no penaliza: el silencio, aquí, es gratis.»</p>' +
+    '<p class="stage">[Si están atascados, puedes enseñar la pista escrita. Cierra cada pista revelando el título.]</p>' +
+    '<p class="say">«Emojis terminados. Queda una prueba y la clasificación sigue sin verse. A escuchar.»</p>' },
+  { id: "sonido", label: "5 · Sonido", html:
+    '<p class="stage">[Que nadie mire tu pantalla ni el Spotify. Prepara cada canción en secreto.]</p>' +
+    '<p class="say">«Quinta y última prueba: adivina por el sonido. Vale 15 puntos, igual que los emojis.»</p>' +
+    '<p class="say">«Seis canciones en 4 niveles: primer acierto, 1,5 en el nivel 1; 2 en el 2; 2,5 en el 3; y 3,5 en el 4. Segundo acierto, 60 por ciento; tercero, 40; cuarto, 20. En los niveles altos pondré solo 3 segundos de una estrofa, lejos del estribillo.»</p>' +
+    '<p class="say">«Gritad el título y pulsad vuestro zumbador. Si falláis, menos 1 y bloqueados en esa canción. Callarse no penaliza.»</p>' +
+    '<p class="stage">[Fragmento corto y para. Da el veredicto por orden de llegada.]</p>' +
+    '<p class="say">«Sonido terminado. Se acabaron las pruebas. Todo lo que habéis sumado —y restado— está sellado conmigo. Que nadie se levante: viene la ceremonia final.»</p>' },
+  { id: "final", label: "Ceremonia", html:
+    '<p class="stage">[Luces bajas. Móviles boca abajo. Habla más despacio que nunca.]</p>' +
+    '<p data-ceremony-stage="0" class="say">«Cinco pruebas, cien puntos y tres plazas. La clasificación está sellada y escondida: nadie puede chivarse. Anuncio las plazas una a una, de la primera a la última, como en la tele. Silencio en la sala.»</p>' +
+    '<p class="stage">[Pausa larga antes de apagar las luces en la pantalla.]</p>' +
+    '<p data-ceremony-stage="1" class="say">«La primera plaza, sin discusión, es para…»</p>' +
+    '<p class="stage">[Pausa. Anuncia el nombre y los puntos que salgan en pantalla. Deja que se levante y salude.]</p>' +
+    '<p data-ceremony-stage="2" class="say">«También va a Quevedo…»</p>' +
+    '<p class="stage">[Pausa. Nombre y puntos. Recuerda: queda una sola plaza y dos aspirantes.]</p>' +
+    '<p data-ceremony-stage="3" class="say">«Que se pongan de pie los dos que quedan. Una plaza, dos aspirantes. Daos la mano: uno de los dos está a punto de tener una noche muy larga.»</p>' +
+    '<p class="stage">[Deja que se miren. Cuenta atrás en pantalla, sin hablar encima del redoble.]</p>' +
+    '<p data-ceremony-stage="5" class="say">«La última plaza es para…»</p>' +
+    '<p class="stage">[Nombre y puntos. Aplauso breve y silencio otra vez.]</p>' +
+    '<p data-ceremony-stage="6" class="say">«Y eso significa que se queda fuera…»</p>' +
+    '<p class="stage">[Pausa cruel antes del nombre. Después, discurso de despedida: 30 segundos, la sala escucha. No interrumpas.]</p>' +
+    '<p data-ceremony-stage="7" class="say">«Un momento… ¿qué es eso? Mi móvil lleva vibrando un rato. Alguien ha escrito algo. Ni respirar.»</p>' +
+    '<p class="stage">[Mira el móvil como si acabaras de verlo. Lee el mensaje en voz alta, despacio.]</p>' +
+    '<p data-ceremony-stage="8" class="say">«Es Franches: “Chicos, al final no puedo ir al concierto. Id vosotros y me mandáis vídeos”.»</p>' +
+    '<p class="stage">[Pausa para que caigan. Luego, euforia.]</p>' +
+    '<p class="say">«¡Nadie sobraba! Franches no puede venir, así que las cuatro entradas cuadran perfectas. Nadie se queda fuera: el concurso era solo por el honor… y por veros sudar.»</p>' +
+    '<p class="stage">[Enseña la clasificación completa y las entradas. Brindis.]</p>' }
+];
+function renderScript() {
+  var panel = $("script-panel");
+  if (!panel) return;
+  var content = $("script-content"), toggle = $("script-toggle");
+  content.hidden = !scriptOpen;
+  toggle.textContent = scriptOpen ? "Ocultar guion" : "Mostrar guion";
+  toggle.setAttribute("aria-expanded", scriptOpen ? "true" : "false");
+  if (!scriptOpen) return;
+  $("script-nav").innerHTML = SCRIPT_SECTIONS.map(function (sec) {
+    return '<button type="button" class="script-chip" data-script-section="' + sec.id + '"' +
+      (sec.id === scriptSection ? ' aria-current="true"' : "") + '>' + sec.label + '</button>';
+  }).join("");
+  var current = SCRIPT_SECTIONS.filter(function (sec) { return sec.id === scriptSection; })[0] ||
+    SCRIPT_SECTIONS[0];
+  $("script-body").innerHTML = current.html;
+  if (scriptSection === "final") {
+    document.querySelectorAll("[data-ceremony-stage]").forEach(function (el) {
+      var st = +el.getAttribute("data-ceremony-stage");
+      var now = st === finalStage || (finalStage === 4 && st === 3);
+      el.classList.toggle("script-now", now);
+    });
+  }
+}
+function setScriptSection(id) {
+  scriptSection = id;
+  renderScript();
+}
+document.addEventListener("click", function (e) {
+  var chip = e.target.closest("[data-script-section]");
+  if (chip) setScriptSection(chip.getAttribute("data-script-section"));
+});
 
 /* ================= Navegación ================= */
 var SCREENS = [
@@ -1488,6 +1700,7 @@ function gotoScreen(id) {
     document.body.classList.remove("ceremony-mask", "ceremony-dark");
   }
   currentScreen = id;
+  setScriptSection(id);
   SCREENS.forEach(function (s) { $("screen-" + s.id).hidden = s.id !== id; });
   renderSteps(); renderScorebar();
   if (id === "quiz") renderQuiz();
@@ -1577,7 +1790,10 @@ function renderClaraVotePanel() {
     var s = claraWrappedScore();
     html += '<div class="feedback" style="margin-top:0"><span class="verdict">Puesto resultante: ' +
       fmt(s.puestoMedio) + 'º</span>Mediana de ' + count + (count === 1 ? " voto" : " votos") +
-      '. Clara suma <strong>' + fmt(s.total) + ' puntos</strong> en el Wrapped. Quién votó qué no lo sabe nadie.</div>';
+      (scoresVisibleHere()
+        ? '. Clara suma <strong>' + fmt(s.total) + ' puntos</strong> en el Wrapped.'
+        : '. Los puntos de Clara quedan sellados: solo los ve Miguel.') +
+      ' Quién votó qué no lo sabe nadie.</div>';
   }
   if (claraPhase !== "idle" || count) {
     html += '<div class="btn-row"><button class="btn btn-ghost" data-clara-action="reset">' +
@@ -1641,6 +1857,13 @@ function renderWrappedScores() {
     var s = wrappedScore(i);
     var ptsEl = $("wpts-" + i), brEl = $("wbreak-" + i);
     if (!ptsEl) return;
+    if (!scoresVisibleHere()) {
+      ptsEl.textContent = "🔒";
+      brEl.textContent = i === CLARA && claraPhase === "closed" && s.votesCast
+        ? "puntos sellados · puesto resultante " + fmt(s.puestoMedio) + "º (mediana de " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + ") · solo los ve Miguel"
+        : "puntos sellados · solo los ve Miguel hasta la ceremonia final";
+      return;
+    }
     ptsEl.textContent = fmt(s.total);
     if (i === CLARA) {
       brEl.textContent = claraPhase === "closed" && s.votesCast
@@ -1663,6 +1886,12 @@ function turnBanner(turn, totalTurns) {
     '<span class="progress-note">Ronda ' + roundOf(turn) + ' de ' + (totalTurns / 4) + ' · Turno ' + (turn + 1) + ' de ' + totalTurns + '</span></div>';
 }
 function roundSummary(points, penalties, nextLabel, nextScreen) {
+  if (!scoresVisibleHere()) {
+    return '<p class="question">Prueba terminada</p>' +
+      '<div class="feedback"><span class="verdict">🔒 Clasificación sellada</span>' +
+      'Solo Miguel ve los puntos acumulados. Para el resto, la clasificación se revela en la ceremonia final.</div>' +
+      '<div class="btn-row"><button class="btn btn-primary" data-goto="' + nextScreen + '">' + nextLabel + '</button></div>';
+  }
   var order = [0, 1, 2, 3].slice().sort(function (a, b) { return points[b] - points[a]; });
   return '<p class="question">Prueba terminada</p>' +
     '<div class="feedback"><span class="verdict">Así ha quedado</span>' +
@@ -1835,9 +2064,11 @@ function judgeLyrics(grade) {
                 (penalty < 0 ? " (incluye el −5 por liarla)" : "");
   var last = lyrics.turn === 7;
   $("lyrics-feedback").innerHTML = '<div class="feedback" aria-live="polite"><span class="verdict">' + verdict + '</span>' +
-    esc(players[i].name || "—") + " lleva " + fmt(lyrics.points[i]) + " puntos en esta prueba" +
-    (lyrics.penalties[i] < 0 ? ' <span class="penalty-note">(' + fmt(lyrics.penalties[i]) + ' en fallos)</span>' : "") +
-    '.</div>' +
+    (scoresVisibleHere()
+      ? esc(players[i].name || "—") + " lleva " + fmt(lyrics.points[i]) + " puntos en esta prueba" +
+        (lyrics.penalties[i] < 0 ? ' <span class="penalty-note">(' + fmt(lyrics.penalties[i]) + ' en fallos)</span>' : "") + '.'
+      : 'La clasificación sigue sellada: solo la ve Miguel.') +
+    '</div>' +
     '<div class="btn-row"><button class="btn btn-primary" id="lyrics-next">' +
     (last ? "Terminar la prueba" : "Siguiente turno") + '</button></div>';
   $("lyrics-next").addEventListener("click", function () {
@@ -1960,9 +2191,9 @@ function raceBreakdownHtml(st, top) {
         rest.map(function (i) { return esc(players[i].name || "—"); }).join(", ") +
         ' · 0 pts, sin penalización</p>' : "");
 }
-function difficultyTag(level, top, total) {
+function difficultyTag(level, top) {
   return '<div style="text-align:center"><span class="difficulty level-' + level + '">' +
-    'Nivel ' + level + ' de ' + total + ' · Primer acierto: ' + fmt(top) +
+    'Nivel ' + level + ' de 4 · Primer acierto: ' + fmt(top) +
     ' pts · Fallo: −1</span></div>';
 }
 
@@ -1986,7 +2217,7 @@ function renderGuess() {
   }
   var item = guessItem();
   if (guess.phase === "ready") {
-    card.innerHTML = raceBanner() + difficultyTag(item.level, item.top, GUESS_CLUES.length) +
+    card.innerHTML = raceBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">Dedos en los pulsadores…</p>' +
       '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">Pista indirecta, sin regalar el título. ' +
       'Quien pulse dice la canción al momento: si acierta cobra según su orden de acierto; si falla, −1 y bloqueado en esta pista. No pulsar no penaliza.</p>' +
@@ -1999,7 +2230,7 @@ function renderGuess() {
     return;
   }
   if (guess.phase === "buzz") {
-    card.innerHTML = raceBanner() + difficultyTag(item.level, item.top, GUESS_CLUES.length) +
+    card.innerHTML = raceBanner() + difficultyTag(item.level, item.top) +
       '<p class="progress-note" style="text-align:center">¿Qué canción es esta? ¡A pulsar y decirla!</p>' +
       '<p class="clue" aria-label="Pista con emojis">' + item.clue + '</p>' +
       '<div class="buzz-grid">' + raceButtons(guess, item.top, "data-buzz", "Pulsa si la sabes") + '</div>' +
@@ -2041,7 +2272,7 @@ function renderGuess() {
   }
   /* revealed */
   var last = guess.turn === GUESS_CLUES.length - 1;
-  card.innerHTML = raceBanner() + difficultyTag(item.level, item.top, GUESS_CLUES.length) +
+  card.innerHTML = raceBanner() + difficultyTag(item.level, item.top) +
     '<p class="progress-note" style="text-align:center">' + item.clue + ' era…</p>' +
     '<p class="song-title">«' + esc(item.answer) + '»</p>' +
     (guess.skipped
@@ -2088,7 +2319,7 @@ function renderSound() {
   }
   var item = soundItem();
   if (sound.phase === "secret") {
-    card.innerHTML = soundBanner() + difficultyTag(item.level, item.top, SOUND_SONGS.length) +
+    card.innerHTML = soundBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">Solo para Miguel</p>' +
       '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">Que nadie mire esta pantalla. Mantén pulsado el botón, busca la canción en Spotify en otro dispositivo y deja preparado el fragmento indicado, sin darle al play todavía.</p>' +
       '<div style="text-align:center;margin-top:20px">' +
@@ -2115,7 +2346,7 @@ function renderSound() {
     return;
   }
   if (sound.phase === "race") {
-    card.innerHTML = soundBanner() + difficultyTag(item.level, item.top, SOUND_SONGS.length) +
+    card.innerHTML = soundBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">¡Dale al play! Fragmento corto</p>' +
       '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">En cuanto alguien grite un título, pulsa su nombre (o que pulse su zumbador en el móvil) y da el veredicto: acierto cobra según el orden de acierto; fallo, −1 y bloqueado en esta canción. Los demás siguen. Callarse no penaliza.</p>' +
       '<div class="buzz-grid">' + raceButtons(sound, item.top, "data-hit", "Pulsa cuando la diga") + '</div>' +
@@ -2148,7 +2379,7 @@ function renderSound() {
   }
   /* revealed */
   var last = sound.turn === SOUND_SONGS.length - 1;
-  card.innerHTML = soundBanner() + difficultyTag(item.level, item.top, SOUND_SONGS.length) +
+  card.innerHTML = soundBanner() + difficultyTag(item.level, item.top) +
     '<p class="progress-note" style="text-align:center">Sonaba…</p>' +
     '<p class="song-title">«' + esc(item.title) + '»</p>' +
     (raceResolved(sound)
@@ -2316,6 +2547,7 @@ function renderRankList() {
 }
 
 function renderFinal() {
+  if (scriptSection === "final") renderScript();
   if (typeof scheduleBroadcast === "function") scheduleBroadcast();
   clearFinalTimers();
   var order = ceremonyOrder();
@@ -2671,27 +2903,30 @@ function connectedFlags() {
 /* ---------- Estado que viaja a los móviles (sin spoilers) ---------- */
 function buildSnapshot() {
   var order = ceremonyOrder();
-  var inFinal = currentScreen === "final" && finalStage < 8;
+  /* Clasificación sellada: los totales solo viajan cuando la
+     ceremonia final ya los ha revelado del todo. Durante las
+     pruebas solo viajan resultados inmediatos de cada acción. */
+  var revealedFinal = currentScreen === "final" && finalStage >= 8;
   var snap = {
     type: "state",
     screen: currentScreen,
     names: players.map(function (p) { return p.name; }),
-    scores: inFinal ? [null, null, null, null]
-                    : [0, 1, 2, 3].map(function (i) { return totalScore(i); }),
-    penalties: inFinal ? [null, null, null, null]
-                       : [0, 1, 2, 3].map(function (i) { return totalPenalties(i); }),
+    scores: revealedFinal ? [0, 1, 2, 3].map(function (i) { return totalScore(i); })
+                          : [null, null, null, null],
+    penalties: revealedFinal ? [0, 1, 2, 3].map(function (i) { return totalPenalties(i); })
+                             : [null, null, null, null],
     connected: connectedFlags(),
     /* Urna sellada: viaja la fase y, al cerrar, solo el agregado.
        Nunca quién votó ni qué votó cada uno. */
     clara: {
       phase: claraPhase, epoch: claraEpoch,
       result: claraPhase === "closed" && claraBallots.length
-        ? { puesto: claraMedian(), points: claraWrappedScore().total, count: claraBallots.length }
+        ? { puesto: claraMedian(), count: claraBallots.length }
         : null
     }
   };
   if (quiz.turn >= QUIZ.length) {
-    snap.quiz = { done: true, points: quiz.points.slice(), penalties: quiz.penalties.slice() };
+    snap.quiz = { done: true };
   } else {
     snap.quiz = {
       done: false, turn: quiz.turn, player: playerOf(quiz.turn),
@@ -2703,13 +2938,13 @@ function buildSnapshot() {
     };
   }
   snap.lyrics = lyrics.turn >= 8
-    ? { done: true, points: lyrics.points.slice(), penalties: lyrics.penalties.slice() }
+    ? { done: true }
     : { done: false, turn: lyrics.turn, player: playerOf(lyrics.turn),
         song: LYRICS_SONGS[lyrics.turn].title, level: LYRICS_SONGS[lyrics.turn].level,
         max: LYRICS_SONGS[lyrics.turn].max, answered: lyrics.answered, last: lyrics.last };
   var gItem = guess.turn < GUESS_CLUES.length ? guessItem() : null;
   snap.guess = !gItem
-    ? { done: true, points: guess.points.slice(), penalties: guess.penalties.slice() }
+    ? { done: true }
     : { done: false, turn: guess.turn, phase: guess.phase,
         level: gItem.level, top: gItem.top,
         clue: guess.phase === "ready" ? null : gItem.clue,
@@ -2720,23 +2955,24 @@ function buildSnapshot() {
         skipped: guess.skipped };
   var sItem = sound.turn < SOUND_SONGS.length ? soundItem() : null;
   snap.sound = !sItem
-    ? { done: true, points: sound.points.slice(), penalties: sound.penalties.slice() }
+    ? { done: true }
     : { done: false, turn: sound.turn, phase: sound.phase,
         level: sItem.level, top: sItem.top,
         queue: sound.queue.slice(), hitOrder: sound.hitOrder.slice(),
         failed: sound.failed.slice(), last: sound.last,
         title: sound.phase === "revealed" ? sItem.title : null };
-  var revealedCount = [0, 1, 2, 2, 2, 3, 3, 3, 4][finalStage] || 0;
+  var revealedCount = currentScreen === "final"
+    ? ([0, 1, 2, 2, 2, 3, 3, 3, 4][finalStage] || 0) : 0;
   snap.final = {
-    stage: finalStage,
+    stage: currentScreen === "final" ? finalStage : 0,
     revealed: order.slice(0, revealedCount),
-    duel: (finalStage === 3 || finalStage === 4) ? [order[2], order[3]] : null,
-    gap: (finalStage === 3 || finalStage === 4)
+    duel: currentScreen === "final" && (finalStage === 3 || finalStage === 4) ? [order[2], order[3]] : null,
+    gap: currentScreen === "final" && (finalStage === 3 || finalStage === 4)
       ? displayScore(order[2]) - displayScore(order[3]) : null,
-    count: finalStage === 4 ? finalCount : null,
-    loser: finalStage >= 6 ? order[3] : null,
-    attendees: finalStage >= 8 ? ["Miguel", nameOf(0), nameOf(1), nameOf(2)] : null,
-    franchesOut: finalStage >= 8
+    count: currentScreen === "final" && finalStage === 4 ? finalCount : null,
+    loser: currentScreen === "final" && finalStage >= 6 ? order[3] : null,
+    attendees: revealedFinal ? ["Miguel", nameOf(0), nameOf(1), nameOf(2)] : null,
+    franchesOut: revealedFinal
   };
   return snap;
 }
@@ -2766,15 +3002,15 @@ function buildTvSnapshot() {
     screen: snap.screen, names: snap.names,
     scores: snap.scores, penalties: snap.penalties, connected: snap.connected,
     guests: guestCount(),
-    wrapped: [0, 1, 2, 3].map(function (i) { return wrappedScore(i).total; }),
+    wrapped: [null, null, null, null], /* sellado: no viaja a la tele */
     clara: {
       phase: claraPhase,
       result: claraPhase === "closed" && claraBallots.length
-        ? { puesto: claraMedian(), points: claraWrappedScore().total } : null
+        ? { puesto: claraMedian() } : null
     },
     quiz: snap.quiz,
     lyrics: lyrics.turn >= 8
-      ? { done: true, points: lyrics.points.slice(), penalties: lyrics.penalties.slice() }
+      ? { done: true }
       : { done: false, turn: lyrics.turn, player: playerOf(lyrics.turn),
           song: LYRICS_SONGS[lyrics.turn].title, level: LYRICS_SONGS[lyrics.turn].level,
           max: LYRICS_SONGS[lyrics.turn].max, answered: lyrics.answered,
@@ -2782,17 +3018,17 @@ function buildTvSnapshot() {
     guess: snap.guess,
     sound: snap.sound,
     final: {
-      stage: finalStage,
+      stage: snap.final.stage,
       revealed: snap.final.revealed,
       revealedScores: snap.final.revealed.map(function (i) { return disp[i]; }),
       duel: snap.final.duel,
-      gap: finalStage >= 3 ? disp[order[2]] - disp[order[3]] : null,
+      gap: currentScreen === "final" && finalStage >= 3 ? disp[order[2]] - disp[order[3]] : null,
       count: snap.final.count, soundOn: soundOn,
       loser: snap.final.loser,
-      loserScore: finalStage >= 6 ? disp[order[3]] : null,
-      speechLeft: finalStage === 6 ? speechLeft : null,
+      loserScore: currentScreen === "final" && finalStage >= 6 ? disp[order[3]] : null,
+      speechLeft: currentScreen === "final" && finalStage === 6 ? speechLeft : null,
       attendees: snap.final.attendees,
-      rank: finalStage >= 8 ? order.map(function (i, pos) {
+      rank: currentScreen === "final" && finalStage >= 8 ? order.map(function (i, pos) {
         var raw = METRICS.reduce(function (acc, m) { return acc + m.get(i); }, 0);
         return {
           player: i, pos: pos, total: disp[i], franches: i === FRANCHES,
@@ -3103,7 +3339,7 @@ function waitingSnapshot() {
   return {
     type: "state", screen: "inicio",
     names: tvSnap ? tvSnap.names : players.map(function (p) { return p.name; }),
-    scores: [0, 0, 0, 0], penalties: [0, 0, 0, 0],
+    scores: [null, null, null, null], penalties: [null, null, null, null],
     connected: roomConns.map(function (c) { return !!(c && c.open); }),
     clara: { phase: "idle", epoch: 0, result: null },
     quiz: { done: false }, lyrics: { done: false },
@@ -3311,8 +3547,10 @@ function enterPlayerMode(identity) {
   $("remote-bar").hidden = true;
   $("page-footer").hidden = true;
   $("player-main").hidden = false;
-  /* El tribunal invitado no compite: ni clasificación ni pruebas. */
-  $("scorebar-wrap").hidden = identity === TRIBUNAL;
+  /* Ni tribunal ni concursantes ven la clasificación durante las
+     pruebas: la barra solo aparece tras la ceremonia final. */
+  $("scorebar-wrap").hidden = true;
+  showLiveScores = false;
   document.body.classList.remove("ceremony-mask", "ceremony-dark", "tv-mode", "remote-mode");
   updatePlayerHead("Conectando…", "");
   window.scrollTo({ top: 0 });
@@ -3328,6 +3566,7 @@ function leavePlayerMode() {
 /* ---------- Mando de Miguel: la autoridad en su móvil ---------- */
 function enterRemoteMode() {
   remoteMode = true;
+  scriptOpen = true; /* en tu móvil, el guion va abierto y solo lo ves tú */
   playerMode = false;
   myPlayer = REMOTE;
   remoteNotice = "";
@@ -3346,7 +3585,7 @@ function enterRemoteMode() {
   $("room-create").hidden = true;
   $("room-close").hidden = true;
   $("room-join-col").hidden = true;
-  renderPresence(); renderScorebar(); renderSteps();
+  renderPresence(); renderScorebar(); renderSteps(); renderScript();
   window.scrollTo({ top: 0 });
 }
 function leaveRemoteMode() {
@@ -3566,8 +3805,8 @@ function renderPlayerState() {
     } else if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
         "Puesto resultante de Clara: <strong>" + fmt(clara.result.puesto) + "º</strong> (mediana de " +
-        clara.result.count + (clara.result.count === 1 ? " voto" : " votos") + "). Suma <strong>" +
-        fmt(clara.result.points) + " puntos</strong> en el Wrapped. Quién votó qué no lo sabe nadie. A seguir la fiesta.");
+        clara.result.count + (clara.result.count === 1 ? " voto" : " votos") +
+        "). Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Quién votó qué no lo sabe nadie. A seguir la fiesta.");
     } else {
       body.innerHTML = playerWaiting("Tribunal invitado 🗳️",
         "Estás dentro, sin nombre. Solo participas en una cosa: votar en secreto el puesto de Clara cuando Miguel abra la urna tras su defensa. No cierres esta pestaña; la papeleta aparecerá aquí.");
@@ -3602,8 +3841,8 @@ function renderPlayerState() {
     if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
         "Puesto resultante de Clara: <strong>" + fmt(clara.result.puesto) + "º</strong> (mediana de " +
-        clara.result.count + (clara.result.count === 1 ? " voto" : " votos") + "), que le da <strong>" +
-        fmt(clara.result.points) + " puntos</strong>. Sin desglose: nadie sabe quién votó qué. Miguel está metiendo los Wrapped.");
+        clara.result.count + (clara.result.count === 1 ? " voto" : " votos") +
+        "). Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Sin desglose: nadie sabe quién votó qué.");
     } else if (me === CLARA) {
       body.innerHTML = playerWaiting("Defiende tu puesto, Clara",
         "30 segundos para convencer al tribunal de que eres la mayor fan de Quevedo. Después Miguel abrirá la urna y votarán en secreto desde sus móviles, invitados incluidos.");
@@ -3616,11 +3855,8 @@ function renderPlayerState() {
   if (st.screen === "quiz") {
     var q = st.quiz;
     if (q.done) {
-      body.innerHTML = playerWaiting("Quiz terminado",
-        "Has sumado <strong>" + fmt(q.points[me]) + " puntos</strong> en el quiz" +
-        (q.penalties && q.penalties[me] < 0
-          ? ' <span class="penalty-note">(' + fmt(q.penalties[me]) + ' en fallos)</span>' : "") +
-        ". Miguel sigue con la siguiente prueba.");
+      body.innerHTML = playerWaiting("Quiz terminado 🔒",
+        "La clasificación va sellada: solo la ve Miguel y se revela en la ceremonia final. Miguel sigue con la siguiente prueba.");
       return;
     }
     if (q.answered && q.result) {
@@ -3636,7 +3872,7 @@ function renderPlayerState() {
     }
     if (q.player === me) {
       body.innerHTML = '<div class="card"><div class="turn-banner"><span class="turn-who">Tu turno</span>' +
-        '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 12</span></div>' +
+        '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
         '<div style="text-align:center"><span class="difficulty level-' + q.level + '">Nivel ' + q.level +
         ' · Acierto ' + fmt(q.base) + ' + hasta ' + fmt(q.bonus) + ' · Fallo −3 · Sin responder −1</span></div>' +
         '<div class="timer-wrap"><div class="timer-track"><div class="timer-fill" id="pq-fill"></div></div>' +
@@ -3666,18 +3902,15 @@ function renderPlayerState() {
       return;
     }
     body.innerHTML = playerWaiting("Turno de " + esc(nameOf(q.player)),
-      "Nivel " + q.level + " · Pregunta " + (q.turn + 1) + " de 12: «" + esc(q.q) +
+      "Nivel " + q.level + " · Pregunta " + (q.turn + 1) + " de 16: «" + esc(q.q) +
       "»<br>Acierto " + fmt(q.base) + " + hasta " + fmt(q.bonus) + "; fallo −3. Tu turno llega enseguida. Prohibido soplar.");
     return;
   }
   if (st.screen === "letras") {
     var l = st.lyrics;
     if (l.done) {
-      body.innerHTML = playerWaiting("Estribillos terminados",
-        "Has sumado <strong>" + fmt(l.points[me]) + " puntos</strong> cantando" +
-        (l.penalties && l.penalties[me] < 0
-          ? ' <span class="penalty-note">(' + fmt(l.penalties[me]) + ' en fallos)</span>' : "") +
-        ". A por los emojis.");
+      body.innerHTML = playerWaiting("Estribillos terminados 🔒",
+        "La clasificación va sellada: solo la ve Miguel y se revela en la ceremonia final. A por los emojis.");
     } else if (l.answered && l.last) {
       var mineL = l.last.player === me;
       body.innerHTML = '<div class="card player-card"><p class="question">' +
@@ -3703,16 +3936,13 @@ function renderPlayerState() {
   if (st.screen === "adivina") {
     var g = st.guess;
     if (g.done) {
-      body.innerHTML = playerWaiting("Emojis terminados",
-        "Has sumado <strong>" + fmt(g.points[me]) + " puntos</strong> con los emojis" +
-        (g.penalties && g.penalties[me] < 0
-          ? ' <span class="penalty-note">(' + fmt(g.penalties[me]) + ' en fallos)</span>' : "") +
-        ". Queda el sonido.");
+      body.innerHTML = playerWaiting("Emojis terminados 🔒",
+        "La clasificación va sellada: solo la ve Miguel y se revela en la ceremonia final. Queda el sonido.");
       return;
     }
     if (g.phase === "ready") {
       body.innerHTML = playerWaiting("Dedos en el zumbador…",
-        "Nivel " + g.level + " de 6 · Primer acierto: " + fmt(g.top) + " puntos · Fallo: −1 y bloqueado. " +
+        "Nivel " + g.level + " de 4 · Primer acierto: " + fmt(g.top) + " puntos · Fallo: −1 y bloqueado. " +
         "Pista " + (g.turn + 1) + " de 6. En cuanto salgan los emojis, pulsa y di el título.");
       return;
     }
@@ -3732,7 +3962,7 @@ function renderPlayerState() {
                      "Pulsa en cuanto la sepas y di el título. Fallar resta 1 y te bloquea; no pulsar no penaliza.";
       body.innerHTML = '<div class="card player-card">' +
         '<div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
-        ' de 6 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
         '<p class="progress-note">¿Qué canción es esta?</p>' +
         '<p class="clue">' + g.clue + '</p>' +
         (g.hint ? '<p class="muted">Pista: ' + esc(g.hint) + '</p>' : "") +
@@ -3767,16 +3997,13 @@ function renderPlayerState() {
   if (st.screen === "sonido") {
     var so = st.sound;
     if (so.done) {
-      body.innerHTML = playerWaiting("Sonido terminado",
-        "Has sumado <strong>" + fmt(so.points[me]) + " puntos</strong> de oído" +
-        (so.penalties && so.penalties[me] < 0
-          ? ' <span class="penalty-note">(' + fmt(so.penalties[me]) + ' en fallos)</span>' : "") +
-        ". Prepárate: viene la ceremonia final.");
+      body.innerHTML = playerWaiting("Sonido terminado 🔒",
+        "La clasificación va sellada: solo la ve Miguel. Prepárate: viene la ceremonia final, ahí se revela todo.");
       return;
     }
     if (so.phase === "secret") {
       body.innerHTML = playerWaiting("Miguel prepara la canción " + (so.turn + 1) + " de 6",
-        "Nivel " + so.level + " de 6 · Primer acierto: " + fmt(so.top) + " puntos · Fallo: −1 y bloqueado. " +
+        "Nivel " + so.level + " de 4 · Primer acierto: " + fmt(so.top) + " puntos · Fallo: −1 y bloqueado. " +
         "Escucha bien: sonará un fragmento corto, lejos del estribillo en los niveles altos. Grita el título y pulsa tu zumbador.");
       return;
     }
@@ -3796,7 +4023,7 @@ function renderPlayerState() {
                   "Grita el título y pulsa. Fallar resta 1 y te bloquea; callarse no penaliza.";
       body.innerHTML = '<div class="card player-card">' +
         '<div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
-        ' de 6 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1</span></div>' +
         '<p class="question">¡Escucha!</p>' +
         (so.last && so.last.player !== me
           ? '<p>' + (so.last.ok
@@ -3911,15 +4138,10 @@ function tvRaceChips(st) {
   }
   return chips.length ? '<div class="tv-status-row">' + chips.join("") + '</div>' : "";
 }
-function tvSummary(points, penalties, label) {
-  var order = [0, 1, 2, 3].slice().sort(function (a, b) { return points[b] - points[a]; });
-  return '<div class="tv-card tv-waiting"><p class="tv-big">Prueba terminada</p>' +
-    '<p style="font-size:1.25rem;margin-top:16px">' + order.map(function (i) {
-      return esc(tvName(i)) + ": <strong>" + fmt(points[i]) + " pts</strong>" +
-        (penalties && penalties[i] < 0
-          ? ' <span class="penalty-note">(' + fmt(penalties[i]) + ' en fallos)</span>' : "");
-    }).join(" · ") + '</p>' +
-    '<p class="muted" style="margin-top:12px">' + label + '</p></div>';
+function tvSummary(label) {
+  return '<div class="tv-card tv-waiting"><p class="tv-big">Prueba terminada 🔒</p>' +
+    '<p style="font-size:1.25rem;margin-top:16px">La clasificación sigue sellada: solo la ve Miguel en su mando.</p>' +
+    '<p class="muted" style="margin-top:12px">Se revela en la ceremonia final. ' + label + '</p></div>';
 }
 function tvTimerHtml(id) {
   return '<div class="timer-wrap" style="max-width:760px;margin:0 auto 22px">' +
@@ -4003,7 +4225,7 @@ function renderTv() {
       ? "🗳️ Urna abierta: tribunal, votad en secreto desde vuestros móviles. Ni Miguel ni Clara ven quién vota qué."
       : st.clara.phase === "closed" && st.clara.result
         ? "🗳️ Urna cerrada. Puesto resultante de Clara: " + fmt(st.clara.result.puesto) +
-          "º · " + fmt(st.clara.result.points) + " puntos. Sin desglose: nadie sabe quién votó qué."
+          "º. Sus puntos quedan sellados: solo los ve Miguel. Sin desglose: nadie sabe quién votó qué."
         : "Clara defiende su puesto ante el tribunal. Después se abre la urna secreta.";
     html = '<div class="screen-head"><span class="weight-tag">Prueba 1 · 20 puntos</span>' +
       '<h2>Spotify Wrapped</h2><p>' + claraTxt + '</p></div>' +
@@ -4011,19 +4233,19 @@ function renderTv() {
         return '<div class="tv-wrapped-card" style="border-top:12px solid ' + PLAYER_COLORS[i] + '">' +
           '<div class="tv-w-name">' + esc(tvName(i)) + '</div>' +
           (i === CLARA ? '<span class="badge-nopremium">Sin Premium · vota el tribunal</span>' : "") +
-          '<div class="tv-w-pts">' + fmt(st.wrapped[i]) + '</div>' +
-          '<p class="muted">puntos de Wrapped</p></div>';
+          '<div class="tv-w-pts">🔒</div>' +
+          '<p class="muted">puntos sellados · solo los ve Miguel</p></div>';
       }).join("") + '</div>';
   } else if (st.screen === "quiz") {
     var q = st.quiz;
     if (q.done) {
-      html = tvSummary(q.points, q.penalties, "Miguel sigue con la siguiente prueba desde su mando.");
+      html = tvSummary("Miguel sigue con la siguiente prueba desde su mando.");
     } else {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 2 · 30 puntos</span><h2>Quiz Quevedo</h2></div>' +
         '<div class="tv-card">' +
         '<div class="turn-banner" style="justify-content:center"><span class="turn-who">' +
         '<span class="sb-dot" style="background:' + PLAYER_COLORS[q.player] + '"></span>Turno de ' + esc(tvName(q.player)) + '</span>' +
-        '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 12</span></div>' +
+        '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
         '<div style="text-align:center"><span class="difficulty level-' + q.level + '">Nivel ' + q.level +
         ' · Acierto ' + fmt(q.base) + ' + hasta ' + fmt(q.bonus) + ' · Fallo −3 · Sin responder −1</span></div>' +
         (q.answered ? "" : tvTimerHtml("tv-quiz-timer")) +
@@ -4046,7 +4268,7 @@ function renderTv() {
   } else if (st.screen === "letras") {
     var l = st.lyrics;
     if (l.done) {
-      html = tvSummary(l.points, l.penalties, "A por los emojis.");
+      html = tvSummary("A por los emojis.");
     } else if (l.answered && l.last) {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 3 · 20 puntos</span><h2>Canta el estribillo</h2></div>' +
         '<div class="tv-card tv-waiting"><p class="tv-big">' + esc(tvName(l.last.player)) + ': ' +
@@ -4069,17 +4291,17 @@ function renderTv() {
   } else if (st.screen === "adivina") {
     var g = st.guess;
     if (g.done) {
-      html = tvSummary(g.points, g.penalties, "Queda el sonido.");
+      html = tvSummary("Queda el sonido.");
     } else if (g.phase === "ready") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 4 · 15 puntos</span><h2>Adivina con emojis</h2></div>' +
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
-        ' de 6 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Dedos en los pulsadores…</p>' +
         '<p class="muted" style="margin-top:14px;font-size:1.15rem">Pista ' + (g.turn + 1) + ' de 6. En cuanto salgan los emojis, pulsad y decid el título.</p></div>';
     } else if (g.phase === "buzz") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 4 · 15 puntos</span><h2>Adivina con emojis</h2></div>' +
         '<div class="tv-card"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
-        ' de 6 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-clue">' + g.clue + '</p>' +
         (g.hint ? '<p class="feedback" style="text-align:center;font-size:1.15rem">Pista: ' + esc(g.hint) + '</p>' : "") +
         tvRaceChips(g) + '</div>';
@@ -4093,17 +4315,17 @@ function renderTv() {
   } else if (st.screen === "sonido") {
     var so = st.sound;
     if (so.done) {
-      html = tvSummary(so.points, so.penalties, "Prepárate: viene la ceremonia final.");
+      html = tvSummary("Prepárate: viene la ceremonia final.");
     } else if (so.phase === "secret") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
-        ' de 6 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Miguel prepara<br>la canción ' + (so.turn + 1) + ' de 6 🎧</p>' +
         '<p class="muted" style="margin-top:14px;font-size:1.15rem">Escuchad bien: sonará un fragmento corto. Gritad el título y pulsad vuestro zumbador.</p></div>';
     } else if (so.phase === "race") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
-        ' de 6 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
+        ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">¡Escucha! 🔊</p>' +
         tvRaceChips(so) + '</div>';
     } else {
@@ -4229,6 +4451,8 @@ function showRoleGate() {
 }
 function enterAllInOne() {
   tvMode = false; remoteMode = false; playerMode = false;
+  showLiveScores = false; /* oculta por defecto: interruptor de Miguel */
+  scriptOpen = false; /* en pantalla compartida, el guion nace oculto */
   document.body.classList.remove("tv-mode", "remote-mode");
   $("role-gate").hidden = true;
   $("tv-main").hidden = true;
@@ -4240,11 +4464,12 @@ function enterAllInOne() {
   $("page-footer").hidden = false;
   $("room-create").hidden = false;
   $("room-join-col").hidden = false;
-  renderScorebar(); renderSteps(); renderPresence();
+  renderScorebar(); renderSteps(); renderPresence(); renderScript();
   window.scrollTo({ top: 0 });
 }
 function enterTvMode() {
   tvMode = true; remoteMode = false; playerMode = false;
+  showLiveScores = false;
   tvSnap = null; tvStageSeen = -1;
   document.body.classList.add("tv-mode");
   document.body.classList.remove("remote-mode");
@@ -4256,7 +4481,7 @@ function enterTvMode() {
   $("remote-bar").hidden = true;
   $("page-footer").hidden = true;
   $("tv-main").hidden = false;
-  $("scorebar-wrap").hidden = false;
+  $("scorebar-wrap").hidden = true; /* sellada hasta la ceremonia */
   /* Desbloquea el audio de la ceremonia con este toque. */
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -4348,6 +4573,20 @@ $("tv-fullscreen").addEventListener("click", function () {
     roomStatus("Este navegador no ha dejado poner pantalla completa: usa el modo de proyección o espejo como hasta ahora.");
   }
 });
+$("script-toggle").addEventListener("click", function () {
+  scriptOpen = !scriptOpen;
+  renderScript();
+});
+$("sb-toggle").addEventListener("click", function () {
+  showLiveScores = !showLiveScores;
+  renderScorebar();
+  renderWrappedScores();
+  /* Refresca resúmenes de prueba terminada sin reiniciar nada en curso. */
+  if (quiz.turn >= QUIZ.length) renderQuiz();
+  if (lyrics.turn >= 8) renderLyrics();
+  if (guess.turn >= GUESS_CLUES.length) renderGuess();
+  if (sound.turn >= SOUND_SONGS.length) renderSound();
+});
 $("role-tv-btn").addEventListener("click", enterTvMode);
 $("role-all-btn").addEventListener("click", enterAllInOne);
 var gateIdentity = -1;
@@ -4433,6 +4672,7 @@ renderPlayersEdit();
 renderWrapped();
 renderScorebar();
 renderSteps();
+renderScript();
 </script>
 </body>
 </html>
