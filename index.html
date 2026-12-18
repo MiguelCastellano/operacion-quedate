@@ -837,10 +837,187 @@
     .sb-toggle{font-size:.76rem;padding:4px 10px;min-height:38px}
     .sb-chip .sb-top{font-size:.68rem}
   }
+
+  /* ---------- Destello de acierto / fallo ---------- */
+  .feedback.ok{background:var(--ok-bg);border-color:var(--ok)}
+  .feedback.bad{background:var(--bad-bg);border-color:var(--bad)}
+  .feedback.ok .verdict{color:var(--green-dark)}
+  .feedback.bad .verdict{color:var(--bad)}
+  .verdict-flash{
+    position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0;visibility:hidden;
+    transition:opacity .16s ease,visibility .16s ease;
+  }
+  .verdict-flash.show{opacity:1;visibility:visible}
+  .verdict-flash.ok{
+    background:repeating-linear-gradient(-45deg,#0b6b3a 0 52px,#17a05a 52px 104px);
+    box-shadow:inset 0 0 0 10px var(--line),inset 0 0 0 18px var(--yellow);
+  }
+  .verdict-flash.bad{
+    background:repeating-linear-gradient(-45deg,#9c140b 0 52px,#e63b2e 52px 104px);
+    box-shadow:inset 0 0 0 10px var(--line),inset 0 0 0 18px #fff;
+  }
+  .verdict-flash.zero{
+    background:repeating-linear-gradient(-45deg,#f5a623 0 52px,var(--yellow) 52px 104px);
+    box-shadow:inset 0 0 0 10px var(--line),inset 0 0 0 18px #fff;
+  }
+  .vf-card{text-align:center;color:#fff;padding:20px;max-width:min(94vw,1020px)}
+  .verdict-flash.zero .vf-card{color:var(--ink)}
+  .verdict-flash.show .vf-card{animation:vf-pop .48s cubic-bezier(.2,1.55,.35,1)}
+  .verdict-flash.bad.show .vf-card{animation:vf-shake .58s cubic-bezier(.2,1.4,.35,1)}
+  @keyframes vf-pop{
+    0%{transform:scale(.55) rotate(-3deg);opacity:0}
+    60%{transform:scale(1.07) rotate(1deg);opacity:1}
+    100%{transform:scale(1) rotate(0);opacity:1}
+  }
+  @keyframes vf-shake{
+    0%{transform:scale(.6) translateX(0);opacity:0}
+    35%{transform:scale(1.06) translateX(-18px);opacity:1}
+    55%{transform:scale(1.03) translateX(15px)}
+    72%{transform:scale(1.01) translateX(-9px)}
+    86%{transform:scale(1) translateX(5px)}
+    100%{transform:scale(1) translateX(0);opacity:1}
+  }
+  .vf-stars{color:var(--yellow);letter-spacing:.5em;font-size:clamp(1rem,3.4vh,1.6rem);text-shadow:3px 3px 0 var(--line)}
+  .verdict-flash.zero .vf-stars{color:#fff}
+  .vf-symbol{
+    width:clamp(82px,16vh,138px);height:clamp(82px,16vh,138px);border-radius:50%;
+    background:#fff;border:7px solid var(--line);box-shadow:8px 8px 0 var(--shadow);
+    display:flex;align-items:center;justify-content:center;margin:8px auto 2px;
+    font-family:"Lilita One","Archivo",sans-serif;font-size:clamp(3rem,9vh,5.2rem);line-height:1;
+  }
+  .verdict-flash.ok .vf-symbol{color:var(--green-dark)}
+  .verdict-flash.bad .vf-symbol{color:var(--red)}
+  .verdict-flash.zero .vf-symbol{color:var(--ink)}
+  .vf-title{
+    font-family:"Lilita One","Archivo",sans-serif;text-transform:uppercase;line-height:.95;
+    font-size:clamp(3.2rem,13vh,8.2rem);text-shadow:7px 7px 0 var(--line);
+  }
+  .verdict-flash.zero .vf-title{text-shadow:6px 6px 0 #fff}
+  .vf-name{
+    display:inline-block;margin-top:10px;background:var(--navy);color:#fff;
+    border:3.5px solid #fff;border-radius:999px;padding:4px 30px;
+    font-family:"Lilita One","Archivo",sans-serif;text-transform:uppercase;
+    font-size:clamp(1.6rem,5.6vh,3.2rem);line-height:1.15;box-shadow:5px 5px 0 var(--shadow);
+    max-width:92vw;overflow-wrap:anywhere;
+  }
+  .vf-points{
+    font-family:"Lilita One","Archivo",sans-serif;line-height:1.02;margin-top:8px;
+    font-size:clamp(2.5rem,9.5vh,5.8rem);color:var(--yellow);text-shadow:6px 6px 0 var(--line);
+  }
+  .verdict-flash.zero .vf-points{color:var(--ink);text-shadow:5px 5px 0 #fff}
+  .vf-detail{font-weight:800;font-size:clamp(1rem,3vh,1.45rem);margin-top:6px;text-shadow:2px 2px 0 var(--line)}
+  .verdict-flash.zero .vf-detail{text-shadow:none}
+  /* Aviso en el mando de Miguel: quién y cuánto, sin tapar los controles */
+  .mando-toast{
+    position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:50%;z-index:95;
+    transform:translate(-50%,-160%);opacity:0;pointer-events:none;
+    width:min(94vw,580px);text-align:center;color:#fff;
+    border:3.5px solid var(--line);border-radius:18px 7px 18px 7px;
+    box-shadow:6px 6px 0 var(--shadow);padding:12px 18px 13px;
+    transition:transform .28s cubic-bezier(.2,1.4,.35,1),opacity .2s ease;
+  }
+  .mando-toast.show{transform:translate(-50%,0);opacity:1}
+  .mando-toast.ok{background:var(--green)}
+  .mando-toast.bad{background:var(--red)}
+  .mando-toast.zero{background:var(--yellow);color:var(--ink)}
+  .mando-toast .mt-main{
+    font-family:"Lilita One","Archivo",sans-serif;text-transform:uppercase;
+    font-size:clamp(1.45rem,6vw,2.1rem);line-height:1.08;overflow-wrap:anywhere;
+  }
+  .mando-toast .mt-sub{font-weight:800;font-size:.98rem;opacity:.95}
+
+  /* ---------- Tele a pantalla completa: todo cabe, sin scroll ---------- */
+  @media (min-width:761px){
+    body.tv-mode{height:100dvh;overflow:hidden}
+    body.tv-mode .wrap{
+      height:100dvh;max-width:none;padding:12px 20px 14px;
+      display:flex;flex-direction:column;
+    }
+    body.tv-mode #scorebar-wrap{flex:none;margin-bottom:10px;position:static}
+    body.tv-mode .scorebar{padding:6px 12px 8px}
+    body.tv-mode .sb-score{font-size:1.3rem}
+    body.tv-mode #tv-main{flex:1;min-height:0;display:flex;flex-direction:column}
+    body.tv-mode .tv-setup{flex:none;margin-bottom:8px}
+    body.tv-mode .tv-setup .btn{min-height:40px;padding:6px 16px}
+    body.tv-mode #tv-stage{flex:1;min-height:0;overflow:hidden;position:relative}
+    .tv-fit,.tv-join-fit{transform-origin:top center;will-change:transform}
+    /* Con el panel de sala visible (inicio y Wrapped): sala a la
+       derecha y espectáculo a la izquierda, todo a la vista. */
+    body.tv-mode.tv-with-join #tv-main{
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,372px);
+      grid-template-rows:auto minmax(0,1fr);column-gap:16px;
+    }
+    body.tv-mode.tv-with-join .tv-setup{grid-column:1/-1;grid-row:1}
+    body.tv-mode.tv-with-join #tv-stage{grid-column:1;grid-row:2}
+    body.tv-mode.tv-with-join #tv-join{
+      grid-column:2;grid-row:2;margin:0;min-height:0;overflow:hidden;
+    }
+    body.tv-mode .tv-join{padding:14px 16px}
+    body.tv-mode .tv-join .room-grid{grid-template-columns:1fr;gap:10px}
+    body.tv-mode .tv-join h2{font-size:1.65rem}
+    body.tv-mode .tv-join .room-code-big{font-size:clamp(2.1rem,6vh,3.3rem);margin:4px 0}
+    body.tv-mode .tv-join .clara-note{padding:10px 12px;margin-bottom:10px}
+    body.tv-mode .tv-join .small{font-size:.82rem}
+    body.tv-mode .tv-join .qr-box{
+      width:min(196px,27vh);height:min(196px,27vh);margin-top:8px;padding:7px;
+    }
+    body.tv-mode .tv-join .btn{min-height:40px;padding:7px 14px}
+    body.tv-mode .tv-join input{min-height:40px}
+    body.tv-mode .tv-join .field{margin-bottom:8px}
+    /* Escenario compacto en altura de pantalla */
+    .tv-stage .screen-head{margin-bottom:10px}
+    .tv-stage .screen-head h2{font-size:clamp(2.2rem,6.4vh,4rem)}
+    .tv-stage .screen-head p{font-size:1.04rem;margin-top:4px}
+    .tv-stage .quiz-howto,.tv-stage .howto-line{font-size:1.02rem;line-height:1.42;margin-bottom:10px}
+    .tv-stage .tv-card{padding:clamp(16px,3.2vh,34px)}
+    .tv-stage .tv-question{font-size:clamp(1.65rem,5vh,3.1rem);margin-bottom:16px}
+    .tv-stage .tv-options{gap:12px}
+    .tv-stage .tv-option{padding:13px 18px;font-size:clamp(1.05rem,2.7vh,1.55rem)}
+    .tv-stage .timer-wrap{margin-bottom:12px}
+    .tv-stage .feedback{margin-top:14px;padding:12px 16px}
+    .tv-stage .tv-clue{font-size:clamp(3.1rem,15vh,7rem);padding:4px 0 14px}
+    .tv-stage .tv-song{font-size:clamp(2.3rem,8vh,4.6rem)}
+    .tv-stage .tv-big{font-size:clamp(2.1rem,7vh,4.2rem)}
+    .tv-stage .tv-status-row{margin-top:14px}
+    .tv-stage .tv-hero .hero-art{min-height:0;height:clamp(230px,54vh,470px)}
+    .tv-stage .tv-hero h1{font-size:clamp(2.7rem,9vh,5rem)!important}
+    .tv-stage .tv-hero .hero-text{padding:clamp(18px,3.6vh,38px)}
+    .tv-stage .tv-hero .lede{font-size:1.08rem;margin:12px 0 14px}
+    .tv-stage .hero-facts{margin-bottom:14px}
+    .tv-stage .setlist{margin-top:14px!important;padding:12px 10px;font-size:.92rem}
+    .tv-stage .tv-wrapped-grid{gap:12px}
+    .tv-stage .tv-wrapped-card{padding:14px}
+    .tv-stage .tv-wrapped-card .tv-w-pts{font-size:2.5rem}
+    .tv-stage .ceremony{padding:clamp(18px,4vh,38px);padding-bottom:clamp(50px,8vh,72px);margin-bottom:0}
+    .tv-stage .ceremony h3{font-size:clamp(2rem,6.4vh,3.6rem)}
+    .tv-stage .ceremony .c-big-name{font-size:clamp(2.6rem,10vh,5rem)}
+    .tv-stage .loser-name{font-size:clamp(2.6rem,10vh,5rem)}
+    .tv-stage .count-num{font-size:clamp(4rem,16vh,8rem)}
+    .tv-stage .duel{margin:16px auto 4px}
+    .tv-stage .duel-card{padding:14px 10px}
+    .tv-stage .twist{padding:16px 20px;padding-bottom:clamp(46px,7.5vh,64px);margin-bottom:12px}
+    .tv-stage .twist h3{font-size:clamp(1.9rem,5.6vh,3.3rem)}
+    .tv-stage .twist p{font-size:1.02rem;margin-top:9px}
+    .tv-stage .phone-msg{margin:0 auto;padding:10px 15px}
+    .tv-stage .phone-msg .pm-body{font-size:1rem}
+    .tv-stage .tickets{margin-top:14px;gap:9px}
+    .tv-stage .ticket{padding:8px 8px;font-size:.8rem}
+    .tv-stage .rank-list{grid-template-columns:1fr 1fr;gap:12px;margin:0}
+    .tv-stage .rank-card{padding:13px 16px;gap:12px}
+    .tv-stage .rank-pos{font-size:2rem}
+    .tv-stage .rank-name{font-size:1.08rem}
+    .tv-stage .rank-total{font-size:1.9rem}
+    .tv-stage .metric-bars{margin-top:7px;gap:4px}
+    .tv-stage .metric-bar{grid-template-columns:62px 1fr 84px;font-size:.76rem}
+    .tv-stage .rank-penalties{font-size:.8rem;margin-top:6px}
+  }
 </style>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="verdict-flash" id="verdict-flash" aria-live="polite" aria-hidden="true"></div>
+<div class="mando-toast" id="mando-toast" aria-live="polite" aria-hidden="true"></div>
 <div class="wrap">
 
   <!-- ============ PUERTA DE ROLES ============ -->
@@ -912,7 +1089,7 @@
       <button class="btn btn-ghost" id="tv-leave" style="color:#fff">Cambiar de rol</button>
     </div>
     <div class="card room-panel tv-join" id="tv-join">
-      <div class="room-grid">
+      <div class="tv-join-fit"><div class="room-grid">
         <div>
           <h2 style="color:var(--ink);text-shadow:none">Entrad en la sala</h2>
           <p class="small muted" style="margin-top:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Código de la sala</p>
@@ -945,7 +1122,7 @@
           </div>
           <p class="small muted" style="margin-top:10px">Miguel entra como <strong>Mando de Miguel</strong>; Guti, Clara, Calvo y Franches con su nombre; el resto de la fiesta, como Tribunal invitado.</p>
         </div>
-      </div>
+      </div></div>
     </div>
     <div class="tv-stage" id="tv-stage"></div>
   </main>
@@ -1595,11 +1772,113 @@ function esc(s) {
 }
 function fmt(n) {
   var r = Math.round(n * 10) / 10;
-  return (r % 1 === 0 ? String(r) : r.toFixed(1).replace(".", ","));
+  return (r % 1 === 0 ? String(r) : r.toFixed(1).replace(".", ",")).replace("-", "−");
 }
 function fmtSigned(n) { return (n > 0 ? "+" : "") + fmt(n); }
 function playerOf(turn) { return turn % 4; }
 function roundOf(turn) { return Math.floor(turn / 4) + 1; }
+/* ================= Destello de acierto / fallo =================
+   Cada veredicto (quiz, emojis, sonido y cierre de la votación de
+   cantar) emite un destello con solo los puntos de esa acción: la
+   clasificación sigue sellada y ningún total viaja en el destello.
+   En la tele y en el móvil del concursante afectado es a pantalla
+   completa (verde «¡ACIERTO!» / rojo «FALLO», breve y sin bloquear
+   los toques); en el mando de Miguel es un aviso claro con quién
+   acertó o falló y cuánto suma o resta. En todo-en-uno, esta
+   pantalla es la compartida y enseña el destello completo. */
+var lastFlash = null;
+var flashSeq = 0;
+var flashSeenId = 0;
+var flashBaseline = false; /* al entrar, no se repite un destello viejo */
+var flashHideTimer = null;
+var toastHideTimer = null;
+var FLASH_KIND = { quiz: "Quiz Quevedo", letras: "Canta el estribillo",
+                   adivina: "Adivina con emojis", sonido: "Adivina por el sonido" };
+function flashClass(pts) { return pts > 0 ? "ok" : pts < 0 ? "bad" : "zero"; }
+function flashTitle(pts) { return pts > 0 ? "¡ACIERTO!" : pts < 0 ? "FALLO" : "SIN PUNTOS"; }
+function flashPointsText(pts) {
+  return fmtSigned(pts) + (Math.abs(pts) === 1 ? " punto" : " puntos");
+}
+function showFlash(flash) {
+  var el = $("verdict-flash");
+  if (!el || !flash) return;
+  var cls = flashClass(flash.pts);
+  el.className = "verdict-flash " + cls;
+  el.innerHTML = '<div class="vf-card">' +
+    '<div class="vf-stars" aria-hidden="true">✦ ✦ ✦</div>' +
+    '<div class="vf-symbol" aria-hidden="true">' +
+      (flash.pts > 0 ? "✓" : flash.pts < 0 ? "✕" : "=") + '</div>' +
+    '<div class="vf-title">' + flashTitle(flash.pts) + '</div>' +
+    '<div><span class="vf-name">' + esc(flash.name || "—") + '</span></div>' +
+    '<div class="vf-points">' + flashPointsText(flash.pts) + '</div>' +
+    '<div class="vf-detail">' + esc(FLASH_KIND[flash.kind] || "") +
+      (flash.detail ? " · " + esc(flash.detail) : "") + '</div></div>';
+  el.setAttribute("aria-hidden", "false");
+  /* Reinicia la animación aunque llegue otro destello enseguida. */
+  void el.offsetWidth;
+  el.classList.add("show");
+  if (flashHideTimer) clearTimeout(flashHideTimer);
+  flashHideTimer = setTimeout(function () {
+    el.classList.remove("show");
+    el.setAttribute("aria-hidden", "true");
+  }, (flash.kind === "adivina" || flash.kind === "sonido") ? 1500 : 2100);
+}
+function showMandoToast(flash) {
+  var el = $("mando-toast");
+  if (!el || !flash) return;
+  var verb = flash.pts > 0 ? "acertó" : flash.pts < 0 ? "falló" : "se queda a cero";
+  el.className = "mando-toast " + flashClass(flash.pts);
+  el.innerHTML = '<div class="mt-main">' +
+      (flash.pts > 0 ? "✓ " : flash.pts < 0 ? "✕ " : "= ") +
+      esc(flash.name || "—") + " " + verb + " · " + flashPointsText(flash.pts) + '</div>' +
+    '<div class="mt-sub">' + esc(FLASH_KIND[flash.kind] || "") +
+      (flash.detail ? " · " + esc(flash.detail) : "") + '</div>';
+  el.setAttribute("aria-hidden", "false");
+  void el.offsetWidth;
+  el.classList.add("show");
+  if (toastHideTimer) clearTimeout(toastHideTimer);
+  toastHideTimer = setTimeout(function () {
+    el.classList.remove("show");
+    el.setAttribute("aria-hidden", "true");
+  }, 3200);
+}
+function hideFlashAndToast() {
+  var f = $("verdict-flash"), t = $("mando-toast");
+  if (flashHideTimer) clearTimeout(flashHideTimer);
+  if (toastHideTimer) clearTimeout(toastHideTimer);
+  if (f) { f.classList.remove("show"); f.setAttribute("aria-hidden", "true"); }
+  if (t) { t.classList.remove("show"); t.setAttribute("aria-hidden", "true"); }
+}
+/* Lo emite la pantalla autoritativa (mando o todo-en-uno). Viaja en
+   el estado a la tele y a los concursantes; al tribunal no. */
+function emitFlash(player, pts, kind, detail) {
+  lastFlash = { id: ++flashSeq, player: player,
+                name: players[player] ? players[player].name : "—",
+                pts: pts, kind: kind, detail: detail || "" };
+  flashSeenId = lastFlash.id;
+  flashBaseline = true;
+  if (remoteMode) showMandoToast(lastFlash);
+  else showFlash(lastFlash);
+}
+/* Tele y móviles: solo destella el veredicto nuevo, y en el móvil
+   solo al concursante afectado, con su vibración. */
+function receiveFlash(flash, isPlayer) {
+  if (!flashBaseline) {
+    flashBaseline = true;
+    if (flash) flashSeenId = flash.id;
+    return;
+  }
+  if (!flash || flash.id === flashSeenId) return;
+  flashSeenId = flash.id;
+  if (isPlayer && flash.player !== myPlayer) return;
+  showFlash(flash);
+  if (isPlayer) {
+    vibrate(flash.pts > 0 ? 90
+            : flash.pts < 0 ? [170, 70, 170, 70, 340]
+            : [70, 50, 70]);
+  }
+}
+
 
 function rawWrappedScore(i) {
   var w = players[i].wrapped;
@@ -2252,13 +2531,16 @@ function answerQuiz(chosen) {
   quiz.penalties[i] += penalty;
   quizLast = { player: i, chosen: chosen, correct: correct, pts: pts, penalty: penalty,
                level: roundOf(quiz.turn), fact: item.fact };
+  emitFlash(i, pts, "quiz",
+            chosen === null ? "Sin responder a tiempo"
+                            : "Nivel " + roundOf(quiz.turn));
   document.querySelectorAll("[data-quiz-opt]").forEach(function (b) {
     b.disabled = true;
     if (b.getAttribute("data-quiz-opt") === correct) b.classList.add("correct");
     else if (b.getAttribute("data-quiz-opt") === chosen) b.classList.add("wrong");
   });
   var last = quiz.turn === QUIZ.length - 1;
-  $("quiz-feedback").innerHTML = '<div class="feedback" aria-live="polite"><span class="verdict">' + verdict + '</span>' +
+  $("quiz-feedback").innerHTML = '<div class="feedback ' + (pts > 0 ? "ok" : "bad") + '" aria-live="polite"><span class="verdict">' + verdict + '</span>' +
     esc(item.fact) +
     (penalty < 0 ? ' <span class="penalty-chip">' + fmt(penalty) + ' pts</span>' : "") + '</div>' +
     '<div class="btn-row"><button class="btn btn-primary" id="quiz-next">' +
@@ -2331,7 +2613,7 @@ function renderLyricsVotePanel() {
       (count ? "" : '<p class="small muted" style="margin-top:8px">Hace falta al menos un voto para cerrar.</p>');
   } else if (lyrics.answered && lyrics.last) {
     var lastTurn = lyrics.turn === 7;
-    html = '<div class="feedback" style="margin-top:18px" aria-live="polite"><span class="verdict">' +
+    html = '<div class="feedback ' + flashClass(lyrics.last.pts) + '" style="margin-top:18px" aria-live="polite"><span class="verdict">' +
       esc(players[singer].name || "—") + ": " + fmtSigned(lyrics.last.pts) + ' puntos</span>' +
       'Nota media de ' + lyrics.last.votes + (lyrics.last.votes === 1 ? " voto" : " votos") +
       ' en «' + esc(lyrics.last.song) + '» (ronda ' + lyrics.last.level + '). ' +
@@ -2384,6 +2666,9 @@ function closeLyricsVote() {
                   penalty: penalty, pts: pts, votes: lyrics.ballots.length };
   lyrics.answered = true;
   lyrics.votePhase = "closed";
+  emitFlash(singer, pts, "letras",
+            "Nota media de " + lyrics.ballots.length +
+            (lyrics.ballots.length === 1 ? " voto" : " votos"));
   stopLyricsTimer();
   lyricsEndsAt = 0;
   renderLyricsVotePanel();
@@ -2525,7 +2810,7 @@ function raceBuzz(st, i) {
   return true;
 }
 function raceVerdict(st, ok, top) {
-  if (!st.queue.length) return;
+  if (!st.queue.length) return false;
   st.history.push(raceSnapshot(st));
   var i = st.queue.shift();
   if (ok) {
@@ -2539,6 +2824,7 @@ function raceVerdict(st, ok, top) {
     st.penalties[i] -= 1;
     st.last = { player: i, ok: false, pts: -1 };
   }
+  return true;
 }
 function raceUndo(st) {
   var snap = st.history.pop();
@@ -2667,7 +2953,10 @@ function renderGuess() {
     });
     card.querySelectorAll("[data-guess-verdict]").forEach(function (b) {
       b.addEventListener("click", function () {
-        raceVerdict(guess, b.getAttribute("data-guess-verdict") === "1", item.top);
+        if (raceVerdict(guess, b.getAttribute("data-guess-verdict") === "1", item.top)) {
+          emitFlash(guess.last.player, guess.last.pts, "adivina",
+                    guess.last.ok ? "Título correcto" : "Bloqueado en esta pista");
+        }
         if (raceResolved(guess) >= 4) guess.phase = "revealed";
         renderScorebar(); renderGuess();
       });
@@ -2780,7 +3069,10 @@ function renderSound() {
     });
     card.querySelectorAll("[data-sound-verdict]").forEach(function (b) {
       b.addEventListener("click", function () {
-        raceVerdict(sound, b.getAttribute("data-sound-verdict") === "1", item.top);
+        if (raceVerdict(sound, b.getAttribute("data-sound-verdict") === "1", item.top)) {
+          emitFlash(sound.last.player, sound.last.pts, "sonido",
+                    sound.last.ok ? "Título correcto" : "Bloqueado en esta canción");
+        }
         if (raceResolved(sound) >= 4) sound.phase = "revealed";
         renderScorebar(); renderSound();
       });
@@ -3337,6 +3629,9 @@ function buildSnapshot() {
     penalties: revealedFinal ? [0, 1, 2, 3].map(function (i) { return totalPenalties(i); })
                              : [null, null, null, null],
     connected: connectedFlags(),
+    /* Destello del último veredicto: solo quién y cuánto sumó o
+       restó esa acción. Ningún total, clasificación sellada. */
+    flash: lastFlash,
     /* Urnas: viaja la fase y, al cerrar, solo el resultado y
        cuántos votaron. El desglose por votante y los nombres del
        tribunal nunca viajan en este estado: solo los ve Miguel. */
@@ -3408,7 +3703,7 @@ function buildGuestSnapshot(snap) {
   return {
     type: "state", screen: snap.screen, names: snap.names,
     scores: [null, null, null, null], penalties: [null, null, null, null],
-    connected: snap.connected, clara: snap.clara,
+    connected: snap.connected, clara: snap.clara, flash: null,
     quiz: { done: false }, lyrics: snap.lyrics,
     guess: { done: false }, sound: { done: false },
     final: { stage: 0, revealed: [], duel: null, gap: null, count: null,
@@ -3426,7 +3721,7 @@ function buildTvSnapshot() {
   var order = ceremonyOrder();
   var disp = displayScores();
   var tv = {
-    screen: snap.screen, names: snap.names,
+    screen: snap.screen, names: snap.names, flash: snap.flash,
     scores: snap.scores, penalties: snap.penalties, connected: snap.connected,
     guests: guestCount(),
     wrapped: [null, null, null, null], /* sellado: no viaja a la tele */
@@ -3550,6 +3845,7 @@ function renderPresence() {
         : "Esperando al mando de Miguel…";
       chip.className = "conn-chip" + (on ? " on" : tvSnap ? " off" : "");
     }
+    fitTv();
     return;
   }
   if (remoteMode) {
@@ -3993,6 +4289,7 @@ function updateQr() {
   } else {
     box.innerHTML = '<span class="qr-empty">' + esc(url) + '</span>';
   }
+  if (tvMode) fitTv();
 }
 
 /* ---------- Jugador: entrar y jugar desde el móvil ---------- */
@@ -4025,6 +4322,7 @@ function wireJoinPanel(prefillCode) {
   if (nameWrap) nameWrap.hidden = joinIdentity !== TRIBUNAL;
 }
 function enterPlayerMode(identity) {
+  flashBaseline = false;
   playerMode = true;
   myPlayer = identity;
   $("role-gate").hidden = true;
@@ -4312,6 +4610,7 @@ function renderPlayerState() {
   var st = remoteState;
   if (!st || !playerMode) return;
   st.names.forEach(function (n, i) { if (n) players[i].name = n; });
+  receiveFlash(st.flash, true);
   remoteScores = st.scores;
   remotePenalties = st.penalties || null;
   updatePlayerHead("Conectado · Sala " + joinCodeWanted, "on");
@@ -4739,13 +5038,15 @@ function renderTv() {
   if (!tvSnap) {
     join.hidden = false;
     document.body.classList.remove("ceremony-mask", "ceremony-dark");
-    stage.innerHTML = '<div class="tv-card tv-waiting">' +
+    stage.innerHTML = '<div class="tv-fit"><div class="tv-card tv-waiting">' +
       '<p class="tv-big">Esperando al mando<br>de Miguel 🎛️</p>' +
       '<p class="muted" style="font-size:1.15rem;margin-top:16px;max-width:56ch;margin-left:auto;margin-right:auto">' +
-      'Esta pantalla solo enseña el espectáculo. En cuanto Miguel entre como mando desde su móvil, aquí aparecerá la portada y todo el concurso, sin botones ni secretos.</p></div>';
+      'Esta pantalla solo enseña el espectáculo. En cuanto Miguel entre como mando desde su móvil, aquí aparecerá la portada y todo el concurso, sin botones ni secretos.</p></div></div>';
+    fitTv();
     return;
   }
   var st = tvSnap;
+  receiveFlash(st.flash, false);
   var inCeremony = st.screen === "final" && st.final.stage < 8;
   document.body.classList.toggle("ceremony-mask", inCeremony);
   document.body.classList.toggle("ceremony-dark", st.screen === "final" && st.final.stage >= 1 && st.final.stage < 8);
@@ -4832,7 +5133,7 @@ function renderTv() {
           return '<div class="tv-option' + cls + '">' + esc(o) + '</div>';
         }).join("") + '</div>' +
         (q.answered && q.result
-          ? '<div class="feedback" style="margin-top:22px;font-size:1.15rem"><span class="verdict">' +
+          ? '<div class="feedback ' + (q.result.pts > 0 ? "ok" : "bad") + '" style="margin-top:22px;font-size:1.15rem"><span class="verdict">' +
             (q.result.pts > 0 ? "¡Correcto! +" + fmt(q.result.pts) + " puntos"
               : (q.result.chosen === null ? "¡Tiempo! " : "No… ") + fmt(q.result.pts) + " puntos") +
             '</span>' + esc(q.result.fact) + '</div>' : "") +
@@ -4928,7 +5229,7 @@ function renderTv() {
   } else if (st.screen === "final") {
     html = renderTvFinal(st);
   }
-  stage.innerHTML = html;
+  stage.innerHTML = '<div class="tv-fit">' + html + '</div>';
   if (st.screen === "quiz" && !st.quiz.done && !st.quiz.answered) {
     paintTvTimer("tv-quiz-timer", st.quiz.endsAt, 20);
   }
@@ -4936,7 +5237,37 @@ function renderTv() {
       st.lyrics.endsAt && st.lyrics.endsAt > Date.now()) {
     paintTvTimer("tv-lyrics-timer", st.lyrics.endsAt, 30);
   }
+  fitTv();
 }
+/* Pantalla de tele sin scroll: el escenario y el panel de sala se
+   escalan lo justo para caber enteros en la pantalla (nunca se
+   agrandan más allá de su tamaño natural). */
+function fitBox(box, inner) {
+  if (!box || !inner) return;
+  inner.style.transform = "";
+  inner.style.marginTop = "";
+  var cs = window.getComputedStyle(box);
+  var bw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var bh = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  var iw = inner.offsetWidth, ih = inner.offsetHeight;
+  if (!bw || !bh || !iw || !ih) return;
+  var scale = Math.min(1, bw / iw, bh / ih);
+  if (scale < 0.999) inner.style.transform = "scale(" + scale + ")";
+  else if (ih < bh) inner.style.marginTop = Math.round((bh - ih) / 2) + "px";
+}
+function fitTv() {
+  if (!tvMode) return;
+  var join = $("tv-join");
+  document.body.classList.toggle("tv-with-join", !!(join && !join.hidden));
+  if (window.innerWidth <= 760) return;
+  requestAnimationFrame(function () {
+    if (!tvMode) return;
+    fitBox($("tv-stage"), document.querySelector("#tv-stage .tv-fit"));
+    if (join && !join.hidden) fitBox(join, join.querySelector(".tv-join-fit"));
+  });
+}
+window.addEventListener("resize", fitTv);
+document.addEventListener("fullscreenchange", fitTv);
 function renderTvFinal(st) {
   var f = st.final;
   function safeChipsTv(count) {
@@ -5027,6 +5358,8 @@ function renderTvFinal(st) {
 
 /* ---------- Roles: puerta de entrada ---------- */
 function showRoleGate() {
+  hideFlashAndToast();
+  document.body.classList.remove("tv-with-join");
   tvMode = false;
   document.body.classList.remove("tv-mode", "remote-mode", "ceremony-mask", "ceremony-dark");
   $("role-gate").hidden = false;
@@ -5059,6 +5392,7 @@ function enterAllInOne() {
   window.scrollTo({ top: 0 });
 }
 function enterTvMode() {
+  flashBaseline = false;
   tvMode = true; remoteMode = false; playerMode = false;
   showLiveScores = false;
   tvSnap = null; tvStageSeen = -1;
