@@ -711,6 +711,11 @@
   .difficulty.level-2{background:var(--orange);color:var(--ink)}
   .difficulty.level-3{background:#7a120c;color:#fff}
   .difficulty.level-4,.difficulty.level-5,.difficulty.level-6{background:#7a120c;color:#fff}
+  .difficulty{max-width:100%;text-align:center;line-height:1.35}
+  .quiz-howto,.howto-line{color:var(--muted);font-weight:700;font-size:.98rem;line-height:1.5;text-align:center;max-width:64ch;margin:-6px auto 16px}
+  .tv-stage .quiz-howto,.tv-stage .howto-line{color:var(--ink);font-size:1.18rem}
+  .screen-head .howto-line{text-align:left;margin:8px 0 0;color:#d9e8ff}
+  .tv-stage .screen-head .howto-line{color:#d9e8ff}
   .judge-liado{width:100%;margin-top:12px;background:#fff;color:var(--bad);border:3px dashed var(--bad);border-radius:14px 5px 14px 5px;padding:12px;font-weight:800;box-shadow:4px 4px 0 var(--shadow)}
   .judge-liado[aria-pressed="true"]{background:var(--bad);color:#fff;border-style:solid}
   .buzz-btn.failed{opacity:.62;filter:grayscale(.35)}
@@ -1064,42 +1069,42 @@
       </div>
 
       <h2 id="pruebas">Las cinco pruebas</h2>
-      <p class="muted" style="margin-top:8px;max-width:62ch">Ponderación de quant serio para un concurso nada serio. Cada prueba vale un porcentaje de la nota final. La clasificación va sellada durante las pruebas: solo la ve Miguel y se revela en la ceremonia final.</p>
+      <p class="muted" style="margin-top:8px;max-width:62ch">Son 100 puntos en total, repartidos en cinco pruebas. Antes de cada prueba se explica lo mismo: qué hay que hacer, cuánto vale, qué suma y qué resta. La clasificación va sellada: solo la ve Miguel y se revela en la ceremonia final.</p>
       <div class="weights">
         <div class="weight-card">
           <div class="pct" style="color:#0a5f96">20%</div>
           <h3>Spotify Wrapped</h3>
-          <p>Minutos de Quevedo, puesto en tu top de artistas y si tu canción más escuchada es suya. Capturas sobre la mesa. Clara, sin Premium, defiende su puesto ante el tribunal: se vota.</p>
+          <p>Vale 20 puntos. De tu captura miramos los minutos de Quevedo (hasta 10), su puesto en tu top de artistas (hasta 5) y si tu canción más escuchada es suya (5). Aquí no se resta nada. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan en secreto qué puesto merece. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped vale 18, Clara suma 18.</p>
           <div class="weight-bar"><i style="width:20%;background:#0e7fc4"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:var(--coral)">30%</div>
           <h3>Quiz Quevedo</h3>
-          <p>Cuatro preguntas por aspirante en 4 niveles cada vez más jodidos y con más puntos: difícil, muy jodida, nivel enfermo y nivel imposible. Nada de preguntas de relleno: créditos, fechas, fondos, mensajes de voz y era El Baifo. Fallar resta 3 y quedarse en blanco, 1.</p>
+          <p>Hay 4 niveles. Cada concursante responde una pregunta de cada nivel, en su turno y desde su móvil. Tiene 20 segundos. Acertar suma puntos, y responder rápido suma un bonus. Cuanto más alto el nivel, más puntos vale acertar. Fallar resta 3. No responder resta 1. Máximo: 30 puntos. Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos; si la fallas, pierdes 3.</p>
           <div class="weight-bar"><i style="width:30%;background:var(--coral)"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#b97a00">20%</div>
           <h3>Canta el estribillo</h3>
-          <p>Dos estribillos por aspirante: el segundo es mucho menos evidente y vale más del doble. Si la lías, Miguel puede restarte 5.</p>
+          <p>Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Miguel escucha y puntúa. Primera ronda: hasta 6 puntos. Segunda ronda, más difícil: hasta 14. A medias, la mitad. Si la lías, «la ha liado» resta 5 más. Ejemplo: en la segunda ronda, a medias suma 7; si además la lías, te quedas en 2.</p>
           <div class="weight-bar"><i style="width:20%;background:var(--yellow)"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#0d7a43">15%</div>
           <h3>Adivina con emojis</h3>
-          <p>Seis pistas indirectas repartidas en 4 niveles de dificultad, cada vez con más puntos en juego. Pulsar y fallar el título resta 1 y te bloquea en esa pista.</p>
+          <p>Vale 15 puntos. Hay 6 canciones en 4 niveles y juegan los cuatro a la vez. Salen unos emojis: pulsa tu zumbador y di el título. El primero que acierta se lleva más puntos, y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Ejemplo: en el nivel 4, el primer acierto vale 3,5 y el segundo, 2,1.</p>
           <div class="weight-bar"><i style="width:15%;background:#17a05a"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#d95d04">15%</div>
           <h3>Adivina por el sonido</h3>
-          <p>Seis canciones repartidas en 4 niveles de dificultad, cada vez menos evidentes, con fragmentos más cortos y lejos del estribillo en los niveles altos. Gritar un título equivocado resta 1 y te bloquea en esa canción.</p>
+          <p>Vale 15 puntos. Hay 6 canciones en 4 niveles y juegan los cuatro a la vez. Miguel pone 3, 4 o 5 segundos de la canción: pulsa tu zumbador y di el título. El primero que acierta se lleva más puntos, y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción. Ejemplo: en el nivel 4, el primer acierto vale 3,5 y el segundo, 2,1.</p>
           <div class="weight-bar"><i style="width:15%;background:#ff7a1a"></i></div>
         </div>
       </div>
 
       <h2>Los aspirantes</h2>
-      <p class="muted" style="margin-top:8px">Guti, Clara, Calvo y Franches se juegan las tres plazas restantes. Clara compite sin Wrapped: su puesto lo vota el tribunal. Que gane el más quevedista.</p>
+      <p class="muted" style="margin-top:8px">Guti, Clara, Calvo y Franches se juegan las tres plazas restantes. Clara no tiene Wrapped: defiende su puesto y el tribunal lo vota en secreto. Que gane el más quevedista.</p>
       <div class="players-edit" id="players-edit"></div>
 
       <div class="btn-row">
@@ -1112,16 +1117,17 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 1 · 20 puntos</span>
         <h2>Spotify Wrapped</h2>
-        <p>Que cada aspirante enseñe su captura y metemos aquí sus datos. Los puntos se calculan solos y quedan sellados: solo los ve Miguel hasta la ceremonia final. Clara no tiene Spotify Premium y no hay captura: su puesto lo decide el tribunal.</p>
+        <p>Vale 20 puntos. Cada concursante enseña su captura y metemos aquí sus datos. Los puntos se calculan solos y quedan sellados: solo los ve Miguel hasta la ceremonia final.</p>
       </div>
       <div class="formula">
-        <strong>La fórmula (transparencia total):</strong>
+        <strong>Qué miramos y cuánto vale cada cosa</strong>
         <ul>
-          <li><strong>Minutos escuchando a Quevedo:</strong> hasta 10 puntos, en proporción al aspirante que más minutos tenga.</li>
-          <li><strong>Puesto en su top de artistas:</strong> nº 1 = 5 · nº 2 = 4 · nº 3 = 3 · nº 4 = 2 · nº 5 = 1 · fuera del top 5 = 0.</li>
-          <li><strong>Su canción más escuchada es de Quevedo:</strong> 5 puntos.</li>
-          <li><strong>Sin penalización:</strong> en el Wrapped y en la votación de Clara no se resta nada por fallar; las penalizaciones son solo del quiz, el estribillo, los emojis y el sonido.</li>
-          <li><strong>Clara (sin Premium):</strong> defiende en 30 segundos que es la mayor fan y vota en secreto todo el tribunal: Guti, Calvo y Franches, Miguel si quiere, y cualquier invitado de la fiesta que entre en la sala como Tribunal invitado. Un voto por móvil, todos valen igual y nadie —ni Miguel— ve quién votó qué: la urna solo enseña cuántos votos han llegado. Al cerrar se revela únicamente el puesto resultante (la mediana de los votos) y se le imputan los puntos de ese puesto según los Wrapped de los demás: 1ª = los del mejor; 2ª = la media entre el 1º y el 2º; 3ª = la media entre el 2º y el 3º; 4ª = 3 puntos menos que el peor. Si la mediana sale 2,5, se interpola. Sí, es imputación estadística. No, no hay recurso.</li>
+          <li><strong>Minutos escuchando a Quevedo: hasta 10 puntos.</strong> Quien más minutos tenga se lleva los 10. Los demás se llevan la parte que les toque. Ejemplo: si el que más tiene 1.000 minutos y tú tienes 500, te llevas 5 puntos.</li>
+          <li><strong>Puesto de Quevedo en tu top de artistas: hasta 5 puntos.</strong> 1º = 5 · 2º = 4 · 3º = 3 · 4º = 2 · 5º = 1 · fuera del top 5 = 0.</li>
+          <li><strong>Tu canción más escuchada es de Quevedo: 5 puntos.</strong> Si es de otro artista, 0.</li>
+          <li><strong>Aquí no se resta nada.</strong> En esta prueba solo se suma.</li>
+          <li><strong>Clara no tiene Premium y no tiene captura.</strong> Defiende su puesto durante 30 segundos. Después, todos votan en secreto qué puesto merece, del 1º al 4º: Guti, Calvo, Franches, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Un voto por móvil. Nadie ve quién votó qué.</li>
+          <li><strong>Ese puesto le da los puntos a Clara.</strong> Si sale 1ª, se lleva los puntos del mejor Wrapped de los demás. Si sale 2ª o 3ª, la media entre los dos puestos vecinos. Si sale 4ª, 3 puntos menos que el peor. Ejemplo: si el mejor Wrapped vale 18 y Clara sale 1ª, Clara suma 18.</li>
         </ul>
       </div>
       <div class="grid2" id="wrapped-grid"></div>
@@ -1136,7 +1142,19 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 2 · 30 puntos</span>
         <h2>Quiz Quevedo</h2>
-        <p>Cuatro preguntas por aspirante en 4 niveles de dificultad creciente con recompensa creciente: nivel 1 difícil, 2,5 puntos + hasta 1 por velocidad; nivel 2 muy jodida, 4,5 + hasta 1; nivel 3 enfermo, 7,5 + hasta 0,5; nivel 4 imposible, 12,5 + hasta 0,5. Detalles de discografía, colaboraciones, productores, fechas y letras poco obvias: quien no sea fan de verdad, a sufrir. Máximo por aspirante: 30. Ojo: <strong>respuesta incorrecta, −3 puntos</strong>; quedarse sin responder al acabarse el tiempo, <strong>−1</strong>. El total nunca baja de 0.</p>
+        <p>Hay 4 niveles. Cada concursante responde <strong>una pregunta de cada nivel</strong>: 4 preguntas en total.</p>
+        <p>Responde en su turno, desde su móvil. Tiene <strong>20 segundos</strong> por pregunta.</p>
+      </div>
+      <div class="formula">
+        <strong>Cómo se puntúa</strong>
+        <ul>
+          <li><strong>Si acierta:</strong> suma los puntos del nivel. Si responde rápido, suma un bonus extra.</li>
+          <li><strong>Cuanto más alto el nivel, más puntos vale acertar:</strong> nivel 1, hasta 3,5 puntos; nivel 2, hasta 5,5; nivel 3, hasta 8; nivel 4, hasta 13.</li>
+          <li><strong>Si falla:</strong> resta 3 puntos.</li>
+          <li><strong>Si no responde:</strong> resta 1 punto.</li>
+          <li><strong>Máximo en el quiz: 30 puntos.</strong> El total nunca baja de 0.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Ejemplo:</strong> si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Si la fallas, pierdes 3.</p>
       </div>
       <div class="card" id="quiz-card"></div>
       <div class="btn-row">
@@ -1150,7 +1168,16 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 3 · 20 puntos</span>
         <h2>Canta el estribillo</h2>
-        <p>Dos canciones por aspirante: la primera vale hasta 6 puntos y la segunda, mucho menos evidente, hasta 14. Nada de mirar la letra: se canta de memoria y Miguel puntúa. Además de la nota, Miguel puede marcar <strong>«la ha liado»: −5 puntos</strong>.</p>
+        <p>Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Tiene 30 segundos por canción. Miguel escucha y puntúa.</p>
+      </div>
+      <div class="formula">
+        <strong>Cómo se puntúa</strong>
+        <ul>
+          <li><strong>Primera ronda: hasta 6 puntos.</strong> Si la clava, 6. A medias, 3. Si no se la sabe, 0.</li>
+          <li><strong>Segunda ronda: hasta 14 puntos.</strong> La canción es más difícil, y por eso vale más. Si la clava, 14. A medias, 7. Si no se la sabe, 0.</li>
+          <li><strong>Si la lía de verdad: «la ha liado» resta 5 más.</strong> Se resta además de la nota de esa ronda.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Ejemplo:</strong> en la segunda ronda, cantarla a medias suma 7. Si además la lía, se queda en 2.</p>
       </div>
       <div class="card" id="lyrics-card"></div>
       <div class="btn-row">
@@ -1164,7 +1191,18 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 4 · 15 puntos</span>
         <h2>Adivina con emojis</h2>
-        <p>Los cuatro a la vez. Seis pistas indirectas —versos, colaboraciones y títulos que no se ven venir— repartidas en 4 niveles de dificultad: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4 (2º acierto: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). Quien pulsa dice el título: si acierta, cobra según su orden de acierto; <strong>si falla, −1 punto y queda bloqueado en esa pista</strong> mientras los demás siguen. No pulsar no penaliza.</p>
+        <p>Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez.</p>
+      </div>
+      <div class="formula">
+        <strong>Cómo se juega y cómo se puntúa</strong>
+        <ul>
+          <li>Salen unos emojis. Quien crea saber la canción <strong>pulsa su zumbador y dice el título</strong> en voz alta.</li>
+          <li><strong>El orden de acierto reparte los puntos:</strong> el primero que acierta se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos.</li>
+          <li><strong>Cuanto más alto el nivel, más vale acertar:</strong> el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.</li>
+          <li><strong>Si pulsas y fallas: restas 1</strong> y quedas bloqueado en esa pista. Los demás siguen.</li>
+          <li><strong>Si no pulsas:</strong> no sumas, pero tampoco restas.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Ejemplo:</strong> en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.</p>
       </div>
       <div class="card" id="guess-card"></div>
       <div class="btn-row">
@@ -1178,7 +1216,18 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 5 · 15 puntos</span>
         <h2>Adivina por el sonido</h2>
-        <p>Seis canciones repartidas en 4 niveles de dificultad y con más puntos en juego: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4 (2º: 60&nbsp;%; 3º: 40&nbsp;%; 4º: 20&nbsp;%). La página le dice en secreto a Miguel qué poner y qué fragmento usar: en los niveles altos, solo 3 segundos de una estrofa, lejos del estribillo. Quien grita un título y falla: <strong>−1 punto y bloqueado en esa canción</strong>; los demás siguen. No decir nada no penaliza. Que nadie mire la pantalla de Miguel ni el Spotify.</p>
+        <p>Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Miguel pone solo 3, 4 o 5 segundos de cada canción, sin enseñar el título.</p>
+      </div>
+      <div class="formula">
+        <strong>Cómo se juega y cómo se puntúa</strong>
+        <ul>
+          <li>Escucha el trozo. Quien crea saber la canción <strong>pulsa su zumbador y dice el título</strong> en voz alta.</li>
+          <li><strong>El orden de acierto reparte los puntos:</strong> el primero que acierta se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos.</li>
+          <li><strong>Cuanto más alto el nivel, más vale acertar</strong> y más corto es el trozo: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.</li>
+          <li><strong>Si pulsas y fallas: restas 1</strong> y quedas bloqueado en esa canción. Los demás siguen.</li>
+          <li><strong>Si no pulsas:</strong> no sumas, pero tampoco restas.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Ejemplo:</strong> en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.</p>
       </div>
       <div class="card" id="sound-card"></div>
       <div class="btn-row">
@@ -1192,7 +1241,7 @@
       <div class="screen-head">
         <span class="weight-tag">Veredicto</span>
         <h2>Ceremonia final</h2>
-        <p>Tres plazas, cuatro aspirantes. Los números han hablado —penalizaciones por fallos incluidas, sin que nadie baje de 0— y se anuncian como mandan los cánones: uno a uno y con sufrimiento.</p>
+        <p>Tres plazas, cuatro aspirantes. Los puntos ya están contados, con lo que resta cada fallo incluido, y nadie baja de 0. Se anuncian uno a uno y con sufrimiento.</p>
       </div>
 
       <div class="ceremony" id="ceremony"></div>
@@ -1281,6 +1330,25 @@ var QUIZ_LEVELS = [
   { label: "Nivel 3 · Nivel enfermo", base: 7.5, bonus: 0.5 },
   { label: "Nivel 4 · Nivel imposible", base: 12.5, bonus: 0.5 }
 ];
+/* Explicación del quiz, igual en la tele y en los móviles:
+   frases cortas y un ejemplo con números. */
+var QUIZ_EXAMPLE = "Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Si la fallas, pierdes 3.";
+var QUIZ_HOWTO = "Hay 4 niveles. Cada concursante responde una pregunta de cada nivel, en su turno y desde su móvil. Tiene 20 segundos. Acertar suma los puntos del nivel. Responder rápido suma un bonus. Cuanto más alto el nivel, más puntos vale acertar. Máximo en el quiz: 30 puntos. " + QUIZ_EXAMPLE;
+/* Explicaciones de todas las pruebas con el mismo esquema corto:
+   qué hay que hacer, cuánto vale, qué suma, qué resta y un ejemplo.
+   Se reutilizan en la página, la tele, los móviles y el guion. */
+var WRAPPED_HOWTO = "Vale 20 puntos. Cada concursante enseña su captura del Wrapped. Miramos tres cosas: los minutos que ha escuchado a Quevedo, el puesto de Quevedo en su top de artistas y si su canción más escuchada es de Quevedo. Los minutos dan hasta 10 puntos: quien más minutos tenga se lleva los 10, y los demás, la parte que les toque. El puesto da hasta 5: 1º = 5, 2º = 4, 3º = 3, 4º = 2, 5º = 1 y fuera del top 5 = 0. Si su canción más escuchada es de Quevedo, suma 5 más. Aquí no se resta nada. Clara no tiene Premium y no tiene captura: defiende su puesto durante 30 segundos y todos votan en secreto qué puesto merece, del 1º al 4º. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped de los demás vale 18, Clara suma 18.";
+var WRAPPED_SHORT = "Vale 20 puntos. De la captura miramos los minutos de Quevedo (hasta 10), su puesto en tu top de artistas (hasta 5) y si tu canción más escuchada es suya (5). Aquí no se resta nada. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan en secreto qué puesto merece. Ese puesto le da los puntos.";
+var LYRICS_HOWTO = "Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Tiene 30 segundos por canción. Miguel escucha y puntúa. Primera ronda: hasta 6 puntos. Segunda ronda: la canción es más difícil y vale hasta 14. En cada ronda, si la clava se lleva todos los puntos, si la canta a medias se lleva la mitad y si no se la sabe, 0. Si la lía de verdad, Miguel marca «la ha liado» y resta 5 más. Ejemplo: en la segunda ronda, cantarla a medias suma 7; si además la lía, se queda en 2.";
+var LYRICS_SHORT = "Dos rondas, de memoria y sin mirar el móvil. Miguel puntúa. Primera ronda: hasta 6 puntos. Segunda, más difícil: hasta 14. A medias, la mitad. Si la lías, «la ha liado» resta 5 más.";
+var EMOJI_HOWTO = "Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Salen unos emojis: quien crea saber la canción pulsa su zumbador y dice el título en voz alta. El primero que acierta se lleva más puntos; el segundo, menos; el tercero y el cuarto, todavía menos. Cuanto más alto el nivel, más vale acertar: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Si no pulsas, no sumas, pero tampoco restas. Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.";
+var EMOJI_SHORT = "Los cuatro a la vez, en 4 niveles. Pulsa y di el título: el orden de acierto reparte los puntos y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista.";
+var SOUND_HOWTO = "Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Miguel pone solo 3, 4 o 5 segundos de una canción, sin enseñar el título. Quien crea saberla pulsa su zumbador y dice el título en voz alta. El primero que acierta se lleva más puntos; el segundo, menos; el tercero y el cuarto, todavía menos. Cuanto más alto el nivel, más vale acertar y más corto es el trozo: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción. Si no pulsas, no sumas, pero tampoco restas. Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.";
+var SOUND_SHORT = "Los cuatro a la vez, en 4 niveles. Miguel pone 3, 4 o 5 segundos de la canción. Pulsa y di el título: el orden de acierto reparte los puntos y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción.";
+function quizBadgeText(level, base, bonus) {
+  return "Nivel " + level + " de 4 · Acertar vale hasta " + fmt(base + bonus) +
+    " puntos · Fallar −3 · No responder −1";
+}
 var QUIZ = [
   { q: "Bajo el speech de Cruz Cafuné en la intro de «Donde quiero estar» suena de fondo otra canción del disco. ¿Cuál?",
     opts: ["Ahora qué", "Yankee", "Vista al mar", "Ahora y siempre"],
@@ -1573,46 +1641,60 @@ var SCRIPT_SECTIONS = [
     '<p class="stage">[Espera a que estén los cuatro dentro de la sala y la tele enseñe la portada. Lee despacio, como presentador de verdad.]</p>' +
     '<p class="say">«Buenas noches. Bienvenidos a Operación Quédate.»</p>' +
     '<p class="say">«Tenemos cuatro entradas para ver a Quevedo y somos cinco. Yo ya tengo mi plaza —las entradas las compré yo, que para eso es mi cumpleaños—, así que quedan tres plazas para cuatro aspirantes: Guti, Clara, Calvo y Franches. Uno de vosotros se queda fuera.»</p>' +
-    '<p class="say">«Cinco pruebas, cien puntos en juego. Spotify Wrapped, 20. Quiz, 30. Canta el estribillo, 20. Adivina con emojis, 15. Y adivina por el sonido, 15. Y ojo: fallar también resta, así que nada de disparar a lo loco.»</p>' +
+    '<p class="say">«Cinco pruebas, cien puntos en juego. Spotify Wrapped, 20. Quiz, 30. Canta el estribillo, 20. Adivina con emojis, 15. Y adivina por el sonido, 15.»</p>' +
+    '<p class="say">«Antes de cada prueba os diré tres cosas: qué hay que hacer, cuánto suma y cuánto resta. Porque sí: fallar también resta. Nada de disparar a lo loco.»</p>' +
     '<p class="say">«La clasificación va sellada: solo la veo yo. Nadie sabrá cómo va hasta la ceremonia final, donde se anunciará plaza a plaza. El resto de la fiesta puede entrar como tribunal invitado, sin nombre, para una votación secreta que ya llegará.»</p>' +
     '<p class="stage">[Pausa. Mira a los cuatro.]</p>' +
     '<p class="say">«Que gane el más quevedista. Empezamos.»</p>' },
   { id: "wrapped", label: "1 · Wrapped", html:
     '<p class="stage">[Antes de meter datos. Que enseñen las capturas.]</p>' +
     '<p class="say">«Primera prueba: Spotify Wrapped. Vale 20 puntos. Capturas sobre la mesa.»</p>' +
-    '<p class="say">«La fórmula, transparencia total: minutos escuchando a Quevedo, hasta 10 puntos, en proporción al que más minutos tenga. Puesto de Quevedo en vuestro top de artistas: número 1, cinco puntos; número 2, cuatro; número 3, tres; número 4, dos; número 5, uno; fuera del top 5, cero. Y si vuestra canción más escuchada es de Quevedo, cinco puntos más.»</p>' +
-    '<p class="say">«Clara no tiene Spotify Premium, así que no hay captura que valga. Clara: tienes 30 segundos para defender que eres la mayor fan de Quevedo. Cuando acabes, abro la urna.»</p>' +
+    '<p class="say">«Miramos tres cosas de vuestra captura. Una: los minutos que habéis escuchado a Quevedo. Dan hasta 10 puntos: quien más minutos tenga se lleva los 10, y los demás, la parte que les toque. Ejemplo: si el que más tiene mil minutos y tú tienes quinientos, te llevas 5 puntos.»</p>' +
+    '<p class="say">«Dos: el puesto de Quevedo en vuestro top de artistas. Primero, 5 puntos. Segundo, 4. Tercero, 3. Cuarto, 2. Quinto, 1. Y fuera del top 5, cero.»</p>' +
+    '<p class="say">«Y tres: vuestra canción más escuchada. Si es de Quevedo, 5 puntos más. Si es de otro, cero. Y tranquilos: en esta prueba no se resta nada. Solo se suma.»</p>' +
+    '<p class="say">«Clara no tiene Premium y no tiene captura. Clara: tienes 30 segundos para defender tu puesto. Cuando acabes, todos votaremos en secreto qué puesto mereces, del primero al cuarto. Ese puesto te dará los puntos.»</p>' +
     '<p class="stage">[Cronometra la defensa. Al terminar, abre la votación.]</p>' +
-    '<p class="say">«Urna abierta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil, todos valen igual y es secreto de verdad: ni yo veo quién votó qué, solo cuántos votos han llegado. Votad el puesto que ocuparía Clara en el Wrapped, del 1 al 4.»</p>' +
+    '<p class="say">«Urna abierta. Votad en secreto, desde vuestro móvil, qué puesto merece Clara: primera, segunda, tercera o cuarta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil, todos valen igual y nadie —ni yo— ve quién votó qué.»</p>' +
     '<p class="stage">[Cuando estén todos, cierra la urna.]</p>' +
-    '<p class="say">«Urna cerrada. El puesto resultante es la mediana de los votos, y los puntos de Clara se imputan a partir de los Wrapped de los demás: si sale primera, los del mejor; segunda, la media entre el primero y el segundo; tercera, la media entre el segundo y el tercero; cuarta, tres puntos menos que el peor. Sí, es imputación estadística. No, no hay recurso.»</p>' +
+    '<p class="say">«Urna cerrada. Ha salido el puesto de Clara. Y ese puesto le da los puntos: si ha salido primera, se lleva los puntos del mejor Wrapped de los demás; si ha salido segunda o tercera, la media entre los dos puestos vecinos; y si ha salido cuarta, tres puntos menos que el peor.»</p>' +
+    '<p class="say">«Ejemplo, para que se entienda: si el mejor Wrapped vale 18 y Clara ha salido primera, Clara suma 18. Y no, no hay recurso.»</p>' +
     '<p class="say">«Wrapped cerrado. Los puntos quedan sellados conmigo. A la segunda prueba.»</p>' },
   { id: "quiz", label: "2 · Quiz", html:
     '<p class="stage">[Antes de la primera pregunta.]</p>' +
-    '<p class="say">«Segunda prueba: el quiz. Vale 30 puntos y aviso: las preguntas son jodidas. Nada de relleno.»</p>' +
-    '<p class="say">«Cuatro preguntas por aspirante, en 4 niveles. Nivel 1, difícil: 2,5 puntos más hasta 1 por velocidad. Nivel 2, muy jodida: 4,5 más hasta 1. Nivel 3, nivel enfermo: 7,5 más hasta medio punto. Y nivel 4, nivel imposible: 12,5 más hasta medio punto. Máximo: 30.»</p>' +
-    '<p class="say">«Veinte segundos por pregunta. Y cuidado: fallar resta 3 puntos, y quedarse sin responder resta 1. Prohibido soplar, prohibido mirar el móvil. El total nunca baja de cero, pero podéis haceros mucho daño.»</p>' +
+    '<p class="say">«Segunda prueba: el quiz. Vale 30 puntos como máximo. Y aviso: las preguntas son jodidas.»</p>' +
+    '<p class="say">«Funciona así. Hay 4 niveles. Cada uno responde una pregunta de cada nivel. En total, cuatro preguntas por persona.»</p>' +
+    '<p class="say">«Respondéis en vuestro turno, desde vuestro móvil. Tenéis 20 segundos por pregunta.»</p>' +
+    '<p class="say">«Si acertáis, sumáis los puntos de ese nivel. Y si respondéis rápido, sumáis un bonus extra. Cuanto más alto el nivel, más puntos vale acertar: el nivel 1 vale hasta 3,5 puntos; el nivel 2, hasta 5,5; el nivel 3, hasta 8; y el nivel 4, hasta 13.»</p>' +
+    '<p class="say">«Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Pero si la fallas, pierdes 3.»</p>' +
+    '<p class="say">«Eso es lo importante: fallar resta 3 puntos. Y no responder resta 1. Así que pensad antes de tocar.»</p>' +
+    '<p class="say">«Solo vale vuestro móvil para responder. Nada de buscar la respuesta y nada de soplar.»</p>' +
     '<p class="stage">[En cada turno anuncia el nombre y el nivel. Tras responder, lee el dato de la explicación antes de pasar.]</p>' +
     '<p class="say">«Quiz terminado. No pregunten cómo van: la clasificación sigue sellada. A cantar.»</p>' },
   { id: "letras", label: "3 · Estribillo", html:
     '<p class="stage">[Antes del primer turno.]</p>' +
-    '<p class="say">«Tercera prueba: canta el estribillo. Vale 20 puntos. Dos canciones por aspirante, de memoria, sin mirar el móvil.»</p>' +
-    '<p class="say">«La primera es asequible y vale hasta 6: si la clavas, 6; a medias, 3; ni idea, cero. La segunda es muy jodida y vale hasta 14: clavada, 14; a medias, 7; ni idea, cero. Tenéis 30 segundos.»</p>' +
-    '<p class="say">«Y ojo: si la liáis de verdad, puedo marcar “la ha liado” y son 5 puntos menos además de la nota. Yo escucho y yo puntúo. Mi oído, mi ley.»</p>' +
+    '<p class="say">«Tercera prueba: canta el estribillo. Vale 20 puntos.»</p>' +
+    '<p class="say">«Cada uno canta dos estribillos. De memoria, sin mirar el móvil. Tenéis 30 segundos por canción. Yo escucho y yo puntúo.»</p>' +
+    '<p class="say">«Primera ronda: hasta 6 puntos. Si la clavas, 6. A medias, 3. Si no te la sabes, cero.»</p>' +
+    '<p class="say">«Segunda ronda: la canción es más difícil, y por eso vale hasta 14. Si la clavas, 14. A medias, 7. Si no te la sabes, cero.»</p>' +
+    '<p class="say">«Y ojo con esto: si la liáis de verdad, marco “la ha liado” y son 5 puntos menos, además de la nota. Ejemplo: en la segunda ronda, cantarla a medias suma 7; si además la lías, te quedas en 2.»</p>' +
     '<p class="stage">[Da la cuenta atrás solo cuando el aspirante esté listo. No cantes tú la respuesta.]</p>' +
     '<p class="say">«Estribillos terminados. La clasificación, sellada. Ahora, los cuatro a la vez.»</p>' },
   { id: "adivina", label: "4 · Emojis", html:
     '<p class="stage">[Antes de mostrar la primera pista. Dedos en los zumbadores.]</p>' +
-    '<p class="say">«Cuarta prueba: adivina con emojis. Vale 15 puntos. Los cuatro a la vez.»</p>' +
-    '<p class="say">«Seis pistas repartidas en 4 niveles. El primer acierto vale 1,5 puntos en el nivel 1, 2 en el nivel 2, 2,5 en el nivel 3 y 3,5 en el nivel 4. El segundo acierto cobra el 60 por ciento, el tercero el 40 y el cuarto el 20.»</p>' +
-    '<p class="say">«Quien pulse dice el título en voz alta. Si acierta, cobra según su orden de acierto. Si falla, menos 1 punto y queda bloqueado en esa pista mientras los demás siguen. No pulsar no penaliza: el silencio, aquí, es gratis.»</p>' +
+    '<p class="say">«Cuarta prueba: adivina con emojis. Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Y esta vez jugáis los cuatro a la vez.»</p>' +
+    '<p class="say">«Salen unos emojis. Quien crea saber la canción pulsa su zumbador y dice el título en voz alta.»</p>' +
+    '<p class="say">«El orden de acierto reparte los puntos: el primero que acierta se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos. Y cuanto más alto el nivel, más vale acertar: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.»</p>' +
+    '<p class="say">«Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.»</p>' +
+    '<p class="say">«Y lo importante: si pulsas y fallas, restas 1 punto y quedas bloqueado en esa pista. Los demás siguen. Si no pulsas, no sumas, pero tampoco restas.»</p>' +
     '<p class="stage">[Si están atascados, puedes enseñar la pista escrita. Cierra cada pista revelando el título.]</p>' +
     '<p class="say">«Emojis terminados. Queda una prueba y la clasificación sigue sin verse. A escuchar.»</p>' },
   { id: "sonido", label: "5 · Sonido", html:
     '<p class="stage">[Que nadie mire tu pantalla ni el Spotify. Prepara cada canción en secreto.]</p>' +
-    '<p class="say">«Quinta y última prueba: adivina por el sonido. Vale 15 puntos, igual que los emojis.»</p>' +
-    '<p class="say">«Seis canciones en 4 niveles: primer acierto, 1,5 en el nivel 1; 2 en el 2; 2,5 en el 3; y 3,5 en el 4. Segundo acierto, 60 por ciento; tercero, 40; cuarto, 20. En los niveles altos pondré solo 3 segundos de una estrofa, lejos del estribillo.»</p>' +
-    '<p class="say">«Gritad el título y pulsad vuestro zumbador. Si falláis, menos 1 y bloqueados en esa canción. Callarse no penaliza.»</p>' +
+    '<p class="say">«Quinta y última prueba: adivina por el sonido. Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Jugáis los cuatro a la vez, igual que con los emojis.»</p>' +
+    '<p class="say">«Yo pondré solo 3, 4 o 5 segundos de una canción, sin enseñar el título. Quien crea saberla pulsa su zumbador y dice el título en voz alta.»</p>' +
+    '<p class="say">«El orden de acierto reparte los puntos: el primero que acierta se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos. Y cuanto más alto el nivel, más vale acertar y más corto es el trozo: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.»</p>' +
+    '<p class="say">«Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.»</p>' +
+    '<p class="say">«Y lo importante: si pulsas y fallas, restas 1 punto y quedas bloqueado en esa canción. Los demás siguen. Si no pulsas, no sumas, pero tampoco restas.»</p>' +
     '<p class="stage">[Fragmento corto y para. Da el veredicto por orden de llegada.]</p>' +
     '<p class="say">«Sonido terminado. Se acabaron las pruebas. Todo lo que habéis sumado —y restado— está sellado conmigo. Que nadie se levante: viene la ceremonia final.»</p>' },
   { id: "final", label: "Ceremonia", html:
@@ -1750,7 +1832,7 @@ function claraCard(p) {
     '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[CLARA] + '"></span>' +
     '<span data-name-for="' + CLARA + '">' + esc(p.name) + '</span>' +
     '<span class="badge-nopremium">Sin Premium</span></h3>' +
-    '<p class="clara-note">No tiene Spotify Premium, así que no hay captura que valga. Tiene <strong>30 segundos para defender</strong> que es la mayor fan y todo el tribunal vota en secreto el puesto que ocuparía en el Wrapped: los demás concursantes, Miguel si quiere y cualquier invitado de la fiesta que entre en la sala como Tribunal invitado. Rellena primero los datos de los demás: sus puntos se imputan a partir de los suyos.</p>' +
+    '<p class="clara-note">Clara no tiene Premium y no tiene captura. Tiene <strong>30 segundos para defender su puesto</strong>. Después, todos votan en secreto qué puesto merece, del 1º al 4º: los demás concursantes, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. <strong>Ese puesto le da los puntos:</strong> si sale 1ª, los del mejor Wrapped de los demás; si sale 4ª, 3 menos que el peor. Rellena primero los datos de los demás.</p>' +
     '<div class="field"><label for="song-' + CLARA + '">Canción que jura que es su más escuchada <span class="hint">(declaración jurada, no puntúa)</span></label>' +
     '<input type="text" id="song-' + CLARA + '" data-wrapped="song" data-player="' + CLARA + '" value="' + esc(p.wrapped.song) + '" placeholder="Ej.: Columbia" autocomplete="off"></div>' +
     '<p class="vote-title">🗳️ Urna secreta del tribunal</p>' +
@@ -1770,7 +1852,7 @@ function renderClaraVotePanel() {
     (claraPhase === "idle" ? "Votación sin abrir. Cuando Clara acabe su defensa, ábrela y a cada móvil del tribunal le saldrá su papeleta." :
      claraPhase === "open" ? "Votación abierta y sellada: aquí solo se ve cuántos votos han llegado, nunca quién votó qué." +
        (guests ? " Tribunal invitado conectado: " + guests + "." : "") :
-     "Votación cerrada. Solo se revela el puesto resultante (la mediana), sin desglose por votante.") +
+     "Votación cerrada. Solo se revela el puesto que ha salido, sin decir quién votó qué.") +
     '</p></div>';
   if (claraPhase === "idle") {
     html += '<button class="btn btn-primary" data-clara-action="open" style="width:100%">Abrir la votación secreta</button>';
@@ -1789,7 +1871,7 @@ function renderClaraVotePanel() {
   } else {
     var s = claraWrappedScore();
     html += '<div class="feedback" style="margin-top:0"><span class="verdict">Puesto resultante: ' +
-      fmt(s.puestoMedio) + 'º</span>Mediana de ' + count + (count === 1 ? " voto" : " votos") +
+      fmt(s.puestoMedio) + 'º</span>Ha salido de ' + count + (count === 1 ? " voto secreto" : " votos secretos") +
       (scoresVisibleHere()
         ? '. Clara suma <strong>' + fmt(s.total) + ' puntos</strong> en el Wrapped.'
         : '. Los puntos de Clara quedan sellados: solo los ve Miguel.') +
@@ -1860,16 +1942,16 @@ function renderWrappedScores() {
     if (!scoresVisibleHere()) {
       ptsEl.textContent = "🔒";
       brEl.textContent = i === CLARA && claraPhase === "closed" && s.votesCast
-        ? "puntos sellados · puesto resultante " + fmt(s.puestoMedio) + "º (mediana de " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + ") · solo los ve Miguel"
+        ? "puntos sellados · puesto que ha salido: " + fmt(s.puestoMedio) + "º (" + s.votesCast + (s.votesCast === 1 ? " voto secreto" : " votos secretos") + ") · solo los ve Miguel"
         : "puntos sellados · solo los ve Miguel hasta la ceremonia final";
       return;
     }
     ptsEl.textContent = fmt(s.total);
     if (i === CLARA) {
       brEl.textContent = claraPhase === "closed" && s.votesCast
-        ? "de 20 · puesto resultante " + fmt(s.puestoMedio) + "º (mediana de " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + ") · imputación por votación secreta"
+        ? "de 20 · puesto que ha salido: " + fmt(s.puestoMedio) + "º (" + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + " en secreto) · ese puesto le da los puntos"
         : claraPhase === "open"
-          ? "de 20 · urna sellada con " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + " · los puntos se imputan al cerrar"
+          ? "de 20 · urna sellada con " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + " · al cerrar, el puesto que salga le da los puntos"
           : "de 20 · esperando a que Miguel abra la votación secreta";
     } else {
       brEl.textContent = "de 20 · minutos " + fmt(s.minPts) + " + puesto " + fmt(s.rankPts) + " + canción top " + fmt(s.songPts);
@@ -1930,9 +2012,9 @@ function renderQuiz() {
   var opts = quiz.order[quiz.turn];
   var lvl = QUIZ_LEVELS[roundOf(quiz.turn) - 1];
   card.innerHTML = turnBanner(quiz.turn, QUIZ.length) +
-    '<span class="difficulty level-' + roundOf(quiz.turn) + '">' + lvl.label +
-    ' · Acierto ' + fmt(lvl.base) + ' + hasta ' + fmt(lvl.bonus) + ' por velocidad' +
-    ' · Fallo −3 · Sin responder −1</span>' +
+    '<span class="difficulty level-' + roundOf(quiz.turn) + '">' +
+    quizBadgeText(roundOf(quiz.turn), lvl.base, lvl.bonus) + '</span>' +
+    '<p class="quiz-howto">Tiene 20 segundos. Cuanto más rápido acierte, más bonus suma.</p>' +
     '<div class="timer-wrap"><div class="timer-track"><div class="timer-fill" id="quiz-timer-fill"></div></div>' +
     '<span class="timer-num" id="quiz-timer-num">20</span></div>' +
     '<p class="question">' + esc(item.q) + '</p>' +
@@ -2006,7 +2088,7 @@ function renderLyrics() {
     ' · Hasta ' + fmt(song.max) + ' puntos · La ha liado: −5</span></div>' +
     '<p class="progress-note" style="text-align:center">Canta el estribillo de…</p>' +
     '<p class="song-title">«' + esc(song.title) + '»</p>' +
-    '<p class="muted" style="text-align:center">Sin mirar el móvil. Miguel escucha y puntúa.</p>' +
+    '<p class="howto-line">' + LYRICS_SHORT + '</p>' +
     '<div class="timer-wrap" style="margin-top:18px"><div class="timer-track"><div class="timer-fill" id="lyrics-timer-fill"></div></div>' +
     '<span class="timer-num" id="lyrics-timer-num">30</span></div>' +
     '<div style="text-align:center"><button class="btn btn-ghost" id="lyrics-start">Empezar cuenta atrás (30 s)</button></div>' +
@@ -2189,7 +2271,7 @@ function raceBreakdownHtml(st, top) {
     (rest.length
       ? '<p class="progress-note" style="text-align:center;margin-top:10px">Sin pulsar ni decir título: ' +
         rest.map(function (i) { return esc(players[i].name || "—"); }).join(", ") +
-        ' · 0 pts, sin penalización</p>' : "");
+        ' · 0 pts, sin restar nada</p>' : "");
 }
 function difficultyTag(level, top) {
   return '<div style="text-align:center"><span class="difficulty level-' + level + '">' +
@@ -2219,8 +2301,7 @@ function renderGuess() {
   if (guess.phase === "ready") {
     card.innerHTML = raceBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">Dedos en los pulsadores…</p>' +
-      '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">Pista indirecta, sin regalar el título. ' +
-      'Quien pulse dice la canción al momento: si acierta cobra según su orden de acierto; si falla, −1 y bloqueado en esta pista. No pulsar no penaliza.</p>' +
+      '<p class="howto-line">' + EMOJI_HOWTO + '</p>' +
       pointsChips(item.top) +
       '<div class="btn-row" style="justify-content:center">' +
       '<button class="btn btn-primary" id="guess-show">Mostrar la pista</button></div>';
@@ -2242,7 +2323,7 @@ function renderGuess() {
       '<div class="btn-row">' +
       '<button class="btn btn-ghost" id="guess-undo"' + (guess.history.length ? "" : " disabled") + '>Deshacer último</button>' +
       '<button class="btn btn-primary" id="guess-close"' + (guess.queue.length ? " disabled" : "") + '>' +
-      (raceResolved(guess) ? "Cerrar pista y revelar" : "Nadie la sabe: revelar sin penalización") + '</button>' +
+      (raceResolved(guess) ? "Cerrar pista y revelar" : "Nadie la sabe: revelar sin restar nada") + '</button>' +
       '</div>';
     card.querySelectorAll("[data-buzz]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -2348,13 +2429,14 @@ function renderSound() {
   if (sound.phase === "race") {
     card.innerHTML = soundBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">¡Dale al play! Fragmento corto</p>' +
-      '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">En cuanto alguien grite un título, pulsa su nombre (o que pulse su zumbador en el móvil) y da el veredicto: acierto cobra según el orden de acierto; fallo, −1 y bloqueado en esta canción. Los demás siguen. Callarse no penaliza.</p>' +
+      '<p class="howto-line">' + SOUND_HOWTO + '</p>' +
+      '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">En cuanto alguien diga un título, pulsa su nombre (o que pulse su zumbador en el móvil) y da el veredicto.</p>' +
       '<div class="buzz-grid">' + raceButtons(sound, item.top, "data-hit", "Pulsa cuando la diga") + '</div>' +
       raceLastHtml(sound) + raceVerdictHtml(sound, item.top, "data-sound-verdict") +
       '<div class="btn-row">' +
       '<button class="btn btn-ghost" id="sound-undo"' + (sound.history.length ? "" : " disabled") + '>Deshacer último</button>' +
       '<button class="btn btn-primary" id="sound-close"' + (sound.queue.length ? " disabled" : "") + '>' +
-      (raceResolved(sound) ? "Cerrar ronda y revelar" : "Nadie la sabe: revelar sin penalización") + '</button>' +
+      (raceResolved(sound) ? "Cerrar ronda y revelar" : "Nadie la sabe: revelar sin restar nada") + '</button>' +
       '</div>';
     card.querySelectorAll("[data-hit]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -3755,7 +3837,7 @@ function playerWaiting(title, text) {
 }
 function claraBallotHtml() {
   return '<div class="card player-card"><p class="question">🗳️ Voto secreto del tribunal</p>' +
-    '<p class="muted">Clara no tiene Wrapped. Tras su defensa, ¿qué puesto merece en el ranking de fans? Tu voto entra en una urna sellada: ni Miguel ni Clara ni nadie sabrá qué votaste, y no se puede cambiar. Solo se revelará el puesto resultante.</p>' +
+    '<p class="muted">' + WRAPPED_SHORT + '<br><br>Tu voto es secreto: ni Miguel ni Clara ni nadie sabrá qué votaste, y no se puede cambiar. Al cerrar la urna solo se dirá el puesto que ha salido.</p>' +
     '<div class="vote-grid">' + [1, 2, 3, 4].map(function (v) {
       return '<button class="judge ' + (v === 1 ? "judge-good" : v === 4 ? "judge-bad" : "judge-mid") +
         '" data-clara-vote-btn="' + v + '">' + v + 'ª<small>' +
@@ -3804,12 +3886,13 @@ function renderPlayerState() {
         "Sellado. Cuando Miguel cierre la urna se revelará solo el puesto resultante de Clara, sin desglose. Gracias por votar: tu trabajo aquí ha terminado… hasta que cierren.");
     } else if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
-        "Puesto resultante de Clara: <strong>" + fmt(clara.result.puesto) + "º</strong> (mediana de " +
+        "El puesto que ha salido para Clara es el <strong>" + fmt(clara.result.puesto) + "º</strong>, de " +
         clara.result.count + (clara.result.count === 1 ? " voto" : " votos") +
         "). Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Quién votó qué no lo sabe nadie. A seguir la fiesta.");
     } else {
       body.innerHTML = playerWaiting("Tribunal invitado 🗳️",
-        "Estás dentro, sin nombre. Solo participas en una cosa: votar en secreto el puesto de Clara cuando Miguel abra la urna tras su defensa. No cierres esta pestaña; la papeleta aparecerá aquí.");
+        "Estás dentro, sin nombre. Solo participas en una cosa: la votación de Clara.<br><br>" + WRAPPED_SHORT +
+        "<br><br>Cuando Miguel abra la urna, tu papeleta aparecerá aquí. No cierres esta pestaña.");
     }
     return;
   }
@@ -3834,21 +3917,21 @@ function renderPlayerState() {
 
   if (st.screen === "inicio") {
     body.innerHTML = playerWaiting("Estás dentro, " + esc(nameOf(me)),
-      "Miguel manda desde su pantalla. Cuando empiece una prueba, aquí aparecerá lo tuyo: responder, pulsar el zumbador o votar. No cierres esta pestaña.");
+      "Son cinco pruebas y 100 puntos en total: Wrapped, 20; quiz, 30; estribillo, 20; emojis, 15; y sonido, 15. Antes de cada prueba se explica qué hay que hacer, cuánto suma y cuánto resta. Cuando empiece, aquí aparecerá lo tuyo: responder, cantar, pulsar el zumbador o votar. No cierres esta pestaña.");
     return;
   }
   if (st.screen === "wrapped") {
     if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
-        "Puesto resultante de Clara: <strong>" + fmt(clara.result.puesto) + "º</strong> (mediana de " +
+        "El puesto que ha salido para Clara es el <strong>" + fmt(clara.result.puesto) + "º</strong>, de " +
         clara.result.count + (clara.result.count === 1 ? " voto" : " votos") +
         "). Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Sin desglose: nadie sabe quién votó qué.");
     } else if (me === CLARA) {
       body.innerHTML = playerWaiting("Defiende tu puesto, Clara",
-        "30 segundos para convencer al tribunal de que eres la mayor fan de Quevedo. Después Miguel abrirá la urna y votarán en secreto desde sus móviles, invitados incluidos.");
+        WRAPPED_SHORT + "<br><br>Tienes 30 segundos para defender tu puesto. Después, todos votarán en secreto desde sus móviles, invitados incluidos.");
     } else {
       body.innerHTML = playerWaiting("Tribunal, a la espera 🗳️",
-        "Clara defiende su puesto y Miguel abrirá la urna secreta. Tu papeleta aparecerá aquí; nadie verá tu voto.");
+        WRAPPED_SHORT + "<br><br>Clara defiende su puesto y Miguel abrirá la urna secreta. Tu papeleta aparecerá aquí; nadie verá tu voto.");
     }
     return;
   }
@@ -3873,8 +3956,9 @@ function renderPlayerState() {
     if (q.player === me) {
       body.innerHTML = '<div class="card"><div class="turn-banner"><span class="turn-who">Tu turno</span>' +
         '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
-        '<div style="text-align:center"><span class="difficulty level-' + q.level + '">Nivel ' + q.level +
-        ' · Acierto ' + fmt(q.base) + ' + hasta ' + fmt(q.bonus) + ' · Fallo −3 · Sin responder −1</span></div>' +
+        '<div style="text-align:center"><span class="difficulty level-' + q.level + '">' +
+        quizBadgeText(q.level, q.base, q.bonus) + '</span></div>' +
+        '<p class="quiz-howto">Es tu turno. Tienes 20 segundos. Responder rápido suma un bonus. ' + QUIZ_EXAMPLE + '</p>' +
         '<div class="timer-wrap"><div class="timer-track"><div class="timer-fill" id="pq-fill"></div></div>' +
         '<span class="timer-num" id="pq-num">20</span></div>' +
         '<p class="question">' + esc(q.q) + '</p>' +
@@ -3902,8 +3986,9 @@ function renderPlayerState() {
       return;
     }
     body.innerHTML = playerWaiting("Turno de " + esc(nameOf(q.player)),
-      "Nivel " + q.level + " · Pregunta " + (q.turn + 1) + " de 16: «" + esc(q.q) +
-      "»<br>Acierto " + fmt(q.base) + " + hasta " + fmt(q.bonus) + "; fallo −3. Tu turno llega enseguida. Prohibido soplar.");
+      QUIZ_HOWTO + "<br><br>Ahora va la pregunta " + (q.turn + 1) + " de 16, de nivel " + q.level +
+      ": acertar vale hasta " + fmt(q.base + q.bonus) + " puntos. Fallar resta 3. No responder resta 1." +
+      "<br>«" + esc(q.q) + "»<br>Tu turno llega enseguida. Prohibido soplar.");
     return;
   }
   if (st.screen === "letras") {
@@ -3924,12 +4009,12 @@ function renderPlayerState() {
         ' · Hasta ' + fmt(l.max) + ' puntos · La ha liado: −5</span></div>' +
         '<p class="progress-note">Te toca cantar el estribillo de…</p>' +
         '<p class="song-title">«' + esc(l.song) + '»</p>' +
-        '<p class="muted">De memoria, sin mirar el móvil. Miguel escucha y puntúa.</p></div>';
+        '<p class="howto-line">' + LYRICS_SHORT + '</p></div>';
       vibrate([80, 60, 80]);
     } else {
       body.innerHTML = playerWaiting("Canta " + esc(nameOf(l.player)),
-        "Nivel " + l.level + " (hasta " + fmt(l.max) + " puntos) · Estribillo de «" + esc(l.song) +
-        "». Si la lía, −5. Escucha, ríete y prepara el tuyo.");
+        LYRICS_SHORT + "<br><br>Ahora canta el estribillo de «" + esc(l.song) +
+        "», en la ronda " + l.level + ": vale hasta " + fmt(l.max) + " puntos. Escucha y prepara el tuyo.");
     }
     return;
   }
@@ -3942,8 +4027,8 @@ function renderPlayerState() {
     }
     if (g.phase === "ready") {
       body.innerHTML = playerWaiting("Dedos en el zumbador…",
-        "Nivel " + g.level + " de 4 · Primer acierto: " + fmt(g.top) + " puntos · Fallo: −1 y bloqueado. " +
-        "Pista " + (g.turn + 1) + " de 6. En cuanto salgan los emojis, pulsa y di el título.");
+        EMOJI_HOWTO + "<br><br>Ahora va la pista " + (g.turn + 1) + " de 6, de nivel " + g.level +
+        ": el primer acierto vale " + fmt(g.top) + " puntos.");
       return;
     }
     if (g.phase === "buzz") {
@@ -3959,7 +4044,7 @@ function renderPlayerState() {
                      failedMe ? "−1 punto y bloqueado en esta pista. Los demás siguen." :
                      queuePos === 0 ? "Dilo ahora, en voz alta. Si fallas: −1 y bloqueado." :
                      queuePos > 0 ? "Espera tu veredicto: Miguel va por orden de pulsación." :
-                     "Pulsa en cuanto la sepas y di el título. Fallar resta 1 y te bloquea; no pulsar no penaliza.";
+                     "Pulsa en cuanto la sepas y di el título. Si pulsas y fallas, restas 1 y quedas bloqueado. Si no pulsas, no restas nada.";
       body.innerHTML = '<div class="card player-card">' +
         '<div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
         ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
@@ -3987,11 +4072,11 @@ function renderPlayerState() {
     var gHit = g.hitOrder.indexOf(me);
     body.innerHTML = '<div class="card player-card"><p class="progress-note">Era…</p>' +
       '<p class="song-title">«' + esc(g.answer) + '»</p><p class="muted">' +
-      (g.skipped ? "Nadie la sabía. Sin puntos ni penalización." :
+      (g.skipped ? "Nadie la sabía. Nadie suma ni resta en esta pista." :
         gHit >= 0 ? "Has acertado en el puesto " + (gHit + 1) + "º: <strong>+" +
                     fmt(racePointsFor(g.top)[gHit]) + " puntos</strong>." :
         g.failed.indexOf(me) >= 0 ? "Pulsaste… y fallaste: <strong>−1 punto</strong> y bloqueado en esta pista." :
-        "No pulsaste en esta pista: 0 puntos, sin penalización.") + '</p></div>';
+        "No pulsaste en esta pista: 0 puntos y no restas nada.") + '</p></div>';
     return;
   }
   if (st.screen === "sonido") {
@@ -4003,8 +4088,8 @@ function renderPlayerState() {
     }
     if (so.phase === "secret") {
       body.innerHTML = playerWaiting("Miguel prepara la canción " + (so.turn + 1) + " de 6",
-        "Nivel " + so.level + " de 4 · Primer acierto: " + fmt(so.top) + " puntos · Fallo: −1 y bloqueado. " +
-        "Escucha bien: sonará un fragmento corto, lejos del estribillo en los niveles altos. Grita el título y pulsa tu zumbador.");
+        SOUND_HOWTO + "<br><br>Ahora va la canción " + (so.turn + 1) + " de 6, de nivel " + so.level +
+        ": el primer acierto vale " + fmt(so.top) + " puntos. Escucha bien.");
       return;
     }
     if (so.phase === "race") {
@@ -4020,7 +4105,7 @@ function renderPlayerState() {
                   sFailed ? "−1 punto y bloqueado en esta canción. Los demás siguen." :
                   sQueue === 0 ? "Dilo ahora. Si fallas: −1 y bloqueado." :
                   sQueue > 0 ? "Espera tu veredicto: Miguel va por orden de llegada." :
-                  "Grita el título y pulsa. Fallar resta 1 y te bloquea; callarse no penaliza.";
+                  "Di el título y pulsa. Si pulsas y fallas, restas 1 y quedas bloqueado. Si no pulsas, no restas nada.";
       body.innerHTML = '<div class="card player-card">' +
         '<div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
         ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1</span></div>' +
@@ -4049,7 +4134,7 @@ function renderPlayerState() {
       (soHit >= 0 ? "La pillaste en el puesto " + (soHit + 1) + "º: <strong>+" +
                     fmt(racePointsFor(so.top)[soHit]) + " puntos</strong>." :
        so.failed.indexOf(me) >= 0 ? "Gritaste otro título: <strong>−1 punto</strong> y bloqueado en esta canción." :
-       "Esa se te escapó: 0 puntos, sin penalización.") + '</p></div>';
+       "Esa se te escapó: 0 puntos y no restas nada.") + '</p></div>';
     return;
   }
   body.innerHTML = playerWaiting("Espera a Miguel", "La siguiente prueba aparecerá aquí.");
@@ -4222,11 +4307,11 @@ function renderTv() {
       '<div class="setlist" style="margin-top:22px" aria-hidden="true"><span>Quédate</span><i>✦</i><span>Columbia</span><i>✦</i><span>Playa del Inglés</span><i>✦</i><span>Vista al mar</span><i>✦</i><span>Cayó la noche</span><i>✦</i><span>Punto G</span><i>✦</i><span>Sin señal</span><i>✦</i><span>Buenas</span></div>';
   } else if (st.screen === "wrapped") {
     var claraTxt = st.clara.phase === "open"
-      ? "🗳️ Urna abierta: tribunal, votad en secreto desde vuestros móviles. Ni Miguel ni Clara ven quién vota qué."
+      ? WRAPPED_SHORT + " 🗳️ Urna abierta: votad en secreto desde vuestros móviles. Ni Miguel ni Clara ven quién vota qué."
       : st.clara.phase === "closed" && st.clara.result
-        ? "🗳️ Urna cerrada. Puesto resultante de Clara: " + fmt(st.clara.result.puesto) +
-          "º. Sus puntos quedan sellados: solo los ve Miguel. Sin desglose: nadie sabe quién votó qué."
-        : "Clara defiende su puesto ante el tribunal. Después se abre la urna secreta.";
+        ? "🗳️ Urna cerrada. El puesto que ha salido para Clara es el " + fmt(st.clara.result.puesto) +
+          "º, y ese puesto le da los puntos. Los puntos quedan sellados: solo los ve Miguel. Nadie sabe quién votó qué."
+        : WRAPPED_SHORT + " Clara defiende su puesto y después se abre la urna secreta.";
     html = '<div class="screen-head"><span class="weight-tag">Prueba 1 · 20 puntos</span>' +
       '<h2>Spotify Wrapped</h2><p>' + claraTxt + '</p></div>' +
       '<div class="tv-wrapped-grid">' + [0, 1, 2, 3].map(function (i) {
@@ -4241,13 +4326,15 @@ function renderTv() {
     if (q.done) {
       html = tvSummary("Miguel sigue con la siguiente prueba desde su mando.");
     } else {
-      html = '<div class="screen-head"><span class="weight-tag">Prueba 2 · 30 puntos</span><h2>Quiz Quevedo</h2></div>' +
+      html = '<div class="screen-head"><span class="weight-tag">Prueba 2 · 30 puntos</span><h2>Quiz Quevedo</h2>' +
+        '<p>4 niveles. Una pregunta de cada nivel por concursante. 20 segundos por turno.</p></div>' +
         '<div class="tv-card">' +
         '<div class="turn-banner" style="justify-content:center"><span class="turn-who">' +
         '<span class="sb-dot" style="background:' + PLAYER_COLORS[q.player] + '"></span>Turno de ' + esc(tvName(q.player)) + '</span>' +
         '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
-        '<div style="text-align:center"><span class="difficulty level-' + q.level + '">Nivel ' + q.level +
-        ' · Acierto ' + fmt(q.base) + ' + hasta ' + fmt(q.bonus) + ' · Fallo −3 · Sin responder −1</span></div>' +
+        '<div style="text-align:center"><span class="difficulty level-' + q.level + '">' +
+        quizBadgeText(q.level, q.base, q.bonus) + '</span></div>' +
+        '<p class="quiz-howto">' + QUIZ_HOWTO + '</p>' +
         (q.answered ? "" : tvTimerHtml("tv-quiz-timer")) +
         '<p class="tv-question">' + esc(q.q) + '</p>' +
         '<div class="tv-options">' + q.opts.map(function (o) {
@@ -4285,7 +4372,7 @@ function renderTv() {
         ' · Hasta ' + fmt(l.max) + ' puntos · La ha liado: −5</span></div>' +
         '<p class="progress-note" style="text-align:center">Canta el estribillo de…</p>' +
         '<p class="tv-song">«' + esc(l.song) + '»</p>' +
-        '<p class="muted" style="text-align:center;margin-top:14px;font-size:1.15rem">De memoria, sin mirar el móvil. Miguel escucha y puntúa desde su mando.</p>' +
+        '<p class="howto-line" style="margin-top:16px">' + LYRICS_HOWTO + '</p>' +
         '<div style="margin-top:22px">' + tvTimerHtml("tv-lyrics-timer") + '</div></div>';
     }
   } else if (st.screen === "adivina") {
@@ -4297,11 +4384,13 @@ function renderTv() {
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
         ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Dedos en los pulsadores…</p>' +
-        '<p class="muted" style="margin-top:14px;font-size:1.15rem">Pista ' + (g.turn + 1) + ' de 6. En cuanto salgan los emojis, pulsad y decid el título.</p></div>';
+        '<p class="howto-line" style="margin-top:16px">' + EMOJI_HOWTO + '</p>' +
+        '<p class="muted" style="margin-top:10px;font-size:1.15rem">Ahora va la pista ' + (g.turn + 1) + ' de 6.</p></div>';
     } else if (g.phase === "buzz") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 4 · 15 puntos</span><h2>Adivina con emojis</h2></div>' +
         '<div class="tv-card"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
         ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
+        '<p class="howto-line" style="margin-top:14px">' + EMOJI_SHORT + '</p>' +
         '<p class="tv-clue">' + g.clue + '</p>' +
         (g.hint ? '<p class="feedback" style="text-align:center;font-size:1.15rem">Pista: ' + esc(g.hint) + '</p>' : "") +
         tvRaceChips(g) + '</div>';
@@ -4321,12 +4410,13 @@ function renderTv() {
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
         ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Miguel prepara<br>la canción ' + (so.turn + 1) + ' de 6 🎧</p>' +
-        '<p class="muted" style="margin-top:14px;font-size:1.15rem">Escuchad bien: sonará un fragmento corto. Gritad el título y pulsad vuestro zumbador.</p></div>';
+        '<p class="howto-line" style="margin-top:16px">' + SOUND_HOWTO + '</p></div>';
     } else if (so.phase === "race") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
         ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">¡Escucha! 🔊</p>' +
+        '<p class="howto-line" style="margin-top:14px">' + SOUND_SHORT + '</p>' +
         tvRaceChips(so) + '</div>';
     } else {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
