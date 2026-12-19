@@ -1094,6 +1094,45 @@
     .tv-stage .metric-bar{grid-template-columns:62px 1fr 84px;font-size:.76rem}
     .tv-stage .rank-penalties{font-size:.8rem;margin-top:6px}
   }
+
+  /* ---------- Presentación de cada prueba + Wrapped guiado ---------- */
+  .present-panel{margin-bottom:22px;border-top:12px solid var(--yellow)}
+  .present-panel h2{font-size:1.7rem;color:var(--ink);text-shadow:none}
+  .present-panel .say-box{background:#ffe9bd;border:3px solid var(--line);border-radius:14px 5px 14px 5px;padding:14px 16px;margin:14px 0;font-size:1.22rem;line-height:1.5}
+  .present-panel .say-box p{margin:0 0 10px;font-weight:700}
+  .present-panel .say-box p:last-child{margin-bottom:0}
+  .present-panel .stage-note{color:var(--muted);font-style:italic;font-weight:600}
+  .btn-huge{display:flex;width:100%;min-height:76px;font-size:1.35rem;padding:16px 20px;margin-top:16px;text-align:center}
+  .btn-discreet{min-height:44px;padding:7px 14px;font-size:.92rem;box-shadow:none}
+  .guided-steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .guided-step{border:2.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.85rem;background:#fff;color:var(--muted)}
+  .guided-step.now{background:var(--red);color:#fff}
+  .guided-step.done{background:var(--green);color:#fff}
+  .say-line{background:#ffe9bd;border:3px solid var(--line);border-radius:14px 5px 14px 5px;padding:12px 16px;margin:14px 0;font-size:1.18rem;line-height:1.45;font-weight:700}
+  .semaphore{display:grid;gap:8px;margin:14px 0}
+  .sem-row{display:flex;align-items:center;gap:10px;border:2.5px solid var(--line);border-radius:12px 4px 12px 4px;background:#fff;padding:10px 14px;font-weight:800}
+  .sem-row .sem-name{font-size:1.1rem}
+  .sem-row .sem-status{margin-left:auto;text-align:right;color:var(--muted);font-size:.95rem}
+  .sem-row.ok{background:var(--ok-bg)}
+  .sem-row.ok .sem-status{color:var(--green-dark)}
+  .sem-row.bad{background:var(--bad-bg)}
+  .sem-row.bad .sem-status{color:var(--bad)}
+  .real-summary{border:3px dashed var(--red);border-radius:14px 5px 14px 5px;background:#fff3f0;padding:12px 16px;margin:14px 0}
+  .real-summary h4{margin:0 0 8px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--bad)}
+  .real-summary p{font-weight:700;margin:4px 0}
+  .correct-details{margin:0 0 18px}
+  .correct-details>summary{cursor:pointer;font-weight:800;border:3px dashed var(--sea-dark);border-radius:14px 5px 14px 5px;background:#e2f0ff;color:var(--ink);padding:14px 16px;min-height:52px}
+  .correct-details .correct-body{margin-top:14px;display:grid;gap:16px}
+  .correct-card{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:16px 6px 16px 6px;padding:16px}
+  .correct-card h4{margin:0 0 12px;font-size:1.1rem}
+  .secondary-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  body.remote-mode #screen-wrapped .formula{display:none}
+  body.remote-mode #wrapped-grid{display:none}
+  body.remote-mode #wrapped-nav-row{display:none}
+  .verdict-flash .vf-title.long{font-size:clamp(2.3rem,min(9vh,13vw),5.2rem);line-height:1}
+  .verdict-flash .vf-card{max-height:100dvh;overflow:hidden}
+  .tv-present .howto{max-width:92ch}
+  .tv-present h2{font-size:clamp(3rem,8vh,5.6rem)}
 </style>
 </head>
 <body>
@@ -1208,6 +1247,9 @@
   </main>
 
   <main id="presenter-main" hidden>
+    <!-- ============ PRESENTAR LA PRUEBA (solo presentador) ============ -->
+    <section class="card present-panel" id="present-panel" aria-label="Presentar la prueba" hidden></section>
+
     <!-- ============ GUION DE MIGUEL (solo presentador) ============ -->
     <section class="card script-panel" id="script-panel" aria-label="Guion de Miguel">
       <div class="script-head">
@@ -1449,8 +1491,9 @@
         <p class="howto-example">Ejemplo: el mejor Wrapped vale 18 y Clara sale 1ª → Clara suma 18.</p>
       </div>
       <div class="card wrapped-control" id="wrapped-control"></div>
+      <div id="wrapped-correct"></div>
       <div class="grid2" id="wrapped-grid"></div>
-      <div class="btn-row">
+      <div class="btn-row" id="wrapped-nav-row">
         <button class="btn btn-ghost" data-goto="inicio">Atrás</button>
         <button class="btn btn-primary" data-goto="quiz">Cerrar el Wrapped y al quiz</button>
       </div>
@@ -1637,7 +1680,7 @@ var claraVotedTokens = {};
    corregirlos en la tarjeta de cada uno antes de revelar.
    La clasificación sigue sellada. */
 var WRAPPED_PLAYERS = [0, 2, 3];
-var wrappedPhase = "declare"; /* declare | reveal | done */
+var wrappedPhase = "waiting"; /* waiting | declare | reveal | done */
 var wrappedSubmitted = [false, false, false, false];
 var wrappedSource = ["", "", "", ""]; /* movil | mano */
 function emptyWrappedReal() {
@@ -1828,6 +1871,48 @@ function howtoHtml(key, variant) {
       '<p class="howto-example">' + h.example + '</p>') +
     '</div>';
 }
+var TEST_INFO = {
+  wrapped: { num: 1, name: "Spotify Wrapped", points: 20, howto: "wrapped",
+    script: [
+      "«Primera prueba: Spotify Wrapped. Vale 20 puntos.»",
+      "«Guti, Calvo y Franches: desde vuestro móvil meteréis dos datos de vuestro Wrapped. Uno: en qué puesto está Quevedo en vuestro top de artistas. Y dos: en qué puesto está vuestra primera canción de Quevedo en vuestro top de canciones, y qué canción es.»",
+      "«Cada dato vale hasta 10 puntos, igual en los dos: primero, 10; segundo, 8; tercero, 6; cuarto, 4; quinto, 2; y fuera del top 5, cero. Ejemplo: Quevedo número 4 en artistas y su primera canción la número 5: 4 más 2, 6 puntos.»",
+      "«Meted los datos tal cual salen. Nadie ve los datos de los demás: solo yo los veo en mi mando.»",
+      "«Y Clara, que no tiene Premium ni Wrapped, defenderá su puesto 30 segundos y todos votaremos qué puesto merece, en secreto. Ese puesto le dará los puntos.»"
+    ] },
+  quiz: { num: 2, name: "Quiz Quevedo", points: 30, howto: "quiz",
+    script: [
+      "«Segunda prueba: el quiz. Vale 30 puntos como máximo. Y aviso: las preguntas son jodidas.»",
+      "«Hay 4 niveles y cada uno responde una pregunta de cada nivel: cuatro preguntas por persona, en su turno y desde su móvil, con 20 segundos por pregunta.»",
+      "«Si acertáis, sumáis los puntos del nivel, y si respondéis rápido, un bonus extra. El nivel 1 vale hasta 3,5; el 2, hasta 5,5; el 3, hasta 8; y el 4, hasta 13.»",
+      "«Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Pero si la fallas, pierdes 3. Y no responder resta 1. Así que pensad antes de tocar.»",
+      "«Solo vale vuestro móvil: nada de buscar la respuesta y nada de soplar.»"
+    ] },
+  letras: { num: 3, name: "Canta el estribillo", points: 20, howto: "lyrics",
+    script: [
+      "«Tercera prueba: canta el estribillo. Vale 20 puntos.»",
+      "«Cada uno canta dos estribillos, de memoria y sin mirar el móvil, con 30 segundos por canción.»",
+      "«Y esta vez no puntúo yo solo: cuando alguien termine, votamos todos menos quien canta —yo, los otros tres y todo el tribunal—. Un voto por móvil y todos valen igual; el mío también.»",
+      "«Primera ronda: hasta 6 puntos. Segunda, más difícil: hasta 14. Cada voto vale: “lo ha clavado”, todo; “a medias”, la mitad; “ni idea”, cero; y “la ha liado”, menos la mitad. La nota es la media.»",
+      "«Ejemplo, en la segunda ronda: 14 más 14 más 7 menos 7, entre 4: 7 puntos. Solo yo veré quién votó qué; en la tele solo saldrá la nota.»"
+    ] },
+  adivina: { num: 4, name: "Adivina con emojis", points: 15, howto: "emoji",
+    script: [
+      "«Cuarta prueba: adivina con emojis. Vale 15 puntos. Hay 6 canciones en 4 niveles, y esta vez jugáis los cuatro a la vez.»",
+      "«Salen unos emojis. Quien crea saber la canción pulsa su zumbador y dice el título en voz alta.»",
+      "«El orden de acierto reparte los puntos: el primero se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos. Y cuanto más alto el nivel, más vale: el primer acierto vale 1,5 en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.»",
+      "«Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.»",
+      "«Y lo importante: si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Si no pulsas, no sumas, pero tampoco restas.»"
+    ] },
+  sonido: { num: 5, name: "Adivina por el sonido", points: 15, howto: "sound",
+    script: [
+      "«Quinta y última prueba: adivina por el sonido. Vale 15 puntos. Hay 6 canciones en 4 niveles y jugáis los cuatro a la vez, igual que con los emojis.»",
+      "«Yo pondré solo 3, 4 o 5 segundos de una canción, sin enseñar el título. Quien crea saberla pulsa su zumbador y dice el título en voz alta.»",
+      "«El orden de acierto reparte los puntos: el primero se lleva más; el segundo, menos; el tercero y el cuarto, todavía menos. Y cuanto más alto el nivel, más vale acertar y más corto es el trozo: 1,5 en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4.»",
+      "«Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.»",
+      "«Y lo importante: si pulsas y fallas, restas 1 y quedas bloqueado en esa canción. Si no pulsas, no sumas, pero tampoco restas.»"
+    ] }
+};
 function quizBadgeText(level, base, bonus) {
   return "Nivel " + level + " de 4 · Acertar vale hasta " + fmt(base + bonus) +
     " puntos · Fallar −3 · No responder −1";
@@ -1971,6 +2056,15 @@ function freshLyrics(epoch) {
 var lyrics = freshLyrics(1);
 var lyricsDetailsShown = false; /* todo-en-uno: desglose tras botón */
 var currentScreen = "inicio";
+/* Presentación de cada prueba: antes de jugarla, Miguel puede
+   presentarla (la tele enseña la pantalla de presentación a
+   pantalla completa y su mando el guion) o empezar directamente.
+   Hasta que pulsa «Empezar la prueba» la prueba no arranca: ni
+   temporizador del quiz, ni declaraciones del Wrapped, ni la
+   canción del estribillo viajan a tele o móviles. */
+var presenting = null; /* id de la prueba en presentación o null */
+var startedScreens = { wrapped: false, quiz: false, letras: false,
+                       adivina: false, sonido: false };
 var quizTimer = null, quizTimeLeft = 20, quizEndsAt = 0, quizLast = null;
 var lyricsTimer = null, lyricsTimeLeft = 30, lyricsEndsAt = 0;
 var speechLeft = null;
@@ -2046,7 +2140,8 @@ function showFlash(flash) {
     '<div class="vf-stars" aria-hidden="true">✦ ✦ ✦</div>' +
     '<div class="vf-symbol" aria-hidden="true">' +
       (flash.symbol || (flash.pts > 0 ? "✓" : flash.pts < 0 ? "✕" : "=")) + '</div>' +
-    '<div class="vf-title">' + esc(flash.title || flashTitle(flash.pts)) + '</div>' +
+    '<div class="vf-title' + ((flash.title || "").length > 10 ? " long" : "") + '">' +
+      esc(flash.title || flashTitle(flash.pts)) + '</div>' +
     '<div><span class="vf-name">' + esc(flash.name || "—") + '</span></div>' +
     '<div class="vf-points">' + flashPointsText(flash.pts) + '</div>' +
     (flash.lines && flash.lines.length
@@ -2073,8 +2168,9 @@ function showMandoToast(flash) {
     : flash.pts > 0 ? "acertó" : flash.pts < 0 ? "falló" : "se queda a cero";
   el.className = "mando-toast " + flashClass(flash.pts, flash);
   el.innerHTML = '<div class="mt-main">' +
-      (flash.symbol ? flash.symbol + " " : flash.pts > 0 ? "✓ " : flash.pts < 0 ? "✕ " : "= ") +
-      esc(flash.name || "—") + " " + verb + " · " + flashPointsText(flash.pts) + '</div>' +
+      (flash.toast ? esc(flash.toast)
+        : (flash.symbol ? flash.symbol + " " : flash.pts > 0 ? "✓ " : flash.pts < 0 ? "✕ " : "= ") +
+          esc(flash.name || "—") + " " + verb + " · " + flashPointsText(flash.pts)) + '</div>' +
     '<div class="mt-sub">' + esc(FLASH_KIND[flash.kind] || "") +
       (flash.detail ? " · " + esc(flash.detail) : "") + '</div>';
   el.setAttribute("aria-hidden", "false");
@@ -2105,6 +2201,7 @@ function emitFlash(player, pts, kind, detail, extra) {
     lastFlash.lines = extra.lines || null;
     lastFlash.verdict = extra.verdict || null;
     lastFlash.duration = extra.duration || null;
+    lastFlash.toast = extra.toast || null;
   }
   flashSeenId = lastFlash.id;
   flashBaseline = true;
@@ -2420,9 +2517,9 @@ var SCRIPT_SECTIONS = [
     '<p class="say">«Guti, Calvo y Franches: desde vuestro móvil meted dos datos de vuestro Wrapped. Uno: en qué puesto está Quevedo en vuestro top de artistas. Y dos: en qué puesto está vuestra primera canción de Quevedo en vuestro top de canciones, y qué canción es. Nadie ve los datos de los demás.»</p>' +
     '<p class="say">«Cada dato vale hasta 10 puntos, igual en los dos: primero, 10; segundo, 8; tercero, 6; cuarto, 4; quinto, 2; y fuera del top 5, cero. Ejemplo: Quevedo número 4 en artistas y su primera canción la número 5: 4 más 2, 6 puntos.»</p>' +
     '<p class="say">«Meted los datos tal cual salen en vuestro Wrapped. Nadie ve los datos de los demás: solo yo los veo en mi mando.»</p>' +
-    '<p class="stage">[Cuando estén las tres declaraciones, pausa. Sonríe. Ahora viene la sorpresa: pulsa «Cerrar declaraciones y empezar la comprobación» en tu mando.]</p>' +
+    '<p class="stage">[Cuando estén las tres declaraciones, pausa. Sonríe. Ahora viene la sorpresa: pulsa «Cerrar declaraciones» en tu mando.]</p>' +
     '<p class="say">«Un momento, que antes de seguir queda una cosita. ¿Os acordáis de que me pasasteis vuestras capturas del Wrapped? Pues las tengo aquí. Y ahora vamos a comprobar, uno a uno, si habéis dicho la verdad.»</p>' +
-    '<p class="stage">[Pulsa «Comprobar a…» con cada uno y deja que el destello se vea entero antes de pasar al siguiente. Lee en voz alta qué dato falseó el mentiroso, si lo hay.]</p>' +
+    '<p class="stage">[Pulsa «Revelar a…» con cada uno y deja que el destello se vea entero antes de pasar al siguiente. Lee en voz alta qué dato falseó el mentiroso, si lo hay.]</p>' +
     '<p class="say">«Verde: verdad, y tus puntos son los que declaraste. Rojo: ¡mentiroso! Señalado, puntos recalculados con los datos reales y menos 5 de penalización. Que nadie se mueva.»</p>' +
     '<p class="say">«Y ahora, Clara. Clara no tiene Premium y no tiene Wrapped: tienes 30 segundos para defender tu puesto. Cuando acabes, todos votaremos qué puesto mereces, del primero al cuarto. Ese puesto te dará los puntos, calculados sobre los Wrapped ya comprobados.»</p>' +
     '<p class="stage">[Cronometra la defensa. Al terminar, abre la votación.]</p>' +
@@ -2562,8 +2659,87 @@ function renderSteps() {
     return '<button class="step-btn" data-goto="' + s.id + '"' + cur + '>' + s.label + done + '</button>';
   }).join("");
 }
+function testProgressed(id) {
+  if (id === "wrapped") return wrappedPhase !== "waiting" || claraPhase !== "idle";
+  if (id === "quiz") return quiz.turn > 0 || quiz.answered;
+  if (id === "letras") return lyrics.turn > 0 || lyrics.votePhase !== "idle" || lyrics.answered;
+  if (id === "adivina") return guess.turn > 0 || guess.phase !== "ready";
+  if (id === "sonido") return sound.turn > 0 || sound.phase !== "secret";
+  return false;
+}
+function renderCurrentTest() {
+  if (currentScreen === "wrapped") renderWrapped();
+  if (currentScreen === "quiz") renderQuiz();
+  if (currentScreen === "letras") renderLyrics();
+  if (currentScreen === "adivina") renderGuess();
+  if (currentScreen === "sonido") renderSound();
+}
+/* Panel del presentador antes de cada prueba: presentar en la tele
+   (con el guion aquí) o empezar directamente. Mientras presentas,
+   las pantallas de prueba se ocultan en tu mando y solo queda el
+   guion y el botón grande de empezar. */
+function renderPresentPanel() {
+  var panel = $("present-panel");
+  if (!panel) return;
+  var id = presenting || currentScreen;
+  var info = TEST_INFO[id];
+  if (!info || (id !== currentScreen && !presenting)) {
+    panel.hidden = true; panel.innerHTML = ""; return;
+  }
+  if (!presenting && testProgressed(id)) startedScreens[id] = true;
+  if (!presenting && startedScreens[id]) {
+    panel.hidden = true; panel.innerHTML = ""; return;
+  }
+  panel.hidden = false;
+  if (presenting) {
+    panel.innerHTML =
+      '<h2>📺 Presentando: prueba ' + info.num + ' · ' + info.name + '</h2>' +
+      '<p class="muted" style="margin-top:6px">La tele enseña la presentación a pantalla completa y en los móviles salen las reglas. Lee esto:</p>' +
+      '<div class="say-box">' +
+      info.script.map(function (ln) { return '<p>' + ln + '</p>'; }).join("") +
+      '</div>' +
+      '<button class="btn btn-primary btn-huge" data-present-action="start">▶ Empezar la prueba</button>' +
+      '<div class="secondary-row"><button class="btn btn-ghost btn-discreet" data-present-action="cancel">Volver sin presentar</button></div>';
+  } else {
+    panel.innerHTML =
+      '<h2>Prueba ' + info.num + ' · ' + info.name + ' · ' + info.points + ' puntos</h2>' +
+      '<p class="muted" style="margin-top:6px">Antes de jugarla puedes presentarla: la tele enseña qué hay que hacer, qué suma y qué resta, y aquí te sale el guion. La prueba no arranca hasta que pulses empezar.</p>' +
+      '<button class="btn btn-primary btn-huge" data-present-action="present">📺 Presentar la prueba</button>' +
+      '<button class="btn btn-huge" data-present-action="start" style="margin-top:12px">Saltar la presentación y empezar directamente</button>';
+  }
+}
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-present-action]");
+  if (!btn) return;
+  var action = btn.getAttribute("data-present-action");
+  var id = presenting || currentScreen;
+  if (!TEST_INFO[id]) return;
+  if (action === "present") {
+    presenting = id;
+    stopQuizTimer(); stopLyricsTimer();
+    SCREENS.forEach(function (sc) { $("screen-" + sc.id).hidden = true; });
+    renderPresentPanel();
+    if (typeof scheduleBroadcast === "function") scheduleBroadcast();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (action === "cancel") {
+    presenting = null;
+    SCREENS.forEach(function (sc) { $("screen-" + sc.id).hidden = sc.id !== currentScreen; });
+    renderPresentPanel();
+    if (typeof scheduleBroadcast === "function") scheduleBroadcast();
+  } else if (action === "start") {
+    startedScreens[id] = true;
+    presenting = null;
+    SCREENS.forEach(function (sc) { $("screen-" + sc.id).hidden = sc.id !== currentScreen; });
+    renderPresentPanel();
+    renderCurrentTest();
+    renderScorebar();
+    if (typeof scheduleBroadcast === "function") scheduleBroadcast();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
 function gotoScreen(id) {
   stopQuizTimer(); stopLyricsTimer();
+  if (presenting && id !== presenting) presenting = null;
   if (id !== "final") {
     scriptPanelShown = false;
     clearFinalTimers();
@@ -2571,7 +2747,8 @@ function gotoScreen(id) {
   }
   currentScreen = id;
   setScriptSection(id);
-  SCREENS.forEach(function (s) { $("screen-" + s.id).hidden = s.id !== id; });
+  SCREENS.forEach(function (s) { $("screen-" + s.id).hidden = s.id !== id || !!presenting; });
+  renderPresentPanel();
   renderSteps(); renderScorebar();
   if (id === "wrapped") renderWrapped();
   if (id === "quiz") renderQuiz();
@@ -2579,6 +2756,7 @@ function gotoScreen(id) {
   if (id === "adivina") renderGuess();
   if (id === "sonido") renderSound();
   if (id === "final") renderFinal();
+  if (typeof scheduleBroadcast === "function") scheduleBroadcast();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.addEventListener("click", function (e) {
@@ -2728,7 +2906,7 @@ document.addEventListener("click", function (e) {
       var at = claraBallots.lastIndexOf(last);
       if (at >= 0) claraBallots.splice(at, 1);
     } else if (action === "reset") {
-      if (!claraResetArmed) { claraResetArmed = true; renderClaraVotePanel(); return; }
+      if (!claraResetArmed) { claraResetArmed = true; renderWrappedScores(); return; }
       claraResetArmed = false;
       resetClaraVote();
     } else return;
@@ -2789,65 +2967,201 @@ function wrappedVerdictsHtml(reveals, nameFn) {
     return wrappedVerdictCardHtml(reveals[i], nameFn(i));
   }).join("") + '</div>';
 }
+function wrappedStep() {
+  if (wrappedPhase === "waiting") return 1;
+  if (wrappedPhase === "declare") return 2;
+  if (wrappedPhase === "reveal") return 3;
+  if (claraPhase === "idle") return 4;
+  if (claraPhase === "open") return 5;
+  return 6;
+}
+function wrappedDeclLine(i, data) {
+  return "artista " + wrappedRankLabel(data.rank) + " · canción " +
+    wrappedRankLabel(data.songRank, true) +
+    (data.song ? " «" + esc(data.song) + "»" : "");
+}
+function wrappedSemaphoreHtml() {
+  var rows = [0, 1, 2, 3].map(function (i) {
+    var status, cls = "";
+    if (i === CLARA) {
+      if (claraPhase === "closed" && claraBallots.length) {
+        status = "✓ Puesto que ha salido: " + fmt(claraMedian()) + "º";
+        cls = " ok";
+      } else if (claraPhase === "open") {
+        status = "🗳️ Votando · " + claraBallots.length +
+          (claraBallots.length === 1 ? " voto" : " votos");
+      } else if (wrappedPhase === "done") {
+        status = "Defiende su puesto y a votar";
+      } else {
+        status = "Sin Premium · defiende después";
+      }
+    } else if (wrappedReveals[i]) {
+      status = wrappedReveals[i].liar ? "✕ ¡MENTIROSO! −5" : "✓ VERDAD";
+      cls = wrappedReveals[i].liar ? " bad" : " ok";
+    } else if (wrappedPhase === "waiting") {
+      status = "Esperando a que abras";
+    } else if (wrappedDeclaredComplete(i)) {
+      status = "✓ Declaración registrada" +
+        (wrappedSource[i] === "movil" ? " · desde su móvil" : " · a mano");
+      cls = " ok";
+    } else if (wrappedSubmitted[i]) {
+      status = "⚠️ Declaración incompleta: falta la canción";
+    } else {
+      status = wrappedPhase === "declare" ? "⏳ Esperando su declaración…"
+                                          : "Sin revelar todavía";
+    }
+    return '<div class="sem-row' + cls + '">' +
+      '<span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span>' +
+      '<span class="sem-name">' + esc(players[i].name || "—") + '</span>' +
+      '<span class="sem-status">' + status + '</span></div>';
+  }).join("");
+  return '<div class="semaphore" aria-label="Quién ha declarado">' + rows + '</div>';
+}
+function wrappedRealSummaryHtml() {
+  if (!wrappedSecretsVisible()) return "";
+  return '<div class="real-summary"><h4>🔒 Datos reales · solo tú</h4>' +
+    WRAPPED_PLAYERS.map(function (i) {
+      return '<p>' + esc(players[i].name || "—") + ': ' +
+        (wrappedRealComplete(i) ? wrappedDeclLine(i, wrappedReal[i])
+                                : "sin meter todavía — corrígelos abajo") + '</p>';
+    }).join("") + '</div>';
+}
+/* Wrapped guiado paso a paso para el mando: un solo botón grande
+   principal por paso, en orden, con la frase que decir ahora y el
+   semáforo de quién ha declarado. Los datos reales van resumidos
+   en una línea por concursante y corregirlos queda plegado abajo
+   (#wrapped-correct). Nada de esto viaja a la tele ni a los
+   móviles: solo la fase, quién ha declarado y los veredictos ya
+   revelados. */
 function renderWrappedControl() {
   var el = $("wrapped-control");
   if (!el) return;
+  var step = wrappedStep();
   var declCount = WRAPPED_PLAYERS.filter(wrappedDeclaredComplete).length;
-  var realCount = WRAPPED_PLAYERS.filter(wrappedRealComplete).length;
-  var revealedCount = WRAPPED_PLAYERS.filter(function (i) {
-    return !!wrappedReveals[i];
-  }).length;
   var next = WRAPPED_PLAYERS.filter(function (i) { return !wrappedReveals[i]; })[0];
-  var html = '<h3>' + (remoteMode ? "🕵️ Control de mentiras" : "🎧 Wrapped") +
-    ' · solo Miguel</h3>';
-  if (wrappedPhase === "declare") {
-    html += '<p>Cada uno declara desde su móvil, sin ver los datos de los demás. ' +
-      (remoteMode
-        ? 'Los datos reales de las capturas ya están metidos en la tarjeta de cada uno: revísalos y corrige lo que quieras antes de cerrar. No se lo digas a nadie: es la sorpresa del cierre.'
-        : 'Los datos reales de las capturas ya están metidos, ocultos tras el interruptor por si esta pantalla se proyecta. Muéstralos solo cuando nadie mire y corrige lo que quieras.') +
-      '</p><div class="wc-status">' +
-      '<span class="status-chip' + (declCount === 3 ? " on" : " warn") +
-      '">Declaraciones: ' + declCount + ' de 3</span>' +
-      (remoteMode
-        ? '<span class="status-chip' + (realCount === 3 ? " on" : " warn") +
-          '">Datos reales: ' + realCount + ' de 3</span>'
-        : '<span class="status-chip' + (realCount === 3 ? " on" : " warn") +
-          '">Tus datos: ' + realCount + ' de 3</span>') + '</div>';
-    if (!remoteMode) {
-      html += '<div class="btn-row" style="margin-top:0"><button class="btn btn-ghost" data-wrapped-action="toggle-secrets">' +
-        (wrappedSecretsShown ? "🙈 Ocultar declaraciones y datos reales"
-                             : "👁️ Mostrar declaraciones y datos reales · solo Miguel") +
-        '</button></div>';
-    }
-    html += '<div class="btn-row"><button class="btn btn-coral" data-wrapped-action="start"' +
+  var labels = ["Abrir declaraciones", "Cerrar declaraciones", "Revelar uno a uno",
+                "Defensa de Clara", "Cerrar votación", "Siguiente prueba"];
+  var html = '<h3>🎧 Wrapped guiado · solo Miguel</h3>' +
+    '<div class="guided-steps">' + labels.map(function (lb, ix) {
+      return '<span class="guided-step' + (ix + 1 === step ? " now" : ix + 1 < step ? " done" : "") +
+        '">' + (ix + 1) + ' · ' + lb + '</span>';
+    }).join("") + '</div>';
+  if (!remoteMode) {
+    html += '<div class="secondary-row" style="margin:0 0 6px">' +
+      '<button class="btn btn-ghost btn-discreet" data-wrapped-action="toggle-secrets">' +
+      (wrappedSecretsShown ? "🙈 Ocultar datos reales y comparaciones"
+                           : "👁️ Mostrar datos reales · solo Miguel") + '</button></div>';
+  }
+  html += wrappedSemaphoreHtml() + wrappedRealSummaryHtml();
+
+  if (wrappedPhase === "waiting") {
+    html += '<p class="say-line">Di: «Guti, Calvo y Franches: en vuestro móvil, meted los dos datos de vuestro Wrapped tal cual salen. Nadie ve los de los demás.» Clara espera: defiende después.</p>' +
+      '<button class="btn btn-primary btn-huge" data-wrapped-action="open-declarations">1 · Abrir declaraciones</button>' +
+      '<p class="small muted" style="margin-top:10px">Al abrir, a cada móvil le sale su formulario. Tú verás aquí el semáforo de quién ha declarado.</p>';
+  } else if (wrappedPhase === "declare") {
+    var missing = WRAPPED_PLAYERS.filter(function (i) {
+      return !wrappedDeclaredComplete(i);
+    }).map(function (i) { return esc(players[i].name || "—"); });
+    var realMissing = WRAPPED_PLAYERS.filter(function (i) {
+      return !wrappedRealComplete(i);
+    }).map(function (i) { return esc(players[i].name || "—"); });
+    html += '<p class="say-line">' + (wrappedReadyToCheck()
+      ? 'Di, con pausa y sonrisa: «Un momento… ¿os acordáis de que me pasasteis vuestras capturas del Wrapped? Pues las tengo aquí. Y ahora vamos a comprobar, uno a uno, si habéis dicho la verdad.»'
+      : 'Di: «Meted los datos tal cual salen en vuestro Wrapped.» Y espera a que el semáforo esté en verde.') + '</p>' +
+      '<button class="btn btn-coral btn-huge" data-wrapped-action="start"' +
       (wrappedReadyToCheck() ? "" : " disabled") +
-      '>' + (remoteMode ? "Cerrar declaraciones y empezar la comprobación"
-                        : "Cerrar declaraciones") + '</button></div>' +
-      (wrappedReadyToCheck()
-        ? '<p class="small muted" style="margin-top:8px">Todo listo. Anuncia la sorpresa y a comprobar uno a uno en la tele.</p>'
-        : '<p class="small muted" style="margin-top:8px">Para cerrar hacen falta las 3 declaraciones. Si un móvil falla, mete su declaración a mano en su tarjeta.</p>');
+      '>2 · Cerrar declaraciones (' + declCount + ' de 3)</button>' +
+      (missing.length
+        ? '<p class="small muted" style="margin-top:10px">Falta la declaración de ' + missing.join(", ") +
+          '. Si un móvil falla, ' + (wrappedSecretsVisible()
+            ? 'mete su declaración en «Corregir datos», aquí abajo.'
+            : 'muestra los datos reales arriba y mete su declaración en «Corregir datos».') + '</p>' : "") +
+      (realMissing.length
+        ? '<p class="small muted" style="margin-top:10px">Faltan los datos reales de ' + realMissing.join(", ") +
+          ': mételos en «Corregir datos», aquí abajo.</p>' : "");
   } else if (wrappedPhase === "reveal") {
-    html += '<p>Declaraciones cerradas. Comprueba uno a uno: en la tele saldrá el destello ' +
-      'VERDAD o ¡MENTIROSO! con qué dato falseó, los puntos recalculados y el −5 si mintió.</p>' +
-      '<div class="wc-status"><span class="status-chip warn">Comprobados: ' +
-      revealedCount + ' de 3</span></div>' +
-      '<div class="btn-row"><button class="btn btn-coral" data-wrapped-action="reveal">' +
-      '🔍 Comprobar a ' + esc(players[next].name || "—") + '</button>' +
-      '<button class="btn btn-ghost" data-wrapped-action="reopen">' +
-      (wrappedReopenArmed ? "¿Seguro? Se borran los veredictos y se reabre"
-                          : "Reabrir la comprobación") + '</button></div>';
+    html += wrappedVerdictsHtml(wrappedReveals, function (i) { return players[i].name; });
+    if (wrappedSecretsVisible() && next !== undefined) {
+      var v = wrappedVerdictFor(next);
+      html += '<div class="lie-preview ' + (v.liar ? "mentiroso" : "verdad") + '" style="margin-top:14px">' +
+        '<strong>Lo que va a salir · solo tú:</strong> ' +
+        esc(players[next].name || "—") + ' declaró ' + wrappedDeclLine(next, players[next].wrapped) +
+        '; real: ' + wrappedDeclLine(next, wrappedReal[next]) + '.<br>' +
+        (v.liar ? '✕ ¡MENTIROSO! −5 y puntos recalculados: ' + fmt(v.points) + ' en el Wrapped.'
+         : v.forgiven ? '✓ VERDAD (perdonado por ti): ' + fmt(v.points) + ' puntos con los datos reales.'
+         : '✓ VERDAD: ' + fmt(v.points) + ' puntos en el Wrapped.' +
+           (v.understated ? ' Encima se había quedado corto.' : '')) +
+        (v.lies.length ? '<ul>' + v.lies.map(function (ln) {
+            return '<li>' + esc(ln) + '</li>';
+          }).join("") + '</ul>' : "") +
+        '<div class="secondary-row">' +
+        (wrappedOverride[next] === null
+          ? (v.liar
+              ? '<button class="btn btn-ghost btn-discreet" data-wrapped-override="' + next + ':honest">Perdonarle en secreto</button>'
+              : '<button class="btn btn-ghost btn-discreet" data-wrapped-override="' + next + ':liar">Marcar mentiroso</button>')
+          : '<button class="btn btn-ghost btn-discreet" data-wrapped-override="' + next + ':auto">Volver a automático</button>') +
+        '</div></div>';
+    }
+    html += '<p class="say-line">Di: «' + esc(players[next].name || "—") +
+      ', ¿verdad o mentira?» Y deja que el destello se vea entero antes de seguir.</p>' +
+      '<button class="btn btn-coral btn-huge" data-wrapped-action="reveal">3 · Revelar a ' +
+      esc(players[next].name || "—") + '</button>';
+  } else if (claraPhase === "idle") {
+    html += wrappedVerdictsHtml(wrappedReveals, function (i) { return players[i].name; }) +
+      '<p class="say-line">Di: «Y ahora, Clara. No tienes Premium ni Wrapped: tienes 30 segundos para defender tu puesto.» Cuando acabe su defensa, pulsa el botón y todos votarán su puesto, en secreto.</p>' +
+      '<button class="btn btn-primary btn-huge" data-clara-action="open">4 · Defensa de Clara: abrir votación</button>';
+  } else if (claraPhase === "open") {
+    var count = claraBallots.length;
+    var guests = guestCount();
+    html += '<div class="urn"><div class="urn-count">' + count + '</div>' +
+      '<p class="urn-label">' + (count === 1 ? "voto en la urna" : "votos en la urna") + '</p>' +
+      '<p class="small muted">Anónima también para ti: solo ves cuántos votos han llegado, nunca quién votó qué.' +
+      (guests ? ' Tribunal invitado conectado: ' + guests + '.' : '') + '</p></div>' +
+      '<p class="say-line">Di: «Urna abierta. Votad desde vuestro móvil qué puesto merece Clara: primera, segunda, tercera o cuarta. Un voto por móvil, y es anónimo: ni yo sé quién votó qué.»</p>' +
+      '<button class="btn btn-coral btn-huge" data-clara-action="close"' + (count ? "" : " disabled") +
+      '>5 · Cerrar votación de Clara</button>' +
+      (count ? "" : '<p class="small muted" style="margin-top:10px">Hace falta al menos un voto para cerrar.</p>') +
+      '<details class="correct-details" style="margin-top:16px"><summary>Tu voto y votos en papel (opcional)</summary>' +
+      '<div class="correct-body"><div class="correct-card">' +
+      '<p class="vote-title">Tu voto, Miguel <span class="hint" style="font-weight:400;color:var(--muted)">(vale igual que los demás; puedes cambiarlo antes de cerrar)</span></p>' +
+      claraVoteButtons("data-clara-miguel", claraMiguelBallot) +
+      '<p class="vote-title" style="margin-top:16px">Votos en papel <span class="hint" style="font-weight:400;color:var(--muted)">(sin atribuir)</span></p>' +
+      claraVoteButtons("data-clara-manual", null) +
+      (claraManualBallots.length
+        ? '<div class="secondary-row"><button class="btn btn-ghost btn-discreet" data-clara-action="undo-manual">Deshacer último voto en papel</button></div>' : "") +
+      '</div></div></details>';
   } else {
-    html += '<p>Comprobación terminada. Los puntos del Wrapped ya van con los datos ' +
-      'reales (y el −5 de quien mintiera), sellados hasta la ceremonia.</p>' +
-      wrappedVerdictsHtml(wrappedReveals, function (i) { return players[i].name; }) +
-      '<div class="btn-row"><button class="btn btn-ghost" data-wrapped-action="reopen">' +
-      (wrappedReopenArmed ? "¿Seguro? Se borran los veredictos y se reabre"
-                          : "Reabrir la comprobación") + '</button></div>';
+    var s = claraWrappedScore();
+    html += wrappedVerdictsHtml(wrappedReveals, function (i) { return players[i].name; }) +
+      '<div class="feedback" style="margin-top:14px"><span class="verdict">Clara ha salido ' +
+      fmt(s.puestoMedio) + 'ª</span>De ' + claraBallots.length +
+      (claraBallots.length === 1 ? " voto" : " votos") +
+      (scoresVisibleHere() ? '. Clara suma <strong>' + fmt(s.total) + ' puntos</strong> en el Wrapped.'
+                           : '. Sus puntos quedan sellados.') +
+      ' Votación anónima: no hay desglose, ni siquiera para ti.</div>' +
+      '<p class="say-line">Di: «Urna cerrada. Clara ha salido ' + fmt(s.puestoMedio) +
+      'ª, y ese puesto le da los puntos. Wrapped cerrado: los puntos quedan sellados conmigo. A la segunda prueba.»</p>' +
+      '<button class="btn btn-primary btn-huge" data-goto="quiz">6 · Pasar a la siguiente prueba</button>' +
+      '<div class="secondary-row"><button class="btn btn-ghost btn-discreet" data-clara-action="reset">' +
+      (claraResetArmed ? "¿Seguro? Se vacía la urna y se vota de nuevo"
+                       : "Vaciar la urna y repetir la votación") + '</button></div>';
   }
   el.innerHTML = html;
-  WRAPPED_PLAYERS.forEach(function (i) {
+  [0, 1, 2, 3].forEach(function (i) {
     var chipBox = $("wstatus-" + i);
-    if (chipBox) chipBox.innerHTML = wrappedStatusChips(i);
+    if (!chipBox) return;
+    if (i === CLARA) {
+      chipBox.innerHTML = '<span class="status-chip' +
+        (claraPhase === "closed" ? " on" : claraPhase === "open" ? " warn" : "") + '">' +
+        (claraPhase === "closed" && claraBallots.length
+          ? "✓ Puesto que ha salido: " + fmt(claraMedian()) + "º"
+          : claraPhase === "open" ? "🗳️ Votando su puesto…"
+          : "Sin Premium · defiende su puesto") + '</span>';
+    } else {
+      chipBox.innerHTML = wrappedStatusChips(i);
+    }
+  });
+  WRAPPED_PLAYERS.forEach(function (i) {
     var manualBtn = document.querySelector('[data-wrapped-action="manual:' + i + '"]');
     if (manualBtn) manualBtn.hidden = !!wrappedSubmitted[i] || wrappedPhase !== "declare";
   });
@@ -2917,13 +3231,16 @@ document.addEventListener("click", function (e) {
     var parts = ov.getAttribute("data-wrapped-override").split(":");
     var oi = +parts[0];
     wrappedOverride[oi] = parts[1] === "auto" ? null : parts[1] === "liar";
-    renderWrappedPreviews();
+    renderWrappedControl();
     return;
   }
   var btn = e.target.closest("[data-wrapped-action]");
   if (!btn) return;
   var action = btn.getAttribute("data-wrapped-action");
-  if (action === "toggle-secrets") {
+  if (action === "open-declarations" && wrappedPhase === "waiting") {
+    wrappedPhase = "declare";
+    renderWrapped(); renderScorebar();
+  } else if (action === "toggle-secrets") {
     wrappedSecretsShown = !wrappedSecretsShown;
     renderWrapped();
   } else if (action === "start" && wrappedPhase === "declare" && wrappedReadyToCheck()) {
@@ -2936,7 +3253,7 @@ document.addEventListener("click", function (e) {
   } else if (action === "reopen") {
     if (!wrappedReopenArmed) {
       wrappedReopenArmed = true;
-      renderWrappedControl();
+      renderWrapped();
       return;
     }
     wrappedReopenArmed = false;
@@ -2951,18 +3268,22 @@ document.addEventListener("click", function (e) {
     renderWrappedScores(); renderScorebar();
   }
 });
-function renderWrapped() {
-  var secrets = wrappedSecretsVisible();
-  $("wrapped-grid").innerHTML = players.map(function (p, i) {
-    if (i === CLARA) return claraCard(p);
-    var w = p.wrapped, r = wrappedReal[i];
-    var locked = wrappedPhase !== "declare";
+/* Corregir datos: opción secundaria y plegada. Vive fuera del
+   panel guiado para que repintar el semáforo no cierre el desplegable
+   ni quite el foco mientras Miguel escribe. */
+function renderWrappedCorrect() {
+  var el = $("wrapped-correct");
+  if (!el) return;
+  if (!wrappedSecretsVisible()) { el.innerHTML = ""; return; }
+  var locked = wrappedPhase !== "declare";
+  var cards = WRAPPED_PLAYERS.map(function (i) {
+    var w = players[i].wrapped, r = wrappedReal[i];
     var realLocked = !!wrappedReveals[i];
-    var body = "";
-    if (secrets) {
-      body =
+    return '<div class="correct-card"><h4>' +
+      '<span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span> ' +
+      esc(players[i].name || "—") + '</h4>' +
       '<div class="wrapped-secrets"><h4>🗣️ Lo que declara' +
-        (wrappedSource[i] === "movil" ? " · desde su móvil" : "") + '</h4>' +
+      (wrappedSource[i] === "movil" ? " · desde su móvil" : "") + '</h4>' +
       '<div class="field"><label for="rank-' + i + '">Puesto de Quevedo en su top de artistas</label>' +
       '<select id="rank-' + i + '" data-wrapped="rank" data-player="' + i + '"' +
       (locked ? " disabled" : "") + '>' + wrappedRankOptions(w.rank, false, false) + '</select></div>' +
@@ -2973,11 +3294,9 @@ function renderWrapped() {
       '<input type="text" id="song-' + i + '" data-wrapped="song" data-player="' + i +
       '" value="' + esc(w.song) + '" placeholder="Ej.: Columbia" autocomplete="off"' +
       (locked ? " disabled" : "") + '></div>' +
-      (!wrappedSubmitted[i] && !locked
-        ? '<div class="btn-row" style="margin:0 0 12px"><button class="btn btn-ghost" data-wrapped-action="manual:' + i + '">Marcar declaración metida a mano</button></div>'
-        : "") +
+      '<div class="btn-row" style="margin:0 0 12px"><button class="btn btn-ghost btn-discreet" data-wrapped-action="manual:' + i + '">Marcar declaración metida a mano</button></div>' +
       '</div>' +
-      '<div class="wrapped-real"><h4>🔒 Datos reales · solo tú · ya metidos, corrige lo que quieras</h4>' +
+      '<div class="wrapped-real"><h4>🔒 Datos reales · solo tú</h4>' +
       '<div class="field"><label for="rrank-' + i + '">Puesto real de Quevedo en su top de artistas</label>' +
       '<select id="rrank-' + i + '" data-wrapped-real="rank" data-player="' + i + '"' +
       (realLocked ? " disabled" : "") + '>' + wrappedRankOptions(r.rank, false, true) + '</select></div>' +
@@ -2987,18 +3306,34 @@ function renderWrapped() {
       '<div class="field"><label for="rsong-' + i + '">¿Qué canción es en realidad? <span class="hint">(si tiene alguna en su top 5)</span></label>' +
       '<input type="text" id="rsong-' + i + '" data-wrapped-real="song" data-player="' + i +
       '" value="' + esc(r.song) + '" placeholder="Ej.: Columbia" autocomplete="off"' +
-      (realLocked ? " disabled" : "") + '></div></div>' +
-      '<div class="lie-preview" id="wpreview-' + i + '"></div>';
-    } else {
-      body = '<p class="clara-note">Declaración y datos reales ocultos en esta pantalla. ' +
-        'Muéstralos solo cuando nadie mire, desde el control de mentiras de arriba.</p>';
-    }
+      (realLocked ? " disabled" : "") + '></div></div></div>';
+  }).join("");
+  el.innerHTML = '<details class="correct-details"><summary>✏️ Corregir datos · solo tú (declaraciones y datos reales)</summary>' +
+    '<div class="correct-body">' + cards +
+    '<div class="correct-card"><h4>' + esc(players[CLARA].name || "Clara") + '</h4>' +
+    '<div class="field"><label for="song-' + CLARA + '">Canción que jura que es su más escuchada <span class="hint">(declaración jurada, no puntúa)</span></label>' +
+    '<input type="text" id="song-' + CLARA + '" data-wrapped="song" data-player="' + CLARA +
+    '" value="' + esc(players[CLARA].wrapped.song) + '" placeholder="Ej.: Columbia" autocomplete="off"></div>' +
+    '<div class="secondary-row">' +
+    '<button class="btn btn-ghost btn-discreet" data-wrapped-action="reopen">' +
+    (wrappedReopenArmed ? "¿Seguro? Se borran los veredictos y se reabre"
+                        : "Reabrir la comprobación") + '</button>' +
+    (claraPhase !== "idle"
+      ? '<button class="btn btn-ghost btn-discreet" data-clara-action="reset">' +
+        (claraResetArmed ? "¿Seguro? Se vacía la urna y se vota de nuevo"
+                         : "Vaciar la urna de Clara") + '</button>' : "") +
+    '</div></div></div></details>';
+}
+function renderWrapped() {
+  $("wrapped-grid").innerHTML = players.map(function (p, i) {
     return '<div class="card wrapped-card">' +
-      '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span><span data-name-for="' + i + '">' + esc(p.name) + '</span></h3>' +
-      '<div class="wc-status" id="wstatus-' + i + '"></div>' + body +
+      '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span><span data-name-for="' + i + '">' + esc(p.name) + '</span>' +
+      (i === CLARA ? '<span class="badge-nopremium">Sin Premium</span>' : "") + '</h3>' +
+      '<div class="wc-status" id="wstatus-' + i + '"></div>' +
       '<div class="wrapped-points"><span class="pts" id="wpts-' + i + '">0</span><span class="breakdown" id="wbreak-' + i + '"></span></div>' +
       '</div>';
   }).join("");
+  renderWrappedCorrect();
   renderWrappedScores();
 }
 function renderWrappedScores() {
@@ -3070,14 +3405,39 @@ function startQuizTimer() {
   }
   paint();
   quizTimer = setInterval(function () {
-    quizTimeLeft = Math.max(0, quizTimeLeft - 0.1);
+    /* Híbrido: cuenta atrás por intervalos y por hora real, lo que
+       antes llegue. Si el móvil de Miguel frena los temporizadores
+       en segundo plano, al despertar la hora real ya habrá agotado
+       el tiempo y saltará el SIN RESPONDER, en vez de quedarse la
+       tele a 0 sin aviso. */
+    quizTimeLeft = Math.max(0, Math.min(quizTimeLeft - 0.1,
+                                        (quizEndsAt - Date.now()) / 1000));
     paint();
     if (quizTimeLeft <= 0) { stopQuizTimer(); answerQuiz(null); }
   }, 100);
 }
+/* Vigilante del tiempo agotado: lo puede disparar el temporizador
+   del mando, la tele al ver su cuenta a 0 o el móvil del
+   concursante. Solo actúa si de verdad se acabó el tiempo y nadie
+   ha respondido; el avance es el mismo que tras un fallo. */
+function checkQuizTimeout(turn) {
+  if (currentScreen !== "quiz" || presenting || !startedScreens.quiz) return;
+  if (quiz.answered || quiz.turn >= QUIZ.length) return;
+  if (turn != null && turn !== quiz.turn) return;
+  if (!quizEndsAt || Date.now() < quizEndsAt - 250) return;
+  quizTimeLeft = 0;
+  stopQuizTimer();
+  answerQuiz(null);
+}
 function renderQuiz() {
   if (typeof scheduleBroadcast === "function") scheduleBroadcast();
   var card = $("quiz-card");
+  if (!startedScreens.quiz && !testProgressed("quiz")) {
+    stopQuizTimer();
+    card.innerHTML = '<p class="question">El quiz aún no ha empezado</p>' +
+      '<p class="muted">Presenta la prueba o empieza directamente desde el panel de arriba. La primera pregunta y su temporizador salen cuando pulses empezar.</p>';
+    return;
+  }
   if (quiz.turn >= QUIZ.length) { card.innerHTML = roundSummary(quiz.points, quiz.penalties, "A cantar el estribillo", "letras"); return; }
   var item = QUIZ[quiz.turn];
   var opts = quiz.order[quiz.turn];
@@ -3110,7 +3470,7 @@ function answerQuiz(chosen) {
     verdict = "¡Correcto! +" + fmt(pts) + " puntos";
   } else if (chosen === null) {
     pts = -1; penalty = -1;
-    verdict = "¡Tiempo! −1 punto";
+    verdict = "⏰ SIN RESPONDER · −1 punto";
   } else {
     pts = -3; penalty = -3;
     verdict = "No… −3 puntos";
@@ -3120,8 +3480,12 @@ function answerQuiz(chosen) {
   quizLast = { player: i, chosen: chosen, correct: correct, pts: pts, penalty: penalty,
                level: roundOf(quiz.turn), fact: item.fact };
   emitFlash(i, pts, "quiz",
-            chosen === null ? "Sin responder a tiempo"
-                            : "Nivel " + roundOf(quiz.turn));
+            chosen === null ? "Se acabó el tiempo · Nivel " + roundOf(quiz.turn)
+                            : "Nivel " + roundOf(quiz.turn),
+            chosen === null
+              ? { title: "SIN RESPONDER", symbol: "⏰", duration: 2800,
+                  toast: "⏰ " + (players[i].name || "—") + " SIN RESPONDER · −1 punto" }
+              : null);
   document.querySelectorAll("[data-quiz-opt]").forEach(function (b) {
     b.disabled = true;
     if (b.getAttribute("data-quiz-opt") === correct) b.classList.add("correct");
@@ -3148,6 +3512,28 @@ $("quiz-reset").addEventListener("click", function () {
 
 /* ================= Letras ================= */
 function stopLyricsTimer() { if (lyricsTimer) { clearInterval(lyricsTimer); lyricsTimer = null; } }
+var lyricsTimeoutAnnouncedFor = 0;
+/* Al agotarse los 30 segundos de cantar: destello «¡TIEMPO!» en la
+   tele y en el móvil de quien canta (con vibración) y aviso en el
+   mando. Sin puntos: la nota la decide la votación que abre Miguel. */
+function checkLyricsTimeout(turn) {
+  if (currentScreen !== "letras" || presenting) return;
+  if (lyrics.turn >= 8 || lyrics.answered || lyrics.votePhase !== "idle") return;
+  if (turn != null && !isNaN(turn) && turn !== lyrics.turn) return;
+  if (!lyricsEndsAt || Date.now() < lyricsEndsAt - 250) return;
+  if (lyricsTimeoutAnnouncedFor === lyricsEndsAt) return;
+  lyricsTimeoutAnnouncedFor = lyricsEndsAt;
+  lyricsTimeLeft = 0;
+  stopLyricsTimer();
+  var singer = lyricsSinger();
+  emitFlash(singer, 0, "letras", "Fin de los 30 segundos · a votar",
+    { title: "¡TIEMPO!", symbol: "⏰", duration: 2400,
+      toast: "⏰ " + (players[singer].name || "—") + " ¡TIEMPO! · abre la votación" });
+  var num = $("lyrics-timer-num"), fill = $("lyrics-timer-fill");
+  if (num) num.textContent = "0";
+  if (fill) { fill.style.width = "0%"; fill.classList.add("low"); }
+  if (typeof scheduleBroadcast === "function") scheduleBroadcast();
+}
 function lyricsSinger() { return playerOf(lyrics.turn); }
 function lyricsVotersText() {
   var singer = lyricsSinger();
@@ -3359,10 +3745,11 @@ function renderLyrics() {
     if (typeof scheduleBroadcast === "function") scheduleBroadcast();
     var fill = $("lyrics-timer-fill"), num = $("lyrics-timer-num");
     lyricsTimer = setInterval(function () {
-      lyricsTimeLeft = Math.max(0, lyricsTimeLeft - 0.1);
+      lyricsTimeLeft = Math.max(0, Math.min(lyricsTimeLeft - 0.1,
+                                            (lyricsEndsAt - Date.now()) / 1000));
       if (fill) { fill.style.width = (lyricsTimeLeft / 30 * 100) + "%"; fill.classList.toggle("low", lyricsTimeLeft <= 5); }
       if (num) num.textContent = Math.ceil(lyricsTimeLeft);
-      if (lyricsTimeLeft <= 0) stopLyricsTimer();
+      if (lyricsTimeLeft <= 0) checkLyricsTimeout(lyrics.turn);
     }, 100);
   });
 }
@@ -4152,7 +4539,10 @@ function confetti() {
     quiz = makeRound(QUIZ); guess = makeGuess(); sound = makeSound();
     lyrics = freshLyrics(lyrics.voteEpoch + 1);
     resetClaraVote();
-    wrappedPhase = "declare";
+    presenting = null;
+    startedScreens = { wrapped: false, quiz: false, letras: false,
+                       adivina: false, sonido: false };
+    wrappedPhase = "waiting";
     wrappedSubmitted = [false, false, false, false];
     wrappedSource = ["", "", "", ""];
     wrappedReal = emptyWrappedReal();
@@ -4252,6 +4642,7 @@ function releaseWakeLock() {
    instante en vez de esperar al siguiente reintento. */
 document.addEventListener("visibilitychange", function () {
   if (document.visibilityState !== "visible") return;
+  if (!tvMode && !playerMode) { checkQuizTimeout(); checkLyricsTimeout(); }
   if (!remoteMode && !playerMode) return;
   requestWakeLock();
   if (joinStopped) return;
@@ -4281,6 +4672,7 @@ function startHeartbeat() {
       }
     }
     if (remoteMode) {
+      checkQuizTimeout(); checkLyricsTimeout();
       if (teleChipState() !== lastTeleChipState) renderPresence();
     } else if (playerMode && !joinStopped) {
       var st = teleChipState();
@@ -4340,9 +4732,13 @@ function buildSnapshot() {
      ceremonia final ya los ha revelado del todo. Durante las
      pruebas solo viajan resultados inmediatos de cada acción. */
   var revealedFinal = currentScreen === "final" && finalStage >= 8;
+  var awaitingStart = TEST_INFO[currentScreen] && !startedScreens[currentScreen] &&
+      !testProgressed(currentScreen) ? currentScreen : null;
   var snap = {
     type: "state",
     screen: currentScreen,
+    presenting: presenting,
+    awaitingStart: awaitingStart,
     names: players.map(function (p) { return p.name; }),
     scores: revealedFinal ? [0, 1, 2, 3].map(function (i) { return totalScore(i); })
                           : [null, null, null, null],
@@ -4366,19 +4762,23 @@ function buildSnapshot() {
   if (quiz.turn >= QUIZ.length) {
     snap.quiz = { done: true };
   } else {
+    var quizMasked = presenting === "quiz" || awaitingStart === "quiz";
     snap.quiz = {
       done: false, turn: quiz.turn, player: playerOf(quiz.turn),
-      q: QUIZ[quiz.turn].q, opts: quiz.order[quiz.turn].slice(),
-      answered: quiz.answered, endsAt: quizEndsAt,
+      q: quizMasked ? null : QUIZ[quiz.turn].q,
+      opts: quizMasked ? [] : quiz.order[quiz.turn].slice(),
+      answered: quizMasked ? false : quiz.answered,
+      endsAt: quizMasked ? 0 : quizEndsAt,
       level: roundOf(quiz.turn), base: QUIZ_LEVELS[roundOf(quiz.turn) - 1].base,
       bonus: QUIZ_LEVELS[roundOf(quiz.turn) - 1].bonus,
-      result: quiz.answered ? quizLast : null
+      result: !quizMasked && quiz.answered ? quizLast : null
     };
   }
   snap.lyrics = lyrics.turn >= 8
     ? { done: true }
     : { done: false, turn: lyrics.turn, player: playerOf(lyrics.turn),
-        song: LYRICS_SONGS[lyrics.turn].title, level: LYRICS_SONGS[lyrics.turn].level,
+        song: (presenting === "letras" || awaitingStart === "letras")
+          ? null : LYRICS_SONGS[lyrics.turn].title, level: LYRICS_SONGS[lyrics.turn].level,
         max: LYRICS_SONGS[lyrics.turn].max, answered: lyrics.answered,
         votePhase: lyrics.votePhase, voteEpoch: lyrics.voteEpoch,
         last: lyrics.last };
@@ -4423,6 +4823,7 @@ function buildSnapshot() {
 function buildGuestSnapshot(snap) {
   return {
     type: "state", screen: snap.screen, names: snap.names,
+    presenting: snap.presenting, awaitingStart: snap.awaitingStart,
     scores: [null, null, null, null], penalties: [null, null, null, null],
     connected: snap.connected, clara: snap.clara, flash: null,
     wrapped: snap.wrapped,
@@ -4444,6 +4845,7 @@ function buildTvSnapshot() {
   var disp = displayScores();
   var tv = {
     screen: snap.screen, names: snap.names, flash: snap.flash,
+    presenting: snap.presenting, awaitingStart: snap.awaitingStart,
     scores: snap.scores, penalties: snap.penalties, connected: snap.connected,
     guests: guestCount(),
     wrapped: snap.wrapped, /* solo fase, declaraciones hechas y veredictos revelados */
@@ -4456,7 +4858,7 @@ function buildTvSnapshot() {
     lyrics: lyrics.turn >= 8
       ? { done: true }
       : { done: false, turn: lyrics.turn, player: playerOf(lyrics.turn),
-          song: LYRICS_SONGS[lyrics.turn].title, level: LYRICS_SONGS[lyrics.turn].level,
+          song: snap.lyrics.song, level: LYRICS_SONGS[lyrics.turn].level,
           max: LYRICS_SONGS[lyrics.turn].max, answered: lyrics.answered,
           votePhase: lyrics.votePhase, voteEpoch: lyrics.voteEpoch,
           last: lyrics.last, endsAt: lyricsEndsAt },
@@ -4714,8 +5116,11 @@ function closeRoom(silent) {
    La usa el presentador todo-en-uno directamente y el mando de
    Miguel con las intenciones que le reenvía la tele. */
 function applyPlayerIntent(player, token, msg, conn, voter) {
+  if (msg.type === "quiz-timeout") { checkQuizTimeout(parseInt(msg.turn, 10)); return; }
+  if (msg.type === "lyrics-timeout") { checkLyricsTimeout(parseInt(msg.turn, 10)); return; }
+  if (presenting) return;
   if (msg.type === "quiz-answer") {
-    if (currentScreen === "quiz" && !quiz.answered && quiz.turn < QUIZ.length &&
+    if (currentScreen === "quiz" && startedScreens.quiz && !quiz.answered && quiz.turn < QUIZ.length &&
         playerOf(quiz.turn) === player && typeof msg.choice === "string") {
       answerQuiz(msg.choice);
     }
@@ -5323,6 +5728,8 @@ function connectToRoom() {
             { guestNo: msg.guestNo || null, guestName: msg.guestName || "" });
         }
         if (msg.type === "resync") scheduleBroadcast();
+        if (msg.type === "quiz-timeout") checkQuizTimeout(parseInt(msg.turn, 10));
+        if (msg.type === "lyrics-timeout") checkLyricsTimeout(parseInt(msg.turn, 10));
         if (msg.type === "notice") { remoteNotice = msg.text || ""; renderPresence(); }
         if (msg.type === "rejected") {
           joinStopped = true;
@@ -5560,6 +5967,23 @@ function renderPlayerState() {
   var clara = st.clara || { phase: "idle", epoch: 0, count: 0, result: null };
   if (clara.epoch !== myClaraEpoch) { myClaraEpoch = clara.epoch; myClaraVote = 0; }
 
+  /* Presentación de la prueba (o espera a que Miguel la presente o
+     la empiece): reglas en el móvil y nada que tocar todavía. */
+  var presentInfo = (st.presenting && TEST_INFO[st.presenting]) ||
+                    (st.awaitingStart && TEST_INFO[st.awaitingStart]);
+  if (presentInfo && clara.phase !== "open") {
+    body.innerHTML = '<div class="card player-card">' +
+      '<p class="progress-note">Prueba ' + presentInfo.num + ' de 5 · ' +
+      presentInfo.points + ' puntos</p>' +
+      '<p class="question">' + presentInfo.name + '</p>' +
+      howtoHtml(presentInfo.howto) +
+      '<p class="muted" style="margin-top:14px">' + (st.presenting
+        ? "🎙️ Escucha a Miguel: te lo explica ahora. En cuanto empiece la prueba, aquí saldrá lo tuyo."
+        : "🎙️ Miguel presenta la siguiente prueba en un momento. No cierres esta pestaña.") +
+      '</p></div>';
+    return;
+  }
+
   /* Tribunal invitado: solo las dos votaciones (Clara y cantar).
      Ni quiz, ni zumbador, ni clasificación, ni ceremonia final, ni
      desgloses: solo resultado y cuántos votaron. */
@@ -5590,7 +6014,7 @@ function renderPlayerState() {
     } else if (st.screen === "letras" && tl.done) {
       body.innerHTML = playerWaiting("Estribillos terminados 🗳️",
         "Gracias por votar. Tu trabajo de tribunal ha terminado: a seguir la fiesta.");
-    } else if (st.wrapped && st.wrapped.phase !== "declare") {
+    } else if (st.wrapped && (st.wrapped.phase === "reveal" || st.wrapped.phase === "done")) {
       body.innerHTML = '<div class="card player-card"><p class="question">Comprobación del Wrapped 🔍</p>' +
         '<p class="muted">Mira la tele: Miguel comprueba uno a uno si cada uno dijo la verdad.</p>' +
         wrappedVerdictsHtml(st.wrapped.reveals, function (i) { return nameOf(i); }) + '</div>';
@@ -5637,6 +6061,12 @@ function renderPlayerState() {
   if (st.screen === "wrapped") {
     var wp = st.wrapped || { phase: "declare", submitted: [], reveals: [] };
     var verdicts = wrappedVerdictsHtml(wp.reveals, function (i) { return nameOf(i); });
+    if (wp.phase === "waiting") {
+      body.innerHTML = playerWaiting("Spotify Wrapped 🎧",
+        howtoHtml("wrapped") +
+        "<br>Miguel abrirá las declaraciones en un momento: entonces te saldrá aquí tu formulario. No cierres esta pestaña.");
+      return;
+    }
     if (wp.phase !== "declare") {
       myWrappedEditing = false;
       body.innerHTML = '<div class="card player-card"><p class="question">' +
@@ -5690,9 +6120,11 @@ function renderPlayerState() {
       var mine = q.player === me;
       body.innerHTML = '<div class="card player-card"><p class="question">' +
         (mine ? (q.result.pts > 0 ? "¡Correcto! +" + fmt(q.result.pts)
-                                  : (q.result.chosen === null ? "¡Tiempo! " : "Esa no era… ") + fmt(q.result.pts) + " pts") :
+                                  : q.result.chosen === null ? "⏰ SIN RESPONDER · −1 pt"
+                                  : "Esa no era… " + fmt(q.result.pts) + " pts") :
                 esc(nameOf(q.player)) + (q.result.pts > 0 ? " ha acertado +" + fmt(q.result.pts)
-                                                          : " ha fallado " + fmt(q.result.pts) + " pts")) + '</p>' +
+                                  : q.result.chosen === null ? " no ha respondido · −1 pt"
+                                  : " ha fallado " + fmt(q.result.pts) + " pts")) + '</p>' +
         (q.result.penalty < 0 ? '<p><span class="penalty-chip">' + fmt(q.result.penalty) + ' pts</span></p>' : "") +
         '<p class="muted">Respuesta: <strong>' + esc(q.result.correct) + '</strong>. ' + esc(q.result.fact) + '</p></div>';
       return;
@@ -5716,6 +6148,7 @@ function renderPlayerState() {
           vibrate(40);
         });
       });
+      var quizTimeoutSent = false;
       var paintQuiz = function () {
         var left = Math.max(0, (q.endsAt - Date.now()) / 1000);
         var fill = $("pq-fill"), num = $("pq-num");
@@ -5723,7 +6156,13 @@ function renderPlayerState() {
         fill.style.width = (left / 20 * 100) + "%";
         fill.classList.toggle("low", left <= 5);
         num.textContent = Math.ceil(left);
-        if (left <= 0) clearInterval(playerQuizTick);
+        if (left <= 0) {
+          clearInterval(playerQuizTick);
+          if (!quizTimeoutSent) {
+            quizTimeoutSent = true;
+            sendToPresenter({ type: "quiz-timeout", turn: q.turn });
+          }
+        }
       };
       paintQuiz();
       playerQuizTick = setInterval(paintQuiz, 100);
@@ -5986,6 +6425,7 @@ function tvTimerHtml(id) {
     '<div class="timer-track"><div class="timer-fill" id="' + id + '-fill"></div></div>' +
     '<span class="timer-num" id="' + id + '-num"></span></div>';
 }
+var tvTimeoutSentFor = "";
 function paintTvTimer(id, endsAt, total) {
   if (tvTimerInt) { clearInterval(tvTimerInt); tvTimerInt = null; }
   if (!endsAt) return;
@@ -5996,7 +6436,20 @@ function paintTvTimer(id, endsAt, total) {
     fill.style.width = (left / total * 100) + "%";
     fill.classList.toggle("low", left <= 5);
     if (num) num.textContent = Math.ceil(left);
-    if (left <= 0 && tvTimerInt) { clearInterval(tvTimerInt); tvTimerInt = null; }
+    if (left <= 0) {
+      /* La tele no decide puntos, pero avisa al mando de que el
+         tiempo se agotó: si su móvil frenó el temporizador, el
+         SIN RESPONDER / ¡TIEMPO! salta igual. */
+      var key = id + ":" + endsAt;
+      if (tvTimeoutSentFor !== key && remoteConn && remoteConn.open && tvSnap) {
+        tvTimeoutSentFor = key;
+        try {
+          remoteConn.send({ type: id === "tv-quiz-timer" ? "quiz-timeout" : "lyrics-timeout",
+                            turn: id === "tv-quiz-timer" ? tvSnap.quiz.turn : tvSnap.lyrics.turn });
+        } catch (e) {}
+      }
+      if (tvTimerInt) { clearInterval(tvTimerInt); tvTimerInt = null; }
+    }
   }
   paint();
   tvTimerInt = setInterval(paint, 100);
@@ -6025,7 +6478,7 @@ function renderTv() {
      (el tribunal aún puede entrar a votar); después, espectáculo.
      Quien llegue tarde puede entrar con el código que le diga
      Miguel y votar al cantar. */
-  join.hidden = !(st.screen === "inicio" || st.screen === "wrapped");
+  join.hidden = !!st.presenting || !(st.screen === "inicio" || st.screen === "wrapped");
   if (tvTimerInt) { clearInterval(tvTimerInt); tvTimerInt = null; }
 
   /* Sonido y confeti de la ceremonia en la tele al cambiar de fase. */
@@ -6051,7 +6504,18 @@ function renderTv() {
   if (st.screen !== "final") tvStageSeen = -1;
 
   var html = "";
-  if (st.screen === "inicio") {
+  var presentInfo = st.presenting ? TEST_INFO[st.presenting] : null;
+  var awaitingInfo = !presentInfo && st.awaitingStart ? TEST_INFO[st.awaitingStart] : null;
+  if (presentInfo || awaitingInfo) {
+    var info = presentInfo || awaitingInfo;
+    html = '<div class="tv-present"><div class="screen-head">' +
+      '<span class="weight-tag">Prueba ' + info.num + ' de 5 · ' + info.points + ' puntos</span>' +
+      '<h2>' + info.name + '</h2>' + howtoHtml(info.howto) +
+      '<p class="howto-status">' + (presentInfo
+        ? "🎙️ Escuchad a Miguel: os lo explica ahora mismo."
+        : "🎙️ Miguel presenta la siguiente prueba en un momento…") + '</p>' +
+      '</div></div>';
+  } else if (st.screen === "inicio") {
     var art = document.querySelector(".hero-art");
     html = '<div class="tv-hero"><div class="hero-text">' +
       '<p class="kicker">Cumpleaños de Miguel · Sábado en casa</p>' +
@@ -6072,7 +6536,10 @@ function renderTv() {
           '. Ese puesto le da los puntos, sellados hasta la ceremonia.</p>'
         : "";
     var headHtml, extra = "";
-    if (wp.phase === "declare") {
+    if (wp.phase === "waiting") {
+      headHtml = howtoHtml("wrapped") +
+        '<p class="howto-status">🎧 Miguel abrirá las declaraciones en un momento. Móviles preparados…</p>' + claraStatus;
+    } else if (wp.phase === "declare") {
       headHtml = howtoHtml("wrapped") + claraStatus;
     } else {
       headHtml = '<div class="howto"><ul class="howto-list">' +
@@ -6100,6 +6567,7 @@ function renderTv() {
           var submitted = wp.submitted[WRAPPED_PLAYERS.indexOf(i)];
           status = '<div class="tv-w-status">' +
             (v ? (v.liar ? "✕ ¡MENTIROSO! −5" : "✓ VERDAD")
+               : wp.phase === "waiting" ? "Esperando a que Miguel abra…"
                : wp.phase !== "declare" ? "🔍 Sin comprobar todavía"
                : submitted ? "✓ Declaración registrada" : "Esperando su declaración…") +
             '</div>';
@@ -6135,7 +6603,8 @@ function renderTv() {
         (q.answered && q.result
           ? '<div class="feedback ' + (q.result.pts > 0 ? "ok" : "bad") + '" style="margin-top:22px;font-size:1.15rem"><span class="verdict">' +
             (q.result.pts > 0 ? "¡Correcto! +" + fmt(q.result.pts) + " puntos"
-              : (q.result.chosen === null ? "¡Tiempo! " : "No… ") + fmt(q.result.pts) + " puntos") +
+              : q.result.chosen === null ? "⏰ SIN RESPONDER · −1 punto"
+              : "No… " + fmt(q.result.pts) + " puntos") +
             '</span>' + esc(q.result.fact) + '</div>' : "") +
         '</div>';
     }
@@ -6232,10 +6701,10 @@ function renderTv() {
     html = renderTvFinal(st);
   }
   stage.innerHTML = '<div class="tv-fit">' + html + '</div>';
-  if (st.screen === "quiz" && !st.quiz.done && !st.quiz.answered) {
+  if (!st.presenting && !st.awaitingStart && st.screen === "quiz" && !st.quiz.done && !st.quiz.answered) {
     paintTvTimer("tv-quiz-timer", st.quiz.endsAt, 20);
   }
-  if (st.screen === "letras" && !st.lyrics.done && !st.lyrics.answered &&
+  if (!st.presenting && !st.awaitingStart && st.screen === "letras" && !st.lyrics.done && !st.lyrics.answered &&
       st.lyrics.endsAt && st.lyrics.endsAt > Date.now()) {
     paintTvTimer("tv-lyrics-timer", st.lyrics.endsAt, 30);
   }
