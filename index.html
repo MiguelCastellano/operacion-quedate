@@ -721,6 +721,31 @@
   .tv-stage .quiz-howto,.tv-stage .howto-line{color:var(--ink);font-size:1.18rem}
   .screen-head .howto-line{text-align:left;margin:8px 0 0;color:#d9e8ff}
   .tv-stage .screen-head .howto-line{color:#d9e8ff}
+  /* Explicaciones: frases cortas, una por línea, letra grande.
+     Nada de párrafos densos: se lee desde el sofá. */
+  .howto{text-align:left;max-width:74ch;margin:0 auto}
+  .howto-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;
+    font-size:1.12rem;line-height:1.35;font-weight:700}
+  .howto-list li{position:relative;padding-left:1.4em}
+  .howto-list li::before{content:"▸";position:absolute;left:0;color:var(--orange);font-weight:800}
+  .howto-example{margin:12px auto 0;max-width:74ch;background:var(--yellow);color:var(--ink);
+    border:3px solid var(--line);border-radius:12px 4px 12px 4px;padding:10px 16px;
+    font-weight:800;font-size:1.1rem;line-height:1.35;text-align:left;
+    box-shadow:4px 4px 0 var(--shadow)}
+  .howto-status{margin:14px auto 0;max-width:74ch;background:var(--green);color:#fff;
+    border:3px solid var(--line);border-radius:12px 4px 12px 4px;padding:10px 16px;
+    font-weight:800;font-size:1.15rem;line-height:1.35;text-align:left;
+    box-shadow:4px 4px 0 var(--shadow)}
+  .card .howto,.player-card .howto{color:var(--ink)}
+  .player-waiting-text{max-width:58ch;margin:0 auto;color:var(--muted);font-size:1.05rem;line-height:1.5}
+  .player-waiting-text .howto{color:var(--ink);margin-top:4px}
+  .player-card .howto-list{font-size:1.08rem}
+  .weight-card .howto-list{font-size:1rem;gap:6px}
+  .weight-card .howto-example{font-size:.98rem;padding:8px 12px}
+  .formula{font-size:1.1rem;line-height:1.45}
+  .formula ul{display:grid;gap:9px;margin-top:12px}
+  .formula li{margin:0}
+  .screen-head p{font-size:1.15rem;line-height:1.45}
   .judge-liado{width:100%;margin-top:12px;background:#fff;color:var(--bad);border:3px dashed var(--bad);border-radius:14px 5px 14px 5px;padding:12px;font-weight:800;box-shadow:4px 4px 0 var(--shadow)}
   .judge-liado[aria-pressed="true"]{background:var(--bad);color:#fff;border-style:solid}
   .judge-liado small{display:block;font-weight:700;opacity:.8}
@@ -1019,6 +1044,16 @@
     .tv-stage .screen-head h2{font-size:clamp(2.2rem,6.4vh,4rem)}
     .tv-stage .screen-head p{font-size:1.04rem;margin-top:4px}
     .tv-stage .quiz-howto,.tv-stage .howto-line{font-size:1.02rem;line-height:1.42;margin-bottom:10px}
+    .tv-stage .howto{max-width:88ch}
+    .tv-stage .howto-list{font-size:clamp(1.18rem,2.7vh,1.5rem);line-height:1.32;gap:7px}
+    .tv-stage .howto-example{font-size:clamp(1.1rem,2.6vh,1.4rem);margin-top:10px;padding:8px 16px}
+    .tv-stage .howto-status{font-size:clamp(1.15rem,2.7vh,1.45rem);margin-top:10px}
+    .tv-stage .screen-head{margin-bottom:12px}
+    .tv-stage .tv-wrapped-grid{margin-top:14px}
+    .tv-stage .tv-wrapped-card{padding:12px 14px}
+    .tv-stage .tv-wrapped-card .tv-w-name{font-size:1.45rem}
+    .tv-stage .tv-wrapped-card .tv-w-pts{font-size:2rem;line-height:1.1}
+    .tv-stage .tv-card .howto{margin-bottom:14px}
     .tv-stage .tv-card{padding:clamp(16px,3.2vh,34px)}
     .tv-stage .tv-question{font-size:clamp(1.65rem,5vh,3.1rem);margin-bottom:16px}
     .tv-stage .tv-options{gap:12px}
@@ -1036,8 +1071,6 @@
     .tv-stage .hero-facts{margin-bottom:14px}
     .tv-stage .setlist{margin-top:14px!important;padding:12px 10px;font-size:.92rem}
     .tv-stage .tv-wrapped-grid{gap:12px}
-    .tv-stage .tv-wrapped-card{padding:14px}
-    .tv-stage .tv-wrapped-card .tv-w-pts{font-size:2.5rem}
     .tv-stage .ceremony{padding:clamp(18px,4vh,38px);padding-bottom:clamp(50px,8vh,72px);margin-bottom:0}
     .tv-stage .ceremony h3{font-size:clamp(2rem,6.4vh,3.6rem)}
     .tv-stage .ceremony .c-big-name{font-size:clamp(2.6rem,10vh,5rem)}
@@ -1331,31 +1364,57 @@
         <div class="weight-card">
           <div class="pct" style="color:#0a5f96">20%</div>
           <h3>Spotify Wrapped</h3>
-          <p>Vale 20 puntos. Guti, Calvo y Franches meten desde su móvil dos datos de su Wrapped, sin ver los de los demás: el puesto de Quevedo en su top de artistas (hasta 10 puntos) y el puesto de su primera canción de Quevedo en su top de canciones (hasta 10). En los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2 y fuera del top 5 = 0. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped vale 18, Clara suma 18.</p>
+          <div class="howto"><ul class="howto-list">
+            <li>Guti, Calvo y Franches meten 2 datos de su Wrapped.</li>
+            <li>Puesto de Quevedo en artistas: hasta 10 puntos.</li>
+            <li>Su primera canción de Quevedo: hasta 10 puntos.</li>
+            <li>1º = 10 · 2º = 8 · 3º = 6 · 4º = 4 · 5º = 2 · fuera del top 5 = 0.</li>
+            <li>Clara no tiene Wrapped: defiende su puesto 30 segundos y todos votan su puesto, en secreto.</li>
+          </ul><p class="howto-example">Ejemplo: artista n.º 4 y canción n.º 5 → 4 + 2 = 6 puntos.</p></div>
           <div class="weight-bar"><i style="width:20%;background:#0e7fc4"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:var(--coral)">30%</div>
           <h3>Quiz Quevedo</h3>
-          <p>Hay 4 niveles. Cada concursante responde una pregunta de cada nivel, en su turno y desde su móvil. Tiene 20 segundos. Acertar suma puntos, y responder rápido suma un bonus. Cuanto más alto el nivel, más puntos vale acertar. Fallar resta 3. No responder resta 1. Máximo: 30 puntos. Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos; si la fallas, pierdes 3.</p>
+          <div class="howto"><ul class="howto-list">
+            <li>4 niveles: una pregunta de cada nivel por concursante.</li>
+            <li>En tu turno, desde tu móvil. 20 segundos.</li>
+            <li><strong>Suma:</strong> acertar da los puntos del nivel; responder rápido da un bonus.</li>
+            <li><strong>Resta:</strong> fallar, −3. No responder, −1.</li>
+          </ul><p class="howto-example">Ejemplo: aciertas la del nivel 4 nada más salir → casi 13 puntos.</p></div>
           <div class="weight-bar"><i style="width:30%;background:var(--coral)"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#b97a00">20%</div>
           <h3>Canta el estribillo</h3>
-          <p>Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Al terminar, votan todos menos quien canta: Miguel, los otros tres concursantes y el tribunal invitado. La nota es la media de los votos. Solo Miguel ve en su mando quién votó qué. Primera ronda: hasta 6 puntos. Segunda, más difícil: hasta 14. Ejemplo en la segunda: si llegan 4 votos —dos «lo ha clavado» (14), uno «a medias» (7) y uno «la ha liado» (−7)—, la nota es (14 + 14 + 7 − 7) ÷ 4 = 7 puntos.</p>
+          <div class="howto"><ul class="howto-list">
+            <li>Cada uno canta 2 estribillos, de memoria y sin móvil.</li>
+            <li>Al terminar votan todos menos quien canta.</li>
+            <li>Ronda 1: hasta 6 puntos. Ronda 2, más difícil: hasta 14.</li>
+            <li>La nota es la media de los votos.</li>
+          </ul><p class="howto-example">Ejemplo: (14 + 14 + 7 − 7) ÷ 4 = 7 puntos.</p></div>
           <div class="weight-bar"><i style="width:20%;background:var(--yellow)"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#0d7a43">15%</div>
           <h3>Adivina con emojis</h3>
-          <p>Vale 15 puntos. Hay 6 canciones en 4 niveles y juegan los cuatro a la vez. Salen unos emojis: pulsa tu zumbador y di el título. El primero que acierta se lleva más puntos, y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Ejemplo: en el nivel 4, el primer acierto vale 3,5 y el segundo, 2,1.</p>
+          <div class="howto"><ul class="howto-list">
+            <li>6 canciones, 4 niveles. Los 4 a la vez.</li>
+            <li>Salen emojis: pulsa tu zumbador y di el título.</li>
+            <li><strong>Suma:</strong> el primer acierto se lleva más; el segundo, menos.</li>
+            <li><strong>Resta:</strong> pulsar y fallar, −1 y bloqueado en esa pista.</li>
+          </ul><p class="howto-example">Ejemplo: en el nivel 4, primer acierto 3,5 y segundo 2,1.</p></div>
           <div class="weight-bar"><i style="width:15%;background:#17a05a"></i></div>
         </div>
         <div class="weight-card">
           <div class="pct" style="color:#d95d04">15%</div>
           <h3>Adivina por el sonido</h3>
-          <p>Vale 15 puntos. Hay 6 canciones en 4 niveles y juegan los cuatro a la vez. Miguel pone 3, 4 o 5 segundos de la canción: pulsa tu zumbador y di el título. El primero que acierta se lleva más puntos, y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción. Ejemplo: en el nivel 4, el primer acierto vale 3,5 y el segundo, 2,1.</p>
+          <div class="howto"><ul class="howto-list">
+            <li>6 canciones, 4 niveles. Los 4 a la vez.</li>
+            <li>Miguel pone 3, 4 o 5 segundos: pulsa tu zumbador y di el título.</li>
+            <li><strong>Suma:</strong> el primer acierto se lleva más; el segundo, menos.</li>
+            <li><strong>Resta:</strong> pulsar y fallar, −1 y bloqueado en esa canción.</li>
+          </ul><p class="howto-example">Ejemplo: en el nivel 4, primer acierto 3,5 y segundo 2,1.</p></div>
           <div class="weight-bar"><i style="width:15%;background:#ff7a1a"></i></div>
         </div>
       </div>
@@ -1374,7 +1433,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 1 · 20 puntos</span>
         <h2>Spotify Wrapped</h2>
-        <p>Vale 20 puntos. Guti, Calvo y Franches declaran sus datos desde su móvil, sin ver los de los demás. Los puntos quedan sellados: solo los ve Miguel hasta la ceremonia final.</p>
+        <p>20 puntos. Los puntos quedan sellados: solo los ve Miguel hasta la ceremonia final.</p>
       </div>
       <div class="formula">
         <strong>Qué miramos y cuánto vale cada cosa</strong>
@@ -1382,9 +1441,12 @@
           <li><strong>Puesto de Quevedo en tu top de artistas: hasta 10 puntos.</strong> 1º = 10 · 2º = 8 · 3º = 6 · 4º = 4 · 5º = 2 · fuera del top 5 = 0.</li>
           <li><strong>Tu primera canción de Quevedo en tu top de canciones: hasta 10 puntos.</strong> Igual: 1ª = 10 · 2ª = 8 · 3ª = 6 · 4ª = 4 · 5ª = 2 · ninguna de Quevedo en tu top 5 = 0. Si hay una, di también qué canción es.</li>
           <li><strong>Mete los datos tal cual salen en tu Wrapped.</strong> Nadie ve los datos de los demás: solo Miguel los ve en su mando.</li>
-          <li><strong>Clara no tiene Premium y no tiene Wrapped.</strong> Defiende su puesto durante 30 segundos. Después, todos votan qué puesto merece, del 1º al 4º: Guti, Calvo, Franches, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Un voto por móvil. Solo Miguel ve en su mando quién votó qué —los invitados, con el nombre que hayan escrito o numerados si no ponen ninguno—; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron.</li>
-          <li><strong>Ese puesto le da los puntos a Clara.</strong> Si sale 1ª, se lleva los puntos del mejor Wrapped de los demás. Si sale 2ª o 3ª, la media entre los dos puestos vecinos. Si sale 4ª, 3 puntos menos que el peor. Ejemplo: si el mejor Wrapped vale 18 y Clara sale 1ª, Clara suma 18.</li>
+          <li><strong>Clara no tiene Premium y no tiene Wrapped.</strong> Defiende su puesto 30 segundos.</li>
+          <li>Después todos votan su puesto (1º–4º): Guti, Calvo, Franches, tú si quieres y el tribunal invitado. Un voto por móvil.</li>
+          <li><strong>La votación es anónima, también para ti:</strong> solo ves cuántos votos han llegado, nunca quién votó qué.</li>
+          <li><strong>Ese puesto le da los puntos a Clara:</strong> 1ª, los del mejor Wrapped; 2ª o 3ª, la media entre los dos puestos vecinos; 4ª, 3 menos que el peor.</li>
         </ul>
+        <p class="howto-example">Ejemplo: el mejor Wrapped vale 18 y Clara sale 1ª → Clara suma 18.</p>
       </div>
       <div class="card wrapped-control" id="wrapped-control"></div>
       <div class="grid2" id="wrapped-grid"></div>
@@ -1411,7 +1473,7 @@
           <li><strong>Si no responde:</strong> resta 1 punto.</li>
           <li><strong>Máximo en el quiz: 30 puntos.</strong> El total nunca baja de 0.</li>
         </ul>
-        <p style="margin-top:10px"><strong>Ejemplo:</strong> si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Si la fallas, pierdes 3.</p>
+        <p class="howto-example">Ejemplo: aciertas la del nivel 4 nada más salir → casi 13 puntos. La fallas → −3.</p>
       </div>
       <div class="card" id="quiz-card"></div>
       <div class="btn-row">
@@ -1425,7 +1487,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 3 · 20 puntos</span>
         <h2>Canta el estribillo</h2>
-        <p>Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Tiene 30 segundos por canción. Miguel no puntúa solo: la nota la decide la votación de todos los demás.</p>
+        <p>20 puntos. La nota la decide la votación de todos los demás: Miguel no puntúa solo.</p>
       </div>
       <div class="formula">
         <strong>Cómo se puntúa</strong>
@@ -1435,7 +1497,7 @@
           <li><strong>Segunda ronda: hasta 14 puntos.</strong> La canción es más difícil, y por eso vale más. Cada voto vale: «lo ha clavado», 14; «a medias», 7; «ni idea», 0; «la ha liado», −7.</li>
           <li><strong>La nota es la media de los votos.</strong> Solo Miguel ve en su mando quién votó qué —los invitados, con el nombre que hayan escrito o numerados si no ponen ninguno—. Al cerrar, en la tele y en los móviles solo se dice la nota y cuántos votaron, sin desglose.</li>
         </ul>
-        <p style="margin-top:10px"><strong>Ejemplo:</strong> en la segunda ronda llegan 4 votos: dos «lo ha clavado», uno «a medias» y uno «la ha liado». La nota es (14 + 14 + 7 − 7) ÷ 4 = <strong>7 puntos</strong>.</p>
+        <p class="howto-example">Ejemplo, ronda 2: (14 + 14 + 7 − 7) ÷ 4 = 7 puntos.</p>
       </div>
       <div class="card" id="lyrics-card"></div>
       <div class="btn-row">
@@ -1449,7 +1511,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 4 · 15 puntos</span>
         <h2>Adivina con emojis</h2>
-        <p>Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez.</p>
+        <p>15 puntos. Los cuatro a la vez.</p>
       </div>
       <div class="formula">
         <strong>Cómo se juega y cómo se puntúa</strong>
@@ -1460,7 +1522,7 @@
           <li><strong>Si pulsas y fallas: restas 1</strong> y quedas bloqueado en esa pista. Los demás siguen.</li>
           <li><strong>Si no pulsas:</strong> no sumas, pero tampoco restas.</li>
         </ul>
-        <p style="margin-top:10px"><strong>Ejemplo:</strong> en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.</p>
+        <p class="howto-example">Ejemplo: en el nivel 4, primer acierto 3,5 puntos y segundo 2,1.</p>
       </div>
       <div class="card" id="guess-card"></div>
       <div class="btn-row">
@@ -1474,7 +1536,7 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 5 · 15 puntos</span>
         <h2>Adivina por el sonido</h2>
-        <p>Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Miguel pone solo 3, 4 o 5 segundos de cada canción, sin enseñar el título.</p>
+        <p>15 puntos. Los cuatro a la vez. Solo suenan 3, 4 o 5 segundos, sin enseñar el título.</p>
       </div>
       <div class="formula">
         <strong>Cómo se juega y cómo se puntúa</strong>
@@ -1485,7 +1547,7 @@
           <li><strong>Si pulsas y fallas: restas 1</strong> y quedas bloqueado en esa canción. Los demás siguen.</li>
           <li><strong>Si no pulsas:</strong> no sumas, pero tampoco restas.</li>
         </ul>
-        <p style="margin-top:10px"><strong>Ejemplo:</strong> en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.</p>
+        <p class="howto-example">Ejemplo: en el nivel 4, primer acierto 3,5 puntos y segundo 2,1.</p>
       </div>
       <div class="card" id="sound-card"></div>
       <div class="btn-row">
@@ -1549,38 +1611,58 @@ var players = [
 ];
 
 /* Clara (índice 1) no tiene Wrapped: el tribunal vota su puesto.
-   Solo Miguel ve en su mando quién votó qué: concursantes con
-   nombre e invitados con el nombre que escriban al entrar (si no
-   ponen ninguno, numerados). Para los demás es anónimo: a la tele
-   y a los móviles solo viaja el puesto resultante y cuántos
-   votaron, nunca el desglose ni nombres del tribunal. Votan los
-   demás concursantes, Miguel si quiere y el tribunal invitado.
-   Un voto por dispositivo. */
+   La urna es anónima para todo el mundo, también para Miguel:
+   nadie guarda quién votó qué. En su mando solo se ve cuántos
+   votos han llegado; al cerrar, el puesto resultante y cuántos
+   votaron. Votan los demás concursantes, Miguel si quiere y el
+   tribunal invitado. Un voto por dispositivo. */
 var CLARA = 1;
 var TRIBUNAL = 4;
 var claraPhase = "idle"; /* idle | open | closed */
 var claraEpoch = 1;
-var claraBallots = [];
-var claraVoteDetails = []; /* solo para Miguel: quién votó qué */
+var claraBallots = []; /* solo valores, sin atribuir a nadie */
 var claraManualBallots = []; /* votos en papel, sin atribuir */
 var claraMiguelBallot = null;
 var claraVotedTokens = {};
-var claraDetailsShown = false; /* todo-en-uno: desglose tras botón */
 
 /* Control de mentiras del Wrapped. Guti, Calvo y Franches declaran
    sus datos desde su móvil (players[i].wrapped) sin ver los de los
-   demás. Miguel mete en secreto los datos reales de las capturas
-   que ya tiene (wrappedReal): viven solo en su mando (o en
-   todo-en-uno tras el interruptor de secretos) y nunca viajan a la
-   tele ni a los móviles hasta que él revela cada veredicto, uno a
-   uno. La clasificación sigue sellada. */
+   demás. Los datos reales de las capturas que Miguel ya tiene van
+   precargados y ofuscados (nada en texto plano buscable, porque la
+   página se publica en un repositorio público) y solo se decodifican
+   al entrar como mando de Miguel o presentador todo-en-uno: en la
+   tele y en los móviles de concursantes y tribunal ni se decodifican
+   ni se muestran, y nunca viajan en el estado. Solo salen a la luz
+   cuando Miguel revela cada veredicto, uno a uno. En su mando puede
+   corregirlos en la tarjeta de cada uno antes de revelar.
+   La clasificación sigue sellada. */
 var WRAPPED_PLAYERS = [0, 2, 3];
 var wrappedPhase = "declare"; /* declare | reveal | done */
 var wrappedSubmitted = [false, false, false, false];
 var wrappedSource = ["", "", "", ""]; /* movil | mano */
-var wrappedReal = [null, null, null, null].map(function () {
-  return { rank: null, songRank: null, song: "" };
-});
+function emptyWrappedReal() {
+  return [null, null, null, null].map(function () {
+    return { rank: null, songRank: null, song: "" };
+  });
+}
+var wrappedReal = emptyWrappedReal();
+var wrappedRealPreloaded = false;
+function preloadWrappedReal(force) {
+  if (wrappedRealPreloaded && !force) return;
+  try {
+    var raw = atob("AQFodml2eBYbeh0IGxkTFQkbeAd2NC82NnYBanZqdnh4B3YBanZqdnh4Bwc=");
+    var txt = "";
+    for (var i = 0; i < raw.length; i++) {
+      txt += String.fromCharCode(raw.charCodeAt(i) ^ 90);
+    }
+    var data = JSON.parse(txt);
+    wrappedReal = data.map(function (d) {
+      return d ? { rank: d[0], songRank: d[1], song: d[2] || "" }
+               : { rank: null, songRank: null, song: "" };
+    });
+    wrappedRealPreloaded = true;
+  } catch (e) { /* si algo falla, Miguel los mete a mano como antes */ }
+}
 var wrappedReveals = [null, null, null, null]; /* veredicto público tras revelar */
 var wrappedOverride = [null, null, null, null]; /* null=auto, true=mentiroso, false=perdonado */
 var wrappedSecretsShown = false; /* todo-en-uno: declaraciones y reales tras botón */
@@ -1623,7 +1705,7 @@ function claraMedian() {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 function resetClaraVote() {
-  claraPhase = "idle"; claraBallots = []; claraVoteDetails = [];
+  claraPhase = "idle"; claraBallots = [];
   claraManualBallots = []; claraMiguelBallot = null;
   claraVotedTokens = {}; claraEpoch++;
 }
@@ -1645,21 +1727,107 @@ var QUIZ_LEVELS = [
   { label: "Nivel 3 · Nivel enfermo", base: 7.5, bonus: 0.5 },
   { label: "Nivel 4 · Nivel imposible", base: 12.5, bonus: 0.5 }
 ];
-/* Explicación del quiz, igual en la tele y en los móviles:
-   frases cortas y un ejemplo con números. */
-var QUIZ_EXAMPLE = "Ejemplo: si aciertas la del nivel 4 nada más salir, te llevas casi 13 puntos. Si la fallas, pierdes 3.";
-var QUIZ_HOWTO = "Hay 4 niveles. Cada concursante responde una pregunta de cada nivel, en su turno y desde su móvil. Tiene 20 segundos. Acertar suma los puntos del nivel. Responder rápido suma un bonus. Cuanto más alto el nivel, más puntos vale acertar. Máximo en el quiz: 30 puntos. " + QUIZ_EXAMPLE;
-/* Explicaciones de todas las pruebas con el mismo esquema corto:
-   qué hay que hacer, cuánto vale, qué suma, qué resta y un ejemplo.
-   Se reutilizan en la página, la tele, los móviles y el guion. */
-var WRAPPED_HOWTO = "Vale 20 puntos. Guti, Calvo y Franches meten desde su móvil dos datos de su Wrapped, sin ver los de los demás. Uno: el puesto de Quevedo en su top de artistas. Dos: el puesto de su primera canción de Quevedo en su top de canciones, y qué canción es. Cada dato vale hasta 10 puntos, igual en los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2 y fuera del top 5 = 0. Ejemplo: si Quevedo es tu artista número 4 y tu primera canción suya es la número 5 de tu top, sumas 4 + 2 = 6 puntos. Clara no tiene Premium y no tiene Wrapped: defiende su puesto durante 30 segundos y todos votan qué puesto merece, del 1º al 4º. Solo Miguel ve en su mando quién votó qué; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped de los demás vale 18, Clara suma 18.";
-var WRAPPED_SHORT = "Vale 20 puntos. Guti, Calvo y Franches declaran desde su móvil el puesto de Quevedo en su top de artistas (hasta 10) y el puesto de su primera canción de Quevedo en su top de canciones (hasta 10), sin ver los datos de los demás. En los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2, fuera del top 5 = 0. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué; para los demás, solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos.";
-var LYRICS_HOWTO = "Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Tiene 30 segundos por canción. Al terminar, Miguel abre la votación: votan todos menos quien canta —Miguel, los otros tres concursantes y todo el tribunal invitado—, un voto por móvil y todos valen igual. Miguel no decide solo. Solo Miguel ve en su mando quién votó qué; para los demás es anónimo. Cada voto vale: «lo ha clavado», todos los puntos de la ronda; «a medias», la mitad; «ni idea», 0; y «la ha liado», menos la mitad. La nota es la media de los votos. Primera ronda: hasta 6 puntos, con votos de 6, 3, 0 o −3. Segunda ronda: la canción es más difícil y vale hasta 14, con votos de 14, 7, 0 o −7. Ejemplo: en la segunda ronda llegan 4 votos —dos «lo ha clavado», uno «a medias» y uno «la ha liado»— y la nota es (14 + 14 + 7 − 7) ÷ 4 = 7 puntos. Al cerrar, en la tele y en los móviles solo se dice la nota y cuántos votaron, sin desglose.";
-var LYRICS_SHORT = "Dos rondas, de memoria y sin mirar el móvil. Al terminar, votan todos menos quien canta: Miguel, los otros tres concursantes y el tribunal. Solo Miguel ve en su mando quién votó qué; para los demás, sin desglose. «Lo ha clavado» vale todo; «a medias», la mitad; «ni idea», 0; «la ha liado», menos la mitad. La nota es la media de los votos. Primera ronda: hasta 6. Segunda, más difícil: hasta 14. Ejemplo en la segunda: (14 + 14 + 7 − 7) ÷ 4 = 7 puntos.";
-var EMOJI_HOWTO = "Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Salen unos emojis: quien crea saber la canción pulsa su zumbador y dice el título en voz alta. El primero que acierta se lleva más puntos; el segundo, menos; el tercero y el cuarto, todavía menos. Cuanto más alto el nivel, más vale acertar: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Si no pulsas, no sumas, pero tampoco restas. Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.";
-var EMOJI_SHORT = "Los cuatro a la vez, en 4 niveles. Pulsa y di el título: el orden de acierto reparte los puntos y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista.";
-var SOUND_HOWTO = "Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Miguel pone solo 3, 4 o 5 segundos de una canción, sin enseñar el título. Quien crea saberla pulsa su zumbador y dice el título en voz alta. El primero que acierta se lleva más puntos; el segundo, menos; el tercero y el cuarto, todavía menos. Cuanto más alto el nivel, más vale acertar y más corto es el trozo: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción. Si no pulsas, no sumas, pero tampoco restas. Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.";
-var SOUND_SHORT = "Los cuatro a la vez, en 4 niveles. Miguel pone 3, 4 o 5 segundos de la canción. Pulsa y di el título: el orden de acierto reparte los puntos y cuanto más nivel, más vale. Si pulsas y fallas, restas 1 y quedas bloqueado en esa canción.";
+/* Explicaciones de las cinco pruebas, iguales en tele y móviles:
+   frases cortas, una por línea (qué haces / qué suma / qué resta)
+   y el ejemplo numérico destacado en su propia línea. Sin
+   párrafos densos y sin repetir lo mismo dos veces. */
+var HOWTO = {
+  wrapped: {
+    lines: [
+      "Guti, Calvo y Franches: meted en vuestro móvil 2 datos de vuestro Wrapped.",
+      "1) El puesto de Quevedo en vuestro top de artistas.",
+      "2) El puesto de vuestra primera canción de Quevedo en vuestro top de canciones, y qué canción es.",
+      "Cada dato suma hasta 10: 1º = 10 · 2º = 8 · 3º = 6 · 4º = 4 · 5º = 2 · fuera del top 5 = 0.",
+      "Meted los datos tal cual salen. Nadie ve los datos de los demás.",
+      "Clara no tiene Wrapped: defiende su puesto 30 segundos.",
+      "Después todos votan su puesto (1º–4º), en secreto: ni Miguel sabe quién votó qué.",
+      "Ese puesto le da los puntos a Clara."
+    ],
+    example: "Ejemplo: artista n.º 4 y canción n.º 5 → 4 + 2 = 6 puntos. Y si Clara sale 1ª y el mejor Wrapped vale 18, Clara suma 18."
+  },
+  claraBallot: {
+    lines: [
+      "Clara no tiene Wrapped: acaba de defender su puesto.",
+      "Vota qué puesto merece: 1ª, 2ª, 3ª o 4ª.",
+      "Un voto por móvil y no se puede cambiar.",
+      "Es anónimo: ni Miguel sabe quién votó qué. Solo verá cuántos votos han llegado.",
+      "El puesto que salga le da los puntos a Clara."
+    ],
+    example: "Ejemplo: si sale 1ª y el mejor Wrapped vale 18, Clara suma 18."
+  },
+  quiz: {
+    lines: [
+      "4 niveles: una pregunta de cada nivel por concursante.",
+      "Respondes en tu turno, desde tu móvil. 20 segundos.",
+      "Suma: acertar da los puntos del nivel. Responder rápido da un bonus.",
+      "Niveles: el 1 vale hasta 3,5 · el 2, hasta 5,5 · el 3, hasta 8 · el 4, hasta 13.",
+      "Resta: fallar, −3. No responder, −1."
+    ],
+    short: [
+      "Suma: acertar da los puntos del nivel; responder rápido, un bonus.",
+      "Resta: fallar, −3. No responder, −1."
+    ],
+    example: "Ejemplo: aciertas la del nivel 4 nada más salir → casi 13 puntos. La fallas → −3."
+  },
+  lyrics: {
+    lines: [
+      "Cada uno canta 2 estribillos, de memoria y sin mirar el móvil. 30 segundos.",
+      "Al terminar votan todos menos quien canta: Miguel, los otros 3 y el tribunal.",
+      "Un voto por móvil. Todos valen igual.",
+      "Ronda 1: hasta 6 puntos. Ronda 2, más difícil: hasta 14.",
+      "Cada voto: «lo ha clavado», todo · «a medias», la mitad · «ni idea», 0 · «la ha liado», menos la mitad.",
+      "La nota es la media de los votos.",
+      "Solo Miguel ve quién votó qué; los demás solo ven la nota y cuántos votaron."
+    ],
+    short: [
+      "Canta de memoria, sin móvil. 30 segundos.",
+      "Al terminar votan todos menos quien canta. La nota es la media.",
+      "«Lo ha clavado», todo · «a medias», mitad · «ni idea», 0 · «la ha liado», menos la mitad."
+    ],
+    example: "Ejemplo, ronda 2: (14 + 14 + 7 − 7) ÷ 4 = 7 puntos."
+  },
+  emoji: {
+    lines: [
+      "6 canciones, 4 niveles. Los 4 a la vez.",
+      "Salen unos emojis: pulsa tu zumbador y di el título en voz alta.",
+      "Suma: el primer acierto se lleva más; el segundo, menos; el tercero y el cuarto, menos aún.",
+      "Primer acierto: nivel 1, 1,5 · nivel 2, 2 · nivel 3, 2,5 · nivel 4, 3,5.",
+      "Resta: pulsar y fallar, −1 y bloqueado en esa pista.",
+      "No pulsar: ni suma ni resta."
+    ],
+    short: [
+      "Pulsa tu zumbador y di el título. El primer acierto se lleva más.",
+      "Resta: pulsar y fallar, −1 y bloqueado en esa pista."
+    ],
+    example: "Ejemplo: en el nivel 4, primer acierto 3,5 puntos y segundo 2,1."
+  },
+  sound: {
+    lines: [
+      "6 canciones, 4 niveles. Los 4 a la vez.",
+      "Miguel pone solo 3, 4 o 5 segundos, sin enseñar el título.",
+      "Si la sabes: pulsa tu zumbador y di el título en voz alta.",
+      "Suma: el primer acierto se lleva más; el segundo, menos; el tercero y el cuarto, menos aún.",
+      "Primer acierto: nivel 1, 1,5 · nivel 2, 2 · nivel 3, 2,5 · nivel 4, 3,5.",
+      "Resta: pulsar y fallar, −1 y bloqueado en esa canción.",
+      "No pulsar: ni suma ni resta."
+    ],
+    short: [
+      "Escucha el trozo, pulsa tu zumbador y di el título. El primer acierto se lleva más.",
+      "Resta: pulsar y fallar, −1 y bloqueado en esa canción."
+    ],
+    example: "Ejemplo: en el nivel 4, primer acierto 3,5 puntos y segundo 2,1."
+  }
+};
+function howtoHtml(key, variant) {
+  var h = HOWTO[key];
+  var lines = (variant && h[variant]) || h.lines;
+  return '<div class="howto"><ul class="howto-list">' +
+    lines.map(function (ln) { return '<li>' + ln + '</li>'; }).join("") +
+    '</ul>' +
+    (variant === "short" ? "" :
+      '<p class="howto-example">' + h.example + '</p>') +
+    '</div>';
+}
 function quizBadgeText(level, base, bonus) {
   return "Nivel " + level + " de 4 · Acertar vale hasta " + fmt(base + bonus) +
     " puntos · Fallar −3 · No responder −1";
@@ -1785,7 +1953,7 @@ function makeRound(items) {
 var quiz = makeRound(QUIZ);
 var guess = makeGuess();
 var sound = makeSound();
-/* Urna del estribillo, como la de Clara: solo Miguel ve en su
+/* Urna del estribillo (esta sí tiene desglose): solo Miguel ve en su
    mando quién votó qué (concursantes con nombre; invitados con el
    nombre que escriban o numerados). Para los demás es anónimo: a
    la tele y a los móviles solo viaja la nota media y cuántos
@@ -2247,18 +2415,18 @@ var SCRIPT_SECTIONS = [
     '<p class="stage">[Pausa. Mira a los cuatro.]</p>' +
     '<p class="say">«Que gane el más quevedista. Empezamos.»</p>' },
   { id: "wrapped", label: "1 · Wrapped", html:
-    '<p class="stage">[Antes de empezar, mete en secreto en tu mando los datos reales de las capturas que te pasaron: puesto de Quevedo en el top de artistas y primera canción de Quevedo en el top de canciones de cada uno. No digas que tienes las capturas: es la sorpresa.]</p>' +
+    '<p class="stage">[Antes de empezar, echa un vistazo en tu mando a los datos reales de las capturas: ya están metidos en la tarjeta de cada uno. Corrige lo que quieras. No digas que tienes las capturas: es la sorpresa.]</p>' +
     '<p class="say">«Primera prueba: Spotify Wrapped. Vale 20 puntos.»</p>' +
     '<p class="say">«Guti, Calvo y Franches: desde vuestro móvil meted dos datos de vuestro Wrapped. Uno: en qué puesto está Quevedo en vuestro top de artistas. Y dos: en qué puesto está vuestra primera canción de Quevedo en vuestro top de canciones, y qué canción es. Nadie ve los datos de los demás.»</p>' +
     '<p class="say">«Cada dato vale hasta 10 puntos, igual en los dos: primero, 10; segundo, 8; tercero, 6; cuarto, 4; quinto, 2; y fuera del top 5, cero. Ejemplo: Quevedo número 4 en artistas y su primera canción la número 5: 4 más 2, 6 puntos.»</p>' +
     '<p class="say">«Meted los datos tal cual salen en vuestro Wrapped. Nadie ve los datos de los demás: solo yo los veo en mi mando.»</p>' +
-    '<p class="stage">[Cuando estén las tres declaraciones y tus tres datos reales, pausa. Sonríe. Ahora viene la sorpresa: pulsa «Cerrar declaraciones y empezar la comprobación» en tu mando.]</p>' +
+    '<p class="stage">[Cuando estén las tres declaraciones, pausa. Sonríe. Ahora viene la sorpresa: pulsa «Cerrar declaraciones y empezar la comprobación» en tu mando.]</p>' +
     '<p class="say">«Un momento, que antes de seguir queda una cosita. ¿Os acordáis de que me pasasteis vuestras capturas del Wrapped? Pues las tengo aquí. Y ahora vamos a comprobar, uno a uno, si habéis dicho la verdad.»</p>' +
     '<p class="stage">[Pulsa «Comprobar a…» con cada uno y deja que el destello se vea entero antes de pasar al siguiente. Lee en voz alta qué dato falseó el mentiroso, si lo hay.]</p>' +
     '<p class="say">«Verde: verdad, y tus puntos son los que declaraste. Rojo: ¡mentiroso! Señalado, puntos recalculados con los datos reales y menos 5 de penalización. Que nadie se mueva.»</p>' +
     '<p class="say">«Y ahora, Clara. Clara no tiene Premium y no tiene Wrapped: tienes 30 segundos para defender tu puesto. Cuando acabes, todos votaremos qué puesto mereces, del primero al cuarto. Ese puesto te dará los puntos, calculados sobre los Wrapped ya comprobados.»</p>' +
     '<p class="stage">[Cronometra la defensa. Al terminar, abre la votación.]</p>' +
-    '<p class="say">«Urna abierta. Votad desde vuestro móvil, qué puesto merece Clara: primera, segunda, tercera o cuarta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil y todos valen igual. Solo yo veo en mi mando quién votó qué; en la tele y en vuestros móviles solo saldrá el puesto resultante y cuántos habéis votado.»</p>' +
+    '<p class="say">«Urna abierta. Votad desde vuestro móvil qué puesto merece Clara: primera, segunda, tercera o cuarta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil, todos valen igual y es anónimo: ni yo sé quién votó qué, solo veo cuántos votos han llegado. Al cerrar saldrá el puesto y cuántos habéis votado.»</p>' +
     '<p class="stage">[Cuando estén todos, cierra la urna.]</p>' +
     '<p class="say">«Urna cerrada. Ha salido el puesto de Clara. Y ese puesto le da los puntos: si ha salido primera, se lleva los puntos del mejor Wrapped de los demás; si ha salido segunda o tercera, la media entre los dos puestos vecinos; y si ha salido cuarta, tres puntos menos que el peor.»</p>' +
     '<p class="say">«Ejemplo, para que se entienda: si el mejor Wrapped vale 18 y Clara ha salido primera, Clara suma 18. Y no, no hay recurso.»</p>' +
@@ -2467,7 +2635,12 @@ function claraCard(p) {
     '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[CLARA] + '"></span>' +
     '<span data-name-for="' + CLARA + '">' + esc(p.name) + '</span>' +
     '<span class="badge-nopremium">Sin Premium</span></h3>' +
-    '<p class="clara-note">Clara no tiene Premium y no tiene Wrapped. Tiene <strong>30 segundos para defender su puesto</strong>. Después, todos votan qué puesto merece, del 1º al 4º: los demás concursantes, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Solo tú ves en tu mando quién votó qué. <strong>Ese puesto le da los puntos:</strong> si sale 1ª, los del mejor Wrapped de los demás (ya comprobados); si sale 4ª, 3 menos que el peor.</p>' +
+    '<div class="clara-note"><ul class="howto-list">' +
+    '<li>Clara no tiene Wrapped: defiende su puesto <strong>30 segundos</strong>.</li>' +
+    '<li>Después todos votan su puesto (1º–4º), en secreto.</li>' +
+    '<li><strong>Ni tú sabes quién votó qué:</strong> solo ves cuántos votos han llegado.</li>' +
+    '<li>Ese puesto le da los puntos: 1ª, los del mejor Wrapped; 2ª o 3ª, la media entre los dos puestos vecinos; 4ª, 3 menos que el peor.</li>' +
+    '</ul></div>' +
     '<div class="field"><label for="song-' + CLARA + '">Canción que jura que es su más escuchada <span class="hint">(declaración jurada, no puntúa)</span></label>' +
     '<input type="text" id="song-' + CLARA + '" data-wrapped="song" data-player="' + CLARA + '" value="' + esc(p.wrapped.song) + '" placeholder="Ej.: Columbia" autocomplete="off"></div>' +
     '<p class="vote-title">🗳️ Urna del tribunal</p>' +
@@ -2493,7 +2666,7 @@ function renderClaraVotePanel() {
     '<p class="urn-label">' + (count === 1 ? "voto en la urna" : "votos en la urna") + '</p>' +
     '<p class="small muted">' +
     (claraPhase === "idle" ? "Votación sin abrir. Cuando Clara acabe su defensa, ábrela y a cada móvil le saldrá su papeleta." :
-     claraPhase === "open" ? "Votación abierta. Solo tú ves en tu mando quién votó qué; en la tele y en los móviles no sale ningún desglose." +
+     claraPhase === "open" ? "Votación abierta y anónima: ni tú sabes quién votó qué, solo cuántos votos han llegado." +
        (guests ? " Tribunal invitado conectado: " + guests + "." : "") :
      "Votación cerrada. En la tele y en los móviles solo se revela el puesto que ha salido y cuántos votaron.") +
     '</p></div>';
@@ -2506,10 +2679,6 @@ function renderClaraVotePanel() {
       claraVoteButtons("data-clara-manual", null) +
       (claraManualBallots.length
         ? '<div class="btn-row"><button class="btn btn-ghost" data-clara-action="undo-manual">Deshacer último voto en papel</button></div>' : "") +
-      voteDetailsHtml(claraVoteDetails,
-        function (v) { return v + "ª"; },
-        remoteMode || claraDetailsShown,
-        remoteMode ? null : 'data-clara-action="toggle-details"') +
       '<div class="btn-row"><button class="btn btn-coral" data-clara-action="close"' + (count ? "" : " disabled") +
       '>Cerrar la urna y revelar el puesto</button></div>' +
       (count ? "" : '<p class="small muted" style="margin-top:8px">Hace falta al menos un voto para cerrar.</p>');
@@ -2520,11 +2689,7 @@ function renderClaraVotePanel() {
       (scoresVisibleHere()
         ? '. Clara suma <strong>' + fmt(s.total) + ' puntos</strong> en el Wrapped.'
         : '. Los puntos de Clara quedan sellados: solo los ve Miguel.') +
-      ' En la tele y en los móviles no sale el desglose.</div>' +
-      voteDetailsHtml(claraVoteDetails,
-        function (v) { return v + "ª"; },
-        remoteMode || claraDetailsShown,
-        remoteMode ? null : 'data-clara-action="toggle-details"');
+      ' Votación anónima: no hay desglose, ni siquiera para ti.</div>';
   }
   if (claraPhase !== "idle" || count) {
     html += '<div class="btn-row"><button class="btn btn-ghost" data-clara-action="reset">' +
@@ -2545,32 +2710,23 @@ document.addEventListener("click", function (e) {
     if (claraMiguelBallot !== null) {
       var atM = claraBallots.indexOf(claraMiguelBallot);
       if (atM >= 0) claraBallots.splice(atM, 1);
-      claraVoteDetails = claraVoteDetails.filter(function (d) { return d.source !== "miguel"; });
     }
     claraMiguelBallot = mv;
     claraBallots.push(mv);
-    claraVoteDetails.push({ value: mv, source: "miguel" });
   } else if (manual) {
     if (claraPhase !== "open") return;
     var v = parseInt(manual.getAttribute("data-clara-manual"), 10);
     if (v >= 1 && v <= 4) {
       claraBallots.push(v); claraManualBallots.push(v);
-      claraVoteDetails.push({ value: v, source: "papel" });
     }
   } else {
     var action = actionBtn.getAttribute("data-clara-action");
     if (action === "open" && claraPhase === "idle") claraPhase = "open";
     else if (action === "close" && claraPhase === "open" && claraBallots.length) claraPhase = "closed";
-    else if (action === "toggle-details") claraDetailsShown = !claraDetailsShown;
     else if (action === "undo-manual" && claraPhase === "open" && claraManualBallots.length) {
       var last = claraManualBallots.pop();
       var at = claraBallots.lastIndexOf(last);
       if (at >= 0) claraBallots.splice(at, 1);
-      for (var di = claraVoteDetails.length - 1; di >= 0; di--) {
-        if (claraVoteDetails[di].source === "papel" && claraVoteDetails[di].value === last) {
-          claraVoteDetails.splice(di, 1); break;
-        }
-      }
     } else if (action === "reset") {
       if (!claraResetArmed) { claraResetArmed = true; renderClaraVotePanel(); return; }
       claraResetArmed = false;
@@ -2647,8 +2803,8 @@ function renderWrappedControl() {
   if (wrappedPhase === "declare") {
     html += '<p>Cada uno declara desde su móvil, sin ver los datos de los demás. ' +
       (remoteMode
-        ? 'Tú mete en secreto los datos reales de las capturas que ya tienes, en la tarjeta de cada uno. No se lo digas a nadie: es la sorpresa del cierre.'
-        : 'Las declaraciones y tus datos de cada uno quedan ocultos tras el interruptor, por si esta pantalla se proyecta. Muéstralos solo cuando nadie mire.') +
+        ? 'Los datos reales de las capturas ya están metidos en la tarjeta de cada uno: revísalos y corrige lo que quieras antes de cerrar. No se lo digas a nadie: es la sorpresa del cierre.'
+        : 'Los datos reales de las capturas ya están metidos, ocultos tras el interruptor por si esta pantalla se proyecta. Muéstralos solo cuando nadie mire y corrige lo que quieras.') +
       '</p><div class="wc-status">' +
       '<span class="status-chip' + (declCount === 3 ? " on" : " warn") +
       '">Declaraciones: ' + declCount + ' de 3</span>' +
@@ -2669,7 +2825,7 @@ function renderWrappedControl() {
                         : "Cerrar declaraciones") + '</button></div>' +
       (wrappedReadyToCheck()
         ? '<p class="small muted" style="margin-top:8px">Todo listo. Anuncia la sorpresa y a comprobar uno a uno en la tele.</p>'
-        : '<p class="small muted" style="margin-top:8px">Para cerrar hacen falta las 3 declaraciones y tus 3 datos. Si un móvil falla, mete su declaración a mano en su tarjeta.</p>');
+        : '<p class="small muted" style="margin-top:8px">Para cerrar hacen falta las 3 declaraciones. Si un móvil falla, mete su declaración a mano en su tarjeta.</p>');
   } else if (wrappedPhase === "reveal") {
     html += '<p>Declaraciones cerradas. Comprueba uno a uno: en la tele saldrá el destello ' +
       'VERDAD o ¡MENTIROSO! con qué dato falseó, los puntos recalculados y el −5 si mintió.</p>' +
@@ -2821,8 +2977,7 @@ function renderWrapped() {
         ? '<div class="btn-row" style="margin:0 0 12px"><button class="btn btn-ghost" data-wrapped-action="manual:' + i + '">Marcar declaración metida a mano</button></div>'
         : "") +
       '</div>' +
-      '<div class="wrapped-real"><h4>🔒 Datos reales · solo tú' +
-        (remoteMode ? " · de su captura" : "") + '</h4>' +
+      '<div class="wrapped-real"><h4>🔒 Datos reales · solo tú · ya metidos, corrige lo que quieras</h4>' +
       '<div class="field"><label for="rrank-' + i + '">Puesto real de Quevedo en su top de artistas</label>' +
       '<select id="rrank-' + i + '" data-wrapped-real="rank" data-player="' + i + '"' +
       (realLocked ? " disabled" : "") + '>' + wrappedRankOptions(r.rank, false, true) + '</select></div>' +
@@ -2930,7 +3085,7 @@ function renderQuiz() {
   card.innerHTML = turnBanner(quiz.turn, QUIZ.length) +
     '<span class="difficulty level-' + roundOf(quiz.turn) + '">' +
     quizBadgeText(roundOf(quiz.turn), lvl.base, lvl.bonus) + '</span>' +
-    '<p class="quiz-howto">Tiene 20 segundos. Cuanto más rápido acierte, más bonus suma.</p>' +
+    howtoHtml("quiz", "short") +
     '<div class="timer-wrap"><div class="timer-track"><div class="timer-fill" id="quiz-timer-fill"></div></div>' +
     '<span class="timer-num" id="quiz-timer-num">20</span></div>' +
     '<p class="question">' + esc(item.q) + '</p>' +
@@ -3190,7 +3345,7 @@ function renderLyrics() {
     ' · Hasta ' + fmt(song.max) + ' puntos · Nota por votación</span></div>' +
     '<p class="progress-note" style="text-align:center">Canta el estribillo de…</p>' +
     '<p class="song-title">«' + esc(song.title) + '»</p>' +
-    '<p class="howto-line">' + LYRICS_SHORT + '</p>' +
+    howtoHtml("lyrics", "short") +
     '<div class="timer-wrap" style="margin-top:18px"><div class="timer-track"><div class="timer-fill" id="lyrics-timer-fill"></div></div>' +
     '<span class="timer-num" id="lyrics-timer-num">30</span></div>' +
     '<div style="text-align:center"><button class="btn btn-ghost" id="lyrics-start">Empezar cuenta atrás (30 s)</button></div>' +
@@ -3355,7 +3510,7 @@ function renderGuess() {
   if (guess.phase === "ready") {
     card.innerHTML = raceBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">Dedos en los pulsadores…</p>' +
-      '<p class="howto-line">' + EMOJI_HOWTO + '</p>' +
+      howtoHtml("emoji") +
       pointsChips(item.top) +
       '<div class="btn-row" style="justify-content:center">' +
       '<button class="btn btn-primary" id="guess-show">Mostrar la pista</button></div>';
@@ -3486,7 +3641,7 @@ function renderSound() {
   if (sound.phase === "race") {
     card.innerHTML = soundBanner() + difficultyTag(item.level, item.top) +
       '<p class="question" style="text-align:center">¡Dale al play! Fragmento corto</p>' +
-      '<p class="howto-line">' + SOUND_HOWTO + '</p>' +
+      howtoHtml("sound", "short") +
       '<p class="muted" style="text-align:center;max-width:52ch;margin:0 auto">En cuanto alguien diga un título, pulsa su nombre (o que pulse su zumbador en el móvil) y da el veredicto.</p>' +
       '<div class="buzz-grid">' + raceButtons(sound, item.top, "data-hit", "Pulsa cuando la diga") + '</div>' +
       raceLastHtml(sound) + raceVerdictHtml(sound, item.top, "data-sound-verdict") +
@@ -4000,9 +4155,8 @@ function confetti() {
     wrappedPhase = "declare";
     wrappedSubmitted = [false, false, false, false];
     wrappedSource = ["", "", "", ""];
-    wrappedReal = [null, null, null, null].map(function () {
-      return { rank: null, songRank: null, song: "" };
-    });
+    wrappedReal = emptyWrappedReal();
+    preloadWrappedReal(true);
     wrappedReveals = [null, null, null, null];
     wrappedOverride = [null, null, null, null];
     wrappedSecretsShown = false;
@@ -4040,6 +4194,15 @@ var myRemoteKey = ""; /* en el mando: la clave que metió Miguel */
 var tvIntentQueue = []; /* intenciones que llegan a la tele sin mando conectado */
 var tvTimerInt = null;
 var myPeer = null, myConn = null, joinRetries = 0, joinCodeWanted = "";
+/* Estabilidad de la conexión: un solo reintento programado, latido
+   en los dos sentidos y un margen de gracia antes de declarar la
+   conexión caída, para que el aviso no parpadee conectado / no
+   conectado ante un corte breve (pantalla que se duerme, wifi…). */
+var joinTimer = null, joinStopped = false, connGen = 0, connTimeout = null;
+var lastHostSeen = 0, heartbeatTimer = null, wakeLockObj = null;
+var remoteLastSeen = 0, remoteGoneAt = 0, hostSweepTimer = null;
+var lastRemoteChipState = "", lastTeleChipState = "", lastPresenceKey = "";
+var CONN_GRACE_MS = 18000; /* margen antes de dar el mando por caído */
 var broadcastTimer = null;
 var myClaraVote = 0;
 var myClaraEpoch = 0;
@@ -4054,6 +4217,102 @@ var playerQuizTick = null;
 var PEER_PREFIX = "operacion-quedate-sala-";
 
 function peerAvailable() { return typeof Peer !== "undefined"; }
+
+/* Estado del aviso del mando en la tele, con histéresis: un corte
+   breve se enseña como «reconectando», no como desconexión, y solo
+   si pasan CONN_GRACE_MS sin latido se declara caído. */
+function remoteChipState() {
+  var now = Date.now();
+  if (remoteConn && remoteConn.open && now - remoteLastSeen < 25000) return "on";
+  if (remoteConn && now - Math.max(remoteLastSeen, remoteGoneAt) < CONN_GRACE_MS) return "wait";
+  if (remoteConn || tvSnap) return "off";
+  return "idle";
+}
+function teleChipState() {
+  var now = Date.now();
+  if (myConn && myConn.open && lastHostSeen && now - lastHostSeen < 25000) return "on";
+  if (joinStopped) return "off";
+  return "wait";
+}
+/* Que la pantalla del mando no se duerma en plena partida: es la
+   causa más común de que la conexión se caiga y vuelva. */
+function requestWakeLock() {
+  if (!navigator.wakeLock || wakeLockObj || document.visibilityState !== "visible") return;
+  try {
+    navigator.wakeLock.request("screen").then(function (lock) {
+      wakeLockObj = lock;
+      lock.addEventListener("release", function () { wakeLockObj = null; });
+    }, function () {});
+  } catch (e) {}
+}
+function releaseWakeLock() {
+  if (wakeLockObj) { try { wakeLockObj.release(); } catch (e) {} wakeLockObj = null; }
+}
+/* Al volver a primer plano o recuperar la red, reconectar al
+   instante en vez de esperar al siguiente reintento. */
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState !== "visible") return;
+  if (!remoteMode && !playerMode) return;
+  requestWakeLock();
+  if (joinStopped) return;
+  if (myPeer && myPeer.disconnected && myConn && myConn.open) {
+    try { myPeer.reconnect(); } catch (e) {}
+  } else if (!(myConn && myConn.open) && !joinTimer) {
+    joinRetries = 0;
+    connectToRoom();
+  }
+});
+window.addEventListener("online", function () {
+  if ((!remoteMode && !playerMode) || joinStopped) return;
+  if (!(myConn && myConn.open) && !joinTimer) { joinRetries = 0; connectToRoom(); }
+});
+/* Latido del móvil (mando o concursante): avisa a la tele de que
+   sigue vivo y detecta conexiones zombi que figuran abiertas pero
+   ya no responden. */
+function startHeartbeat() {
+  if (heartbeatTimer) return;
+  heartbeatTimer = setInterval(function () {
+    if (!remoteMode && !playerMode) return;
+    if (myConn && myConn.open) {
+      try { myConn.send({ type: "ping" }); } catch (e) {}
+      if (!joinStopped && lastHostSeen && Date.now() - lastHostSeen > 22000) {
+        retryJoin();
+        return;
+      }
+    }
+    if (remoteMode) {
+      if (teleChipState() !== lastTeleChipState) renderPresence();
+    } else if (playerMode && !joinStopped) {
+      var st = teleChipState();
+      updatePlayerHead(st === "on" ? "Conectado" : "Reconectando…",
+                       st === "on" ? "on" : "");
+    }
+  }, 4000);
+}
+function stopClientTimers() {
+  if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+  if (joinTimer) { clearTimeout(joinTimer); joinTimer = null; }
+  if (connTimeout) { clearTimeout(connTimeout); connTimeout = null; }
+}
+/* Latido de la sala (tele o todo-en-uno): ping a cada móvil y
+   refresco del aviso solo cuando su estado cambia de verdad. */
+function startHostSweep() {
+  if (hostSweepTimer) return;
+  hostSweepTimer = setInterval(function () {
+    if (!roomPeer) return;
+    var all = roomConns.concat(roomGuests);
+    if (remoteConn) all.push(remoteConn);
+    all.forEach(function (c) {
+      if (c && c.open) { try { c.send({ type: "ping" }); } catch (e) {} }
+    });
+    if (tvMode && remoteChipState() !== lastRemoteChipState) renderPresence();
+    var key = connectedFlags().join("") + "|" + roomGuests.length;
+    if (key !== lastPresenceKey) { lastPresenceKey = key; pushPresenceToRemote(); }
+  }, 4000);
+}
+function stopHostSweep() {
+  if (hostSweepTimer) { clearInterval(hostSweepTimer); hostSweepTimer = null; }
+}
 function connectedFlags() {
   if (remoteMode) return remotePresence.connected.slice();
   return roomConns.map(function (c) { return !!(c && c.open); });
@@ -4302,11 +4561,13 @@ function renderPresence() {
     if (tvPres) tvPres.innerHTML = chips;
     var chip = $("tv-remote-chip");
     if (chip) {
-      var on = !!(remoteConn && remoteConn.open);
-      chip.textContent = on ? "🎛️ Mando de Miguel conectado"
-        : tvSnap ? "🎛️ Mando desconectado · la tele conserva la última imagen"
+      var st = remoteChipState();
+      lastRemoteChipState = st;
+      chip.textContent = st === "on" ? "🎛️ Mando de Miguel conectado"
+        : st === "wait" ? "🎛️ Mando reconectando…"
+        : st === "off" ? "🎛️ Mando desconectado · la tele conserva la última imagen"
         : "Esperando al mando de Miguel…";
-      chip.className = "conn-chip" + (on ? " on" : tvSnap ? " off" : "");
+      chip.className = "conn-chip" + (st === "on" ? " on" : st === "off" ? " off" : "");
     }
     fitTv();
     return;
@@ -4316,11 +4577,14 @@ function renderPresence() {
     if (pres2) pres2.innerHTML = chips;
     var bar = $("remote-bar");
     bar.hidden = false;
-    var teleOn = !!(myConn && myConn.open);
+    var teleSt = teleChipState();
+    lastTeleChipState = teleSt;
     bar.innerHTML = '<span class="rb-title">🎛️ Mando de Miguel</span>' +
       '<span>Sala <strong>' + esc(joinCodeWanted || "—") + '</strong></span>' +
-      '<span class="conn-chip' + (teleOn ? " on" : " off") + '">' +
-      (teleOn ? "📺 Tele conectada" : "📺 Sin conexión con la tele…") + '</span>' +
+      '<span class="conn-chip' + (teleSt === "on" ? " on" : teleSt === "off" ? " off" : "") + '">' +
+      (teleSt === "on" ? "📺 Tele conectada"
+        : teleSt === "off" ? "📺 Sin conexión con la tele"
+        : lastHostSeen ? "📺 Reconectando con la tele…" : "📺 Conectando con la tele…") + '</span>' +
       '<span class="presence">' + chips + '</span>' +
       '<span class="rb-notice" aria-live="polite">' + esc(remoteNotice) + '</span>';
     return;
@@ -4352,7 +4616,9 @@ function createRoom() {
   }
   closeRoom(true);
   roomCode = makeRoomCode();
-  roomPeer = new Peer(PEER_PREFIX + roomCode.toLowerCase());
+  var peer = new Peer(PEER_PREFIX + roomCode.toLowerCase());
+  roomPeer = peer;
+  remoteLastSeen = 0; remoteGoneAt = 0; lastPresenceKey = "";
   if (tvMode) {
     remoteKey = makeRoomCode();
     remoteKeyAttempts = 0;
@@ -4365,8 +4631,9 @@ function createRoom() {
     $("room-create").textContent = "Crear otra sala";
   }
   roomStatus("Abriendo la sala…");
-  renderPresence(); updateQr();
-  roomPeer.on("open", function () {
+  renderPresence(); updateQr(); startHostSweep();
+  peer.on("open", function () {
+    if (roomPeer !== peer) return;
     roomStatus(tvMode
       ? "Sala abierta. Miguel entra desde su móvil como Mando de Miguel con el código " + roomCode +
         " (o escaneando el QR), y cada concursante con su nombre."
@@ -4374,21 +4641,45 @@ function createRoom() {
         roomCode + " y elija quién es (o escanee el QR).");
     if (tvMode) sendWaitingToPlayers(); else scheduleBroadcast();
   });
-  roomPeer.on("connection", function (conn) {
+  peer.on("connection", function (conn) {
+    if (roomPeer !== peer) { try { conn.close(); } catch (e) {} return; }
+    conn._lastSeen = Date.now();
     conn.on("data", function (msg) {
+      if (roomPeer !== peer) return;
+      conn._lastSeen = Date.now();
       if (tvMode) handleTvMessage(conn, msg); else handlePlayerMessage(conn, msg);
     });
     conn.on("close", function () {
+      if (roomPeer !== peer) return;
       for (var i = 0; i < 4; i++) if (roomConns[i] === conn) roomConns[i] = null;
       roomGuests = roomGuests.filter(function (c) { return c !== conn; });
-      if (remoteConn === conn) remoteConn = null;
+      /* El mando no se da por caído al instante: se conserva su
+         sitio durante el margen de gracia y el aviso pasa a
+         «reconectando» en vez de parpadear a desconectado. */
+      if (remoteConn === conn) remoteGoneAt = Date.now();
       renderPresence();
       if (tvMode) pushPresenceToRemote(); else scheduleBroadcast();
     });
     conn.on("error", function () {});
   });
-  roomPeer.on("error", function (err) {
+  /* Si se cae el registro con el broker, la sala conserva su
+     código reconectando con el mismo identificador; sin esto, el
+     mando que reintenta no encontraría la sala. */
+  peer.on("disconnected", function () {
+    if (roomPeer !== peer || peer.destroyed) return;
+    try { peer.reconnect(); } catch (e) {}
+  });
+  peer.on("error", function (err) {
+    if (roomPeer !== peer) return;
     if (err && err.type === "unavailable-id") { createRoom(); return; }
+    if (err && (err.type === "network" || err.type === "server-error" ||
+                err.type === "socket-error" || err.type === "socket-closed")) {
+      if (!peer.destroyed && peer.disconnected) {
+        try { peer.reconnect(); } catch (e) {}
+      }
+      roomStatus("La sala ha perdido un momento la conexión de registro y está reconectando con el mismo código " + roomCode + ".");
+      return;
+    }
     roomStatus("La sala ha tenido un problema de conexión (" + (err && err.type ? err.type : "error") +
       (tvMode ? "). Recarga la tele para crear otra sala."
               : "). El concurso sigue en esta pantalla; puedes crear otra sala."));
@@ -4409,6 +4700,8 @@ function closeRoom(silent) {
   tvIntentQueue = [];
   if (roomPeer) { try { roomPeer.destroy(); } catch (e) {} roomPeer = null; }
   if (!silent) {
+    stopHostSweep();
+    remoteLastSeen = 0; remoteGoneAt = 0;
     roomCode = "";
     $("room-info").hidden = true;
     $("room-close").hidden = true;
@@ -4463,9 +4756,8 @@ function applyPlayerIntent(player, token, msg, conn, voter) {
       }
     }
   } else if (msg.type === "clara-vote") {
-    /* El desglose solo lo ve Miguel: aquí se guarda quién votó qué
-       (concursante con nombre; invitado con su nombre opcional o
-       numerado). Nunca viaja en el estado a tele ni móviles. */
+    /* Urna anónima también para Miguel: solo se guarda el valor del
+       voto, nunca quién lo echó. */
     var value = parseInt(msg.value, 10);
     var cepoch = parseInt(msg.epoch, 10);
     var eligible = player === TRIBUNAL ||
@@ -4478,11 +4770,6 @@ function applyPlayerIntent(player, token, msg, conn, voter) {
       if (conn) conn._claraVotedEpoch = cepoch;
       if (ballot) claraVotedTokens[ballot] = true;
       claraBallots.push(value);
-      claraVoteDetails.push({
-        value: value, player: player, source: "movil",
-        guestNo: voter && voter.guestNo ? voter.guestNo : null,
-        guestName: voter ? cleanGuestName(voter.guestName) : ""
-      });
       renderWrappedScores(); renderScorebar();
     }
   } else if (msg.type === "lyrics-vote") {
@@ -4528,6 +4815,11 @@ function rejectConn(conn, reason) {
 /* Todo-en-uno: esta pantalla es la autoridad y recibe a los móviles. */
 function handlePlayerMessage(conn, msg) {
   if (!msg || typeof msg !== "object") return;
+  if (msg.type === "ping") {
+    try { conn.send({ type: "pong" }); } catch (e) {}
+    return;
+  }
+  if (msg.type === "pong") return;
   if (msg.type === "hello") {
     var idx = msg.player;
     conn._token = typeof msg.token === "string" ? msg.token.slice(0, 64) : "";
@@ -4549,6 +4841,7 @@ function handlePlayerMessage(conn, msg) {
     if (idx < 0 || idx > 3) return;
     var existing = roomConns[idx];
     if (existing && existing !== conn && existing.open &&
+        Date.now() - (existing._lastSeen || 0) < 12000 &&
         !(conn._token && existing._token === conn._token)) {
       rejectConn(conn, nameOf(idx) + " ya está conectado desde otro móvil.");
       return;
@@ -4607,7 +4900,9 @@ function waitingSnapshot() {
   };
 }
 function sendWaitingToPlayers() {
-  if (remoteConn && remoteConn.open) return; /* el mando ya manda el estado real */
+  /* Con el mando conectado o reconectando no se resetea a nadie a
+     la pantalla de espera por un corte breve. */
+  if (remoteChipState() === "on" || remoteChipState() === "wait") return;
   var snap = waitingSnapshot();
   var guestSnap = buildGuestSnapshot(snap);
   roomConns.forEach(function (c) {
@@ -4619,6 +4914,12 @@ function sendWaitingToPlayers() {
 }
 function handleTvMessage(conn, msg) {
   if (!msg || typeof msg !== "object") return;
+  if (conn === remoteConn) { remoteLastSeen = Date.now(); remoteGoneAt = 0; }
+  if (msg.type === "ping") {
+    try { conn.send({ type: "pong" }); } catch (e) {}
+    return;
+  }
+  if (msg.type === "pong") return;
   if (msg.type === "hello") {
     var idx = msg.player;
     conn._token = typeof msg.token === "string" ? msg.token.slice(0, 64) : "";
@@ -4646,13 +4947,18 @@ function handleTvMessage(conn, msg) {
          token) recupera su sitio; otro mando distinto se rechaza
          y se avisa al que ya está dentro y en la tele. */
       if (remoteConn && remoteConn !== conn && remoteConn.open &&
+          Date.now() - remoteLastSeen < 12000 &&
           !(conn._token && remoteConn._token === conn._token)) {
         rejectConn(conn, "Ya hay un mando de Miguel conectado a esta sala. Solo puede haber uno: si eres Miguel, usa el móvil que ya entró o cierra el mando en el otro.");
         noticeToRemote("⚠️ Otro dispositivo ha intentado entrar como mando de Miguel y se le ha rechazado. Sigues mandando tú.");
         roomStatus("⚠️ Otro dispositivo ha intentado entrar como mando y se le ha rechazado: ya hay un mando activo.");
         return;
       }
+      if (remoteConn && remoteConn !== conn) {
+        try { remoteConn.close(); } catch (e) {}
+      }
       remoteConn = conn;
+      remoteLastSeen = Date.now(); remoteGoneAt = 0;
       conn._player = REMOTE;
       try { conn.send({ type: "welcome", player: REMOTE }); } catch (e) {}
       pushPresenceToRemote();
@@ -4680,6 +4986,7 @@ function handleTvMessage(conn, msg) {
     if (idx < 0 || idx > 3) return;
     var existing = roomConns[idx];
     if (existing && existing !== conn && existing.open &&
+        Date.now() - (existing._lastSeen || 0) < 12000 &&
         !(conn._token && existing._token === conn._token)) {
       var who = tvSnap ? tvSnap.names[idx] : players[idx].name;
       rejectConn(conn, who + " ya está conectado desde otro móvil.");
@@ -4853,6 +5160,7 @@ function enterPlayerMode(identity) {
   window.scrollTo({ top: 0 });
 }
 function leavePlayerMode() {
+  joinStopped = true; connGen++; stopClientTimers(); releaseWakeLock();
   if (myConn) { try { myConn.close(); } catch (e) {} myConn = null; }
   if (myPeer) { try { myPeer.destroy(); } catch (e) {} myPeer = null; }
   playerMode = false; myPlayer = -1; remoteState = null; remoteScores = null; remotePenalties = null;
@@ -4863,6 +5171,7 @@ function leavePlayerMode() {
 
 /* ---------- Mando de Miguel: la autoridad en su móvil ---------- */
 function enterRemoteMode() {
+  preloadWrappedReal(false); /* los datos reales solo viven en el mando */
   remoteMode = true;
   scriptOpen = true; /* en tu móvil, el guion va abierto y solo lo ves tú */
   playerMode = false;
@@ -4887,6 +5196,7 @@ function enterRemoteMode() {
   window.scrollTo({ top: 0 });
 }
 function leaveRemoteMode() {
+  joinStopped = true; connGen++; stopClientTimers(); releaseWakeLock();
   if (myConn) { try { myConn.close(); } catch (e) {} myConn = null; }
   if (myPeer) { try { myPeer.destroy(); } catch (e) {} myPeer = null; }
   remoteMode = false; myPlayer = -1;
@@ -4920,6 +5230,9 @@ function joinRoom(code, identity, remoteKeyGiven, guestName) {
   }
   joinCodeWanted = code;
   joinRetries = 0;
+  joinStopped = false;
+  lastHostSeen = 0;
+  if (joinTimer) { clearTimeout(joinTimer); joinTimer = null; }
   myGuestName = identity === TRIBUNAL ? cleanGuestName(guestName) : "";
   myClaraVote = 0; myLyricsVotedEpoch = 0;
   myWrappedDeclared = null; myWrappedEditing = false;
@@ -4937,27 +5250,59 @@ function joinRoom(code, identity, remoteKeyGiven, guestName) {
     $("player-body").innerHTML = '<div class="card player-card"><p class="question">Conectando con la sala ' +
       esc(code) + '…</p><p class="muted">Que la tele tenga la sala creada (o Miguel en modo todo-en-uno).</p></div>';
   }
+  requestWakeLock();
+  startHeartbeat();
   connectToRoom();
 }
 function connectToRoom() {
+  if (joinStopped || (!playerMode && !remoteMode)) return;
+  /* Generación: los eventos de una conexión anterior (su cierre
+     llega tarde, tras reconectar) no deben tumbar la nueva. Antes,
+     un solo corte disparaba cierre + error + error del broker y se
+     programaban varios reintentos que se pisaban entre sí: el
+     aviso parpadeaba conectado / no conectado. */
+  var gen = ++connGen;
+  if (connTimeout) { clearTimeout(connTimeout); connTimeout = null; }
   if (myPeer) { try { myPeer.destroy(); } catch (e) {} }
-  myPeer = new Peer();
-  myPeer.on("open", function () {
-    myConn = myPeer.connect(PEER_PREFIX + joinCodeWanted.toLowerCase(), { reliable: true });
-    myConn.on("open", function () {
+  myConn = null;
+  var peer = new Peer();
+  myPeer = peer;
+  function alive() { return gen === connGen && myPeer === peer && !joinStopped; }
+  /* Si el saludo no se completa en 12 s, la conexión está atascada
+     (ICE sin salida): se reintenta en vez de quedarse colgada. */
+  connTimeout = setTimeout(function () {
+    connTimeout = null;
+    if (alive() && !(myConn && myConn.open)) retryJoin();
+  }, 12000);
+  peer.on("open", function () {
+    if (!alive()) return;
+    var conn = peer.connect(PEER_PREFIX + joinCodeWanted.toLowerCase(), { reliable: true });
+    myConn = conn;
+    function connAlive() { return alive() && myConn === conn; }
+    conn.on("open", function () {
+      if (!connAlive()) return;
       joinRetries = 0;
-      myConn.send({ type: "hello", player: myPlayer, token: myToken, remoteKey: myRemoteKey,
+      lastHostSeen = Date.now();
+      if (connTimeout) { clearTimeout(connTimeout); connTimeout = null; }
+      try {
+        conn.send({ type: "hello", player: myPlayer, token: myToken, remoteKey: myRemoteKey,
                     guestName: myPlayer === TRIBUNAL ? myGuestName : "" });
+      } catch (e) {}
       if (remoteMode) {
-        remoteNotice = "";
         renderPresence();
         scheduleBroadcast();
       } else {
         updatePlayerHead("Conectado", "on");
       }
     });
-    myConn.on("data", function (msg) {
-      if (!msg) return;
+    conn.on("data", function (msg) {
+      if (!connAlive() || !msg) return;
+      lastHostSeen = Date.now();
+      if (msg.type === "ping") {
+        try { conn.send({ type: "pong" }); } catch (e) {}
+        return;
+      }
+      if (msg.type === "pong") return;
       if (remoteMode) {
         if (msg.type === "welcome") {
           remoteNotice = "🎛️ Mando activo: la tele enseña el espectáculo y tú controlas desde aquí.";
@@ -4980,13 +5325,13 @@ function connectToRoom() {
         if (msg.type === "resync") scheduleBroadcast();
         if (msg.type === "notice") { remoteNotice = msg.text || ""; renderPresence(); }
         if (msg.type === "rejected") {
-          joinRetries = 99;
+          joinStopped = true;
           remoteNotice = "⛔ " + (msg.reason || "La sala te ha rechazado.");
           renderPresence();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
         if (msg.type === "room-closed") {
-          joinRetries = 99;
+          joinStopped = true;
           remoteNotice = "📺 La tele ha cerrado la sala. Tus puntos siguen en este móvil: vuelve a conectar cuando la tele cree otra sala, o sigue en todo-en-uno con «Cambiar de rol».";
           renderPresence();
         }
@@ -4994,58 +5339,78 @@ function connectToRoom() {
       }
       if (msg.type === "state") { remoteState = msg; renderPlayerState(); }
       if (msg.type === "rejected") {
+        joinStopped = true;
         updatePlayerHead("Rechazado", "off");
         $("player-body").innerHTML = '<div class="card player-card"><p class="question">Ese sitio ya está ocupado</p><p class="muted">' +
           esc(msg.reason || "") + ' Sal de la sala y elige bien quién eres.</p></div>';
-        joinRetries = 99;
       }
       if (msg.type === "room-closed") {
-        joinRetries = 99;
+        joinStopped = true;
         updatePlayerHead("Sala cerrada", "off");
         $("player-body").innerHTML = '<div class="card player-card"><p class="question">La sala se ha cerrado</p><p class="muted">Miguel te dirá el código nuevo si se crea otra.</p></div>';
       }
     });
-    myConn.on("close", function () { retryJoin(); });
-    myConn.on("error", function () { retryJoin(); });
+    conn.on("close", function () { if (connAlive()) retryJoin(); });
+    conn.on("error", function () { if (connAlive()) retryJoin(); });
+    /* ICE «disconnected» suele recuperarse solo: no se toca nada y
+       el margen de gracia cubre el aviso. Solo «failed» reintenta. */
+    if (conn.peerConnection && conn.peerConnection.addEventListener) {
+      conn.peerConnection.addEventListener("iceconnectionstatechange", function () {
+        if (connAlive() && conn.peerConnection.iceConnectionState === "failed") retryJoin();
+      });
+    }
   });
-  myPeer.on("error", function (err) {
+  peer.on("disconnected", function () {
+    if (!alive() || peer.destroyed) return;
+    /* Solo se ha caído el registro: si el canal con la tele sigue
+       abierto no hay que reconectar nada, solo re-registrarse. */
+    if (myConn && myConn.open) {
+      try { peer.reconnect(); } catch (e) {}
+    } else {
+      retryJoin();
+    }
+  });
+  peer.on("error", function (err) {
+    if (!alive()) return;
     if (err && err.type === "peer-unavailable") {
+      /* Puede ser un código mal metido o que la tele esté
+         re-registrando su sala un instante: se sigue buscando en
+         vez de rendirse, y el aviso lo dice sin parpadear. */
       if (remoteMode) {
-        remoteNotice = "⛔ No existe la sala " + joinCodeWanted + ". Comprueba el código y que la tele haya creado la sala.";
-        renderPresence();
+        var note = "🔎 Buscando la sala " + joinCodeWanted + "… Si no aparece, comprueba el código y que la tele haya creado la sala.";
+        if (remoteNotice !== note) { remoteNotice = note; renderPresence(); }
       } else {
-        updatePlayerHead("Sala no encontrada", "off");
-        $("player-body").innerHTML = '<div class="card player-card"><p class="question">No existe esa sala</p>' +
-          '<p class="muted">Comprueba el código <strong>' + esc(joinCodeWanted) + '</strong> y que la tele haya creado la sala.</p></div>';
+        updatePlayerHead("Buscando la sala…", "");
       }
-      joinRetries = 99;
+      retryJoin();
       return;
     }
     retryJoin();
   });
 }
 function retryJoin() {
-  if ((!playerMode && !remoteMode) || joinRetries >= 5) {
-    if ((playerMode || remoteMode) && joinRetries < 99) {
-      if (remoteMode) {
-        remoteNotice = "📺 Se ha cortado la conexión con la tele. Los puntos están a salvo en este móvil: comprueba el wifi y vuelve a entrar como mando con el mismo código, o sigue en todo-en-uno.";
-        renderPresence();
-      } else {
-        updatePlayerHead("Sin conexión", "off");
-        $("player-body").innerHTML = '<div class="card player-card"><p class="question">Se ha cortado la conexión</p>' +
-          '<p class="muted">Vuelve a entrar con el código de la sala. Tus puntos están a salvo en el mando de Miguel.</p></div>';
-      }
-    }
-    return;
-  }
+  if (joinStopped || (!playerMode && !remoteMode)) return;
+  if (joinTimer) return; /* ya hay un reintento en camino */
   joinRetries++;
+  /* Sin límite de intentos durante la fiesta, con espera creciente
+     hasta 8 s: el mando se recupera solo cuando vuelva la red. */
+  var delay = Math.min(1000 * Math.pow(1.6, joinRetries - 1), 8000);
   if (remoteMode) {
-    remoteNotice = "📺 Reconectando con la tele… (intento " + joinRetries + ")";
+    var note = "📺 Reconectando con la tele… Tus puntos están a salvo en este móvil; no recargues la página.";
+    if (remoteNotice !== note) remoteNotice = note;
     renderPresence();
   } else {
     updatePlayerHead("Reconectando…", "");
   }
-  setTimeout(function () { if (playerMode || remoteMode) connectToRoom(); }, 1200 * joinRetries);
+  joinTimer = setTimeout(function () {
+    joinTimer = null;
+    if (joinStopped || (!playerMode && !remoteMode)) return;
+    /* Si la conexión se ha recuperado sola mientras esperábamos
+       (latido reciente), no se toca: nada de tumbarla para
+       reconectar. */
+    if (myConn && myConn.open && Date.now() - lastHostSeen < 10000) return;
+    connectToRoom();
+  }, delay);
 }
 function sendToPresenter(msg) {
   if (myConn && myConn.open) { try { myConn.send(msg); } catch (e) {} }
@@ -5056,11 +5421,11 @@ function vibrate(pattern) {
 
 function playerWaiting(title, text) {
   return '<div class="card player-card"><p class="question">' + title + '</p>' +
-    '<p class="muted">' + text + '</p></div>';
+    '<div class="player-waiting-text">' + text + '</div></div>';
 }
 function claraBallotHtml() {
   return '<div class="card player-card"><p class="question">🗳️ Vota el puesto de Clara</p>' +
-    '<p class="muted">' + WRAPPED_SHORT + '<br><br>Un voto por móvil y no se puede cambiar. Solo Miguel ve en su mando quién votó qué; en la tele y en los demás móviles solo saldrá el puesto resultante y cuántos votaron.</p>' +
+    howtoHtml("claraBallot") +
     '<div class="vote-grid">' + [1, 2, 3, 4].map(function (v) {
       return '<button class="judge ' + (v === 1 ? "judge-good" : v === 4 ? "judge-bad" : "judge-mid") +
         '" data-clara-vote-btn="' + v + '">' + v + 'ª<small>' +
@@ -5077,7 +5442,7 @@ function wireClaraBallot(body, epoch) {
       sendToPresenter({ type: "clara-vote", value: myClaraVote, epoch: epoch, ballot: ballot });
       vibrate(40);
       body.innerHTML = playerWaiting("Voto en la urna 🗳️",
-        "Registrado. Solo Miguel ve en su mando quién votó qué; aquí no se queda escrito.");
+        "Registrado y anónimo: ni Miguel sabe qué has votado. Al cerrar solo saldrá el puesto de Clara y cuántos votaron.");
     });
   });
 }
@@ -5085,8 +5450,8 @@ function wrappedDeclareFormHtml() {
   var d = myWrappedDeclared || { rank: null, songRank: null, song: "" };
   return '<div class="card player-card" style="text-align:left">' +
     '<p class="question" style="text-align:center">🎧 Declara tu Wrapped</p>' +
-    '<p class="muted" style="text-align:center">' + WRAPPED_SHORT +
-    '<br><br>Solo Miguel ve tu declaración en su mando. Los demás no ven tus datos.</p>' +
+    howtoHtml("wrapped") +
+    '<p class="muted" style="text-align:center;margin-top:12px">Solo Miguel ve tu declaración en su mando. Los demás no ven tus datos.</p>' +
     '<div class="field" style="margin-top:16px"><label for="pw-rank">Puesto de Quevedo en tu top de artistas</label>' +
     '<select id="pw-rank">' + wrappedRankOptions(d.rank, false, true) + '</select></div>' +
     '<div class="field"><label for="pw-songrank">Tu primera canción de Quevedo en tu top de canciones</label>' +
@@ -5142,10 +5507,12 @@ function lyricsBallotHtml(l) {
   var singer = nameOf(l.player);
   return '<div class="card player-card"><p class="question">🗳️ Vota la actuación de ' +
     esc(singer) + '</p>' +
-    '<p class="muted">Ha cantado «' + esc(l.song) + '» en la ronda ' + l.level +
-    ' (hasta ' + fmt(l.max) + ' puntos). Votan todos menos ' + esc(singer) +
-    ': Miguel, los otros concursantes y el tribunal. Un voto por móvil, todos valen igual y la nota es la media. ' +
-    'Solo Miguel ve en su mando quién votó qué; en la tele y en los demás móviles solo saldrá la nota y cuántos votaron.</p>' +
+    '<div class="howto"><ul class="howto-list">' +
+    '<li>Ha cantado «' + esc(l.song) + '», ronda ' + l.level + ': hasta ' + fmt(l.max) + ' puntos.</li>' +
+    '<li>Votan todos menos ' + esc(singer) + '. Un voto por móvil.</li>' +
+    '<li>La nota es la media de los votos.</li>' +
+    '<li>Solo Miguel ve quién votó qué; los demás solo ven la nota y cuántos votaron.</li>' +
+    '</ul></div>' +
     '<div class="lyrics-ballot-grid">' + LYRICS_VOTE_OPTIONS.map(function (opt) {
       return '<button class="judge ' + opt.cls + '" data-lyrics-vote-btn="' + opt.value + '">' +
         opt.label + '<small>' + fmtSigned(opt.fraction * l.max) + ' puntos</small></button>';
@@ -5217,7 +5584,7 @@ function renderPlayerState() {
       body.innerHTML = lyricsResultHtml(tl, me);
     } else if (st.screen === "letras" && !tl.done) {
       body.innerHTML = playerWaiting("Canta " + esc(nameOf(tl.player)) + " 🎤",
-        LYRICS_SHORT + "<br><br>Ahora canta el estribillo de «" + esc(tl.song) +
+        howtoHtml("lyrics", "short") + "<br>Ahora canta el estribillo de «" + esc(tl.song) +
         "», en la ronda " + tl.level + ": vale hasta " + fmt(tl.max) +
         " puntos. Cuando Miguel abra la votación, tu papeleta aparecerá aquí. No cierres esta pestaña.");
     } else if (st.screen === "letras" && tl.done) {
@@ -5238,8 +5605,8 @@ function renderPlayerState() {
         "Estás dentro" + (myGuestName ? ", " + esc(myGuestName) : "") +
         ". Participas en dos votaciones: el puesto de Clara y cada actuación al cantar. " +
         "Tu nombre, si lo has puesto, solo lo ve Miguel en su mando; en la tele nunca sale.<br><br>" +
-        WRAPPED_SHORT +
-        "<br><br>Cuando Miguel abra una votación, tu papeleta aparecerá aquí. No cierres esta pestaña.");
+        howtoHtml("wrapped") +
+        "<br>Cuando Miguel abra una votación, tu papeleta aparecerá aquí. No cierres esta pestaña.");
     }
     return;
   }
@@ -5251,10 +5618,10 @@ function renderPlayerState() {
   if (clara.phase === "open") {
     if (me === CLARA) {
       body.innerHTML = playerWaiting("Defiende tu puesto, Clara",
-        "Están votando desde sus móviles. Solo Miguel ve en su mando quién votó qué; aquí solo saldrá el puesto resultante y cuántos votaron.");
+        "Están votando desde sus móviles, en secreto: ni Miguel sabe quién votó qué. Aquí solo saldrá el puesto que salga y cuántos votaron.");
     } else if (myClaraVote) {
       body.innerHTML = playerWaiting("Voto en la urna 🗳️",
-        "Registrado. Solo Miguel ve en su mando quién votó qué; aquí solo saldrá el puesto resultante y cuántos votaron.");
+        "Registrado y anónimo: ni Miguel sabe qué has votado. Aquí solo saldrá el puesto que salga y cuántos votaron.");
     } else {
       body.innerHTML = claraBallotHtml();
       wireClaraBallot(body, clara.epoch);
@@ -5308,7 +5675,7 @@ function renderPlayerState() {
         ". Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Sin desglose en la tele ni en los móviles.");
     } else {
       body.innerHTML = playerWaiting("Defiende tu puesto, Clara",
-        WRAPPED_SHORT + "<br><br>Tienes 30 segundos para defender tu puesto. Después, todos votarán desde sus móviles, invitados incluidos.");
+        howtoHtml("wrapped"));
     }
     return;
   }
@@ -5335,7 +5702,7 @@ function renderPlayerState() {
         '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
         '<div style="text-align:center"><span class="difficulty level-' + q.level + '">' +
         quizBadgeText(q.level, q.base, q.bonus) + '</span></div>' +
-        '<p class="quiz-howto">Es tu turno. Tienes 20 segundos. Responder rápido suma un bonus. ' + QUIZ_EXAMPLE + '</p>' +
+        howtoHtml("quiz", "short") +
         '<div class="timer-wrap"><div class="timer-track"><div class="timer-fill" id="pq-fill"></div></div>' +
         '<span class="timer-num" id="pq-num">20</span></div>' +
         '<p class="question">' + esc(q.q) + '</p>' +
@@ -5363,7 +5730,7 @@ function renderPlayerState() {
       return;
     }
     body.innerHTML = playerWaiting("Turno de " + esc(nameOf(q.player)),
-      QUIZ_HOWTO + "<br><br>Ahora va la pregunta " + (q.turn + 1) + " de 16, de nivel " + q.level +
+      howtoHtml("quiz") + "<br>Ahora va la pregunta " + (q.turn + 1) + " de 16, de nivel " + q.level +
       ": acertar vale hasta " + fmt(q.base + q.bonus) + " puntos. Fallar resta 3. No responder resta 1." +
       "<br>«" + esc(q.q) + "»<br>Tu turno llega enseguida. Prohibido soplar.");
     return;
@@ -5394,11 +5761,11 @@ function renderPlayerState() {
         ' · Hasta ' + fmt(l.max) + ' puntos · Nota por votación</span></div>' +
         '<p class="progress-note">Te toca cantar el estribillo de…</p>' +
         '<p class="song-title">«' + esc(l.song) + '»</p>' +
-        '<p class="howto-line">' + LYRICS_SHORT + '</p></div>';
+        howtoHtml("lyrics", "short") + '</div>';
       vibrate([80, 60, 80]);
     } else {
       body.innerHTML = playerWaiting("Canta " + esc(nameOf(l.player)),
-        LYRICS_SHORT + "<br><br>Ahora canta el estribillo de «" + esc(l.song) +
+        howtoHtml("lyrics", "short") + "<br>Ahora canta el estribillo de «" + esc(l.song) +
         "», en la ronda " + l.level + ": vale hasta " + fmt(l.max) +
         " puntos. Escucha: cuando Miguel abra la votación, tu papeleta aparecerá aquí.");
     }
@@ -5413,7 +5780,7 @@ function renderPlayerState() {
     }
     if (g.phase === "ready") {
       body.innerHTML = playerWaiting("Dedos en el zumbador…",
-        EMOJI_HOWTO + "<br><br>Ahora va la pista " + (g.turn + 1) + " de 6, de nivel " + g.level +
+        howtoHtml("emoji") + "<br>Ahora va la pista " + (g.turn + 1) + " de 6, de nivel " + g.level +
         ": el primer acierto vale " + fmt(g.top) + " puntos.");
       return;
     }
@@ -5474,7 +5841,7 @@ function renderPlayerState() {
     }
     if (so.phase === "secret") {
       body.innerHTML = playerWaiting("Miguel prepara la canción " + (so.turn + 1) + " de 6",
-        SOUND_HOWTO + "<br><br>Ahora va la canción " + (so.turn + 1) + " de 6, de nivel " + so.level +
+        howtoHtml("sound") + "<br>Ahora va la canción " + (so.turn + 1) + " de 6, de nivel " + so.level +
         ": el primer acierto vale " + fmt(so.top) + " puntos. Escucha bien.");
       return;
     }
@@ -5697,26 +6064,28 @@ function renderTv() {
       '<div class="setlist" style="margin-top:22px" aria-hidden="true"><span>Quédate</span><i>✦</i><span>Columbia</span><i>✦</i><span>Playa del Inglés</span><i>✦</i><span>Vista al mar</span><i>✦</i><span>Cayó la noche</span><i>✦</i><span>Punto G</span><i>✦</i><span>Sin señal</span><i>✦</i><span>Buenas</span></div>';
   } else if (st.screen === "wrapped") {
     var wp = st.wrapped || { phase: "declare", submitted: [], reveals: [] };
-    var claraTxt = st.clara.phase === "open"
-      ? "🗳️ Urna abierta: votad el puesto de Clara desde vuestros móviles. Aquí solo saldrá el puesto resultante y cuántos votaron, sin desglose."
+    var claraStatus = st.clara.phase === "open"
+      ? '<p class="howto-status">🗳️ Urna abierta: votad el puesto de Clara desde vuestros móviles. Es anónimo: ni Miguel sabe quién votó qué.</p>'
       : st.clara.phase === "closed" && st.clara.result
-        ? "🗳️ Urna cerrada. El puesto que ha salido para Clara es el " + fmt(st.clara.result.puesto) +
-          "º, de " + st.clara.result.count + (st.clara.result.count === 1 ? " voto" : " votos") +
-          ", y ese puesto le da los puntos. Los puntos quedan sellados: solo los ve Miguel."
-        : "Clara no tiene Premium: defiende su puesto 30 segundos y después se abre la votación.";
-    var headTxt, extra = "";
+        ? '<p class="howto-status">🗳️ Urna cerrada: Clara ha salido ' + fmt(st.clara.result.puesto) +
+          'ª, de ' + st.clara.result.count + (st.clara.result.count === 1 ? " voto" : " votos") +
+          '. Ese puesto le da los puntos, sellados hasta la ceremonia.</p>'
+        : "";
+    var headHtml, extra = "";
     if (wp.phase === "declare") {
-      headTxt = WRAPPED_SHORT + " " + claraTxt;
+      headHtml = howtoHtml("wrapped") + claraStatus;
     } else {
-      headTxt = (wp.phase === "done"
-        ? "Comprobación terminada. "
-        : "🔍 Comprobación: uno a uno, ¿verdad o mentira? ") +
-        "Quien mintiera queda señalado, se le recalculan los puntos con los datos reales y pierde 5 más. " +
-        claraTxt;
+      headHtml = '<div class="howto"><ul class="howto-list">' +
+        '<li>' + (wp.phase === "done"
+          ? "Comprobación terminada."
+          : "🔍 Comprobación: uno a uno, ¿verdad o mentira?") + '</li>' +
+        '<li>Verdad: se queda con los puntos de su declaración.</li>' +
+        '<li>Mentira: puntos recalculados con los datos reales y −5.</li>' +
+        '</ul></div>' + claraStatus;
       extra = wrappedVerdictsHtml(wp.reveals, function (i) { return tvName(i); });
     }
     html = '<div class="screen-head"><span class="weight-tag">Prueba 1 · 20 puntos</span>' +
-      '<h2>Spotify Wrapped</h2><p>' + headTxt + '</p></div>' +
+      '<h2>Spotify Wrapped</h2>' + headHtml + '</div>' +
       '<div class="tv-wrapped-grid">' + [0, 1, 2, 3].map(function (i) {
         var status;
         if (i === CLARA) {
@@ -5745,15 +6114,14 @@ function renderTv() {
     if (q.done) {
       html = tvSummary("Miguel sigue con la siguiente prueba desde su mando.");
     } else {
-      html = '<div class="screen-head"><span class="weight-tag">Prueba 2 · 30 puntos</span><h2>Quiz Quevedo</h2>' +
-        '<p>4 niveles. Una pregunta de cada nivel por concursante. 20 segundos por turno.</p></div>' +
+      html = '<div class="screen-head"><span class="weight-tag">Prueba 2 · 30 puntos</span><h2>Quiz Quevedo</h2></div>' +
         '<div class="tv-card">' +
         '<div class="turn-banner" style="justify-content:center"><span class="turn-who">' +
         '<span class="sb-dot" style="background:' + PLAYER_COLORS[q.player] + '"></span>Turno de ' + esc(tvName(q.player)) + '</span>' +
         '<span class="progress-note">Pregunta ' + (q.turn + 1) + ' de 16</span></div>' +
         '<div style="text-align:center"><span class="difficulty level-' + q.level + '">' +
         quizBadgeText(q.level, q.base, q.bonus) + '</span></div>' +
-        '<p class="quiz-howto">' + QUIZ_HOWTO + '</p>' +
+        howtoHtml("quiz", "short") +
         (q.answered ? "" : tvTimerHtml("tv-quiz-timer")) +
         '<p class="tv-question">' + esc(q.q) + '</p>' +
         '<div class="tv-options">' + q.opts.map(function (o) {
@@ -5790,11 +6158,13 @@ function renderTv() {
         '<div style="text-align:center"><span class="difficulty level-' + l.level + '">Ronda ' + l.level +
         ' · Hasta ' + fmt(l.max) + ' puntos · Nota por votación</span></div>' +
         '<p class="tv-big" style="margin-top:20px">🗳️ Votad la actuación<br>de ' + esc(tvName(l.player)) + '</p>' +
-        '<p class="howto-line" style="margin-top:18px">Votan todos menos ' + esc(tvName(l.player)) +
-        ': Miguel, ' + others + ' y todo el tribunal invitado. Un voto por móvil y la nota es la media: ' +
-        '«lo ha clavado» ' + fmtSigned(l.max) + ', «a medias» ' + fmtSigned(l.max / 2) +
-        ', «ni idea» 0 y «la ha liado» ' + fmtSigned(-l.max / 2) +
-        '. Aquí solo saldrá la nota y cuántos votaron, sin desglose.</p>' +
+        '<div class="howto" style="margin-top:18px"><ul class="howto-list">' +
+        '<li>Votan todos menos ' + esc(tvName(l.player)) + ': Miguel, ' + others + ' y el tribunal.</li>' +
+        '<li>Un voto por móvil. La nota es la media.</li>' +
+        '<li>«Lo ha clavado» ' + fmtSigned(l.max) + ' · «a medias» ' + fmtSigned(l.max / 2) +
+        ' · «ni idea» 0 · «la ha liado» ' + fmtSigned(-l.max / 2) + '.</li>' +
+        '<li>Aquí solo saldrá la nota y cuántos votaron.</li>' +
+        '</ul></div>' +
         '<p class="muted" style="margin-top:12px;font-size:1.15rem">Estribillo de «' + esc(l.song) + '».</p></div>';
     } else {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 3 · 20 puntos</span><h2>Canta el estribillo</h2></div>' +
@@ -5806,7 +6176,7 @@ function renderTv() {
         ' · Hasta ' + fmt(l.max) + ' puntos · Nota por votación</span></div>' +
         '<p class="progress-note" style="text-align:center">Canta el estribillo de…</p>' +
         '<p class="tv-song">«' + esc(l.song) + '»</p>' +
-        '<p class="howto-line" style="margin-top:16px">' + LYRICS_HOWTO + '</p>' +
+        howtoHtml("lyrics", "short") +
         '<div style="margin-top:22px">' + tvTimerHtml("tv-lyrics-timer") + '</div></div>';
     }
   } else if (st.screen === "adivina") {
@@ -5818,13 +6188,13 @@ function renderTv() {
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
         ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Dedos en los pulsadores…</p>' +
-        '<p class="howto-line" style="margin-top:16px">' + EMOJI_HOWTO + '</p>' +
+        howtoHtml("emoji") +
         '<p class="muted" style="margin-top:10px;font-size:1.15rem">Ahora va la pista ' + (g.turn + 1) + ' de 6.</p></div>';
     } else if (g.phase === "buzz") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 4 · 15 puntos</span><h2>Adivina con emojis</h2></div>' +
         '<div class="tv-card"><div style="text-align:center"><span class="difficulty level-' + g.level + '">Nivel ' + g.level +
         ' de 4 · Primer acierto: ' + fmt(g.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
-        '<p class="howto-line" style="margin-top:14px">' + EMOJI_SHORT + '</p>' +
+        howtoHtml("emoji", "short") +
         '<p class="tv-clue">' + g.clue + '</p>' +
         (g.hint ? '<p class="feedback" style="text-align:center;font-size:1.15rem">Pista: ' + esc(g.hint) + '</p>' : "") +
         tvRaceChips(g) + '</div>';
@@ -5844,13 +6214,13 @@ function renderTv() {
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
         ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">Miguel prepara<br>la canción ' + (so.turn + 1) + ' de 6 🎧</p>' +
-        '<p class="howto-line" style="margin-top:16px">' + SOUND_HOWTO + '</p></div>';
+        howtoHtml("sound") + '</div>';
     } else if (so.phase === "race") {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
         '<div class="tv-card tv-waiting"><div style="text-align:center"><span class="difficulty level-' + so.level + '">Nivel ' + so.level +
         ' de 4 · Primer acierto: ' + fmt(so.top) + ' pts · Fallo: −1 y bloqueado</span></div>' +
         '<p class="tv-big" style="margin-top:18px">¡Escucha! 🔊</p>' +
-        '<p class="howto-line" style="margin-top:14px">' + SOUND_SHORT + '</p>' +
+        howtoHtml("sound", "short") +
         tvRaceChips(so) + '</div>';
     } else {
       html = '<div class="screen-head"><span class="weight-tag">Prueba 5 · 15 puntos</span><h2>Adivina por el sonido</h2></div>' +
@@ -6006,6 +6376,7 @@ function showRoleGate() {
   window.scrollTo({ top: 0 });
 }
 function enterAllInOne() {
+  preloadWrappedReal(false); /* tras el interruptor de secretos */
   tvMode = false; remoteMode = false; playerMode = false;
   showLiveScores = false; /* oculta por defecto: interruptor de Miguel */
   scriptOpen = false; /* en pantalla compartida, el guion nace oculto */
@@ -6232,7 +6603,8 @@ renderPresence();
 
 /* ================= Arranque ================= */
 renderPlayersEdit();
-renderWrapped();
+/* El Wrapped no se pinta hasta entrar como mando o presentador:
+   ahí se decodifican los datos reales precargados. */
 renderScorebar();
 renderSteps();
 renderScript();
