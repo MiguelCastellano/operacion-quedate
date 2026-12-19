@@ -927,6 +927,50 @@
   }
   .mando-toast .mt-sub{font-weight:800;font-size:.98rem;opacity:.95}
 
+  /* ---------- Wrapped: control de mentiras ---------- */
+  .wrapped-control{margin-bottom:18px;border-top:12px solid var(--red)}
+  .wrapped-control h3{font-size:1.55rem;margin-bottom:8px}
+  .wc-status{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .status-chip{border:2.5px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:800;font-size:.9rem;background:#fff;color:var(--muted)}
+  .status-chip.on{background:var(--green);color:#fff}
+  .status-chip.warn{background:var(--yellow);color:var(--ink)}
+  .status-chip.bad{background:var(--red);color:#fff}
+  .wrapped-secrets{border:3px dashed var(--sea-dark);border-radius:14px 5px 14px 5px;background:#e2f0ff;padding:14px 14px 4px;margin-bottom:14px}
+  .wrapped-real{border:3px dashed var(--red);border-radius:14px 5px 14px 5px;background:#fff3f0;padding:14px 14px 4px;margin-bottom:14px}
+  .wrapped-secrets h4,.wrapped-real h4{margin:0 0 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.04em}
+  .wrapped-real h4{color:var(--bad)}
+  .lie-preview{border:3px solid var(--line);border-radius:14px 5px 14px 5px;background:#fff;padding:13px 15px;margin-bottom:14px;font-weight:700}
+  .lie-preview.verdad{background:var(--ok-bg);border-color:var(--ok)}
+  .lie-preview.mentiroso{background:var(--bad-bg);border-color:var(--bad)}
+  .lie-preview ul{margin:8px 0;padding-left:20px}
+  .lie-preview li{margin:3px 0}
+  .verdict-list{display:grid;gap:10px;margin-top:16px;text-align:left}
+  .verdict-card{border:3px solid var(--line);border-radius:14px 5px 14px 5px;background:#fff;color:var(--ink);padding:13px 16px;font-weight:700}
+  .verdict-card.verdad{background:var(--ok-bg);border-color:var(--ok)}
+  .verdict-card.mentiroso{background:var(--bad-bg);border-color:var(--bad)}
+  .verdict-card .v-title{font-family:"Lilita One","Archivo",sans-serif;text-transform:uppercase;font-size:1.45rem;line-height:1.1}
+  .verdict-card.verdad .v-title{color:var(--green-dark)}
+  .verdict-card.mentiroso .v-title{color:var(--bad)}
+  .verdict-card ul{margin:6px 0 0;padding-left:20px}
+  .tv-wrapped-card .tv-w-status{font-weight:800;margin-top:8px}
+  .vf-lines{
+    display:inline-block;text-align:left;margin-top:14px;background:rgba(8,36,94,.88);color:#fff;
+    border:3px solid #fff;border-radius:16px 6px 16px 6px;padding:12px 20px;
+    font-weight:800;font-size:clamp(1rem,3vh,1.4rem);line-height:1.45;max-width:92vw;
+  }
+  .vf-lines div{overflow-wrap:anywhere}
+  /* Destello con detalle (veredicto Wrapped): todo cabe en el móvil */
+  .verdict-flash.has-lines .vf-card{padding:10px 14px;max-height:100dvh}
+  .verdict-flash.has-lines .vf-symbol{
+    width:clamp(54px,10vh,96px);height:clamp(54px,10vh,96px);
+    font-size:clamp(2rem,6vh,3.6rem);border-width:5px;margin-top:2px;
+  }
+  .verdict-flash.has-lines .vf-title{font-size:clamp(1.9rem,min(10.5vh,11.5vw),6.4rem);white-space:nowrap}
+  .verdict-flash.has-lines .vf-name{font-size:clamp(1.25rem,min(4.6vh,8vw),2.4rem);margin-top:6px;padding:2px 22px}
+  .verdict-flash.has-lines .vf-points{font-size:clamp(1.8rem,min(7.5vh,11vw),4.2rem);margin-top:4px}
+  .verdict-flash.has-lines .vf-lines{margin-top:10px;padding:10px 16px;font-size:clamp(.92rem,2.7vh,1.3rem)}
+  .verdict-flash.has-lines .vf-detail{font-size:clamp(.85rem,2.4vh,1.15rem);margin-top:8px}
+
   /* ---------- Tele a pantalla completa: todo cabe, sin scroll ---------- */
   @media (min-width:761px){
     body.tv-mode{height:100dvh;overflow:hidden}
@@ -1238,7 +1282,7 @@
 
       <div class="card room-panel" id="room-panel">
         <h2>📱 Sala móvil</h2>
-        <p class="muted" style="margin-top:8px;max-width:64ch">Cada concursante puede jugar desde su móvil: responder el quiz en su turno, pulsar el zumbador en emojis y sonido, votar el puesto de Clara, votar las actuaciones de los demás al cantar y vivir el final en su pantalla. Y ojo: cualquiera que esté en la fiesta puede entrar como <strong>Tribunal invitado</strong> para votar el puesto de Clara y cada estribillo; puede escribir su nombre si quiere, y solo lo verá Miguel en su mando. No juega a nada más. La conexión es directa entre dispositivos (peer-to-peer), sin servidor del concurso. Con tele, esta pantalla es el <strong>mando de Miguel</strong> y la tele solo enseña el espectáculo; sin tele, aquí puedes crear la sala en modo todo-en-uno.</p>
+        <p class="muted" style="margin-top:8px;max-width:64ch">Cada concursante puede jugar desde su móvil: declarar su Wrapped, responder el quiz en su turno, pulsar el zumbador en emojis y sonido, votar el puesto de Clara, votar las actuaciones de los demás al cantar y vivir el final en su pantalla. Y ojo: cualquiera que esté en la fiesta puede entrar como <strong>Tribunal invitado</strong> para votar el puesto de Clara y cada estribillo; puede escribir su nombre si quiere, y solo lo verá Miguel en su mando. No juega a nada más. La conexión es directa entre dispositivos (peer-to-peer), sin servidor del concurso. Con tele, esta pantalla es el <strong>mando de Miguel</strong> y la tele solo enseña el espectáculo; sin tele, aquí puedes crear la sala en modo todo-en-uno.</p>
         <div class="room-grid" style="margin-top:18px">
           <div>
             <h3>Miguel crea la sala</h3>
@@ -1286,7 +1330,7 @@
         <div class="weight-card">
           <div class="pct" style="color:#0a5f96">20%</div>
           <h3>Spotify Wrapped</h3>
-          <p>Vale 20 puntos. De tu captura miramos los minutos de Quevedo (hasta 10), su puesto en tu top de artistas (hasta 5) y si tu canción más escuchada es suya (5). Aquí no se resta nada. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped vale 18, Clara suma 18.</p>
+          <p>Vale 20 puntos. Guti, Calvo y Franches meten desde su móvil dos datos de su Wrapped, sin ver los de los demás: el puesto de Quevedo en su top de artistas (hasta 10 puntos) y el puesto de su primera canción de Quevedo en su top de canciones (hasta 10). En los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2 y fuera del top 5 = 0. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped vale 18, Clara suma 18.</p>
           <div class="weight-bar"><i style="width:20%;background:#0e7fc4"></i></div>
         </div>
         <div class="weight-card">
@@ -1329,19 +1373,19 @@
       <div class="screen-head">
         <span class="weight-tag">Prueba 1 · 20 puntos</span>
         <h2>Spotify Wrapped</h2>
-        <p>Vale 20 puntos. Cada concursante enseña su captura y metemos aquí sus datos. Los puntos se calculan solos y quedan sellados: solo los ve Miguel hasta la ceremonia final.</p>
+        <p>Vale 20 puntos. Guti, Calvo y Franches declaran sus datos desde su móvil, sin ver los de los demás. Los puntos quedan sellados: solo los ve Miguel hasta la ceremonia final.</p>
       </div>
       <div class="formula">
         <strong>Qué miramos y cuánto vale cada cosa</strong>
         <ul>
-          <li><strong>Minutos escuchando a Quevedo: hasta 10 puntos.</strong> Quien más minutos tenga se lleva los 10. Los demás se llevan la parte que les toque. Ejemplo: si el que más tiene 1.000 minutos y tú tienes 500, te llevas 5 puntos.</li>
-          <li><strong>Puesto de Quevedo en tu top de artistas: hasta 5 puntos.</strong> 1º = 5 · 2º = 4 · 3º = 3 · 4º = 2 · 5º = 1 · fuera del top 5 = 0.</li>
-          <li><strong>Tu canción más escuchada es de Quevedo: 5 puntos.</strong> Si es de otro artista, 0.</li>
-          <li><strong>Aquí no se resta nada.</strong> En esta prueba solo se suma.</li>
-          <li><strong>Clara no tiene Premium y no tiene captura.</strong> Defiende su puesto durante 30 segundos. Después, todos votan qué puesto merece, del 1º al 4º: Guti, Calvo, Franches, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Un voto por móvil. Solo Miguel ve en su mando quién votó qué —los invitados, con el nombre que hayan escrito o numerados si no ponen ninguno—; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron.</li>
+          <li><strong>Puesto de Quevedo en tu top de artistas: hasta 10 puntos.</strong> 1º = 10 · 2º = 8 · 3º = 6 · 4º = 4 · 5º = 2 · fuera del top 5 = 0.</li>
+          <li><strong>Tu primera canción de Quevedo en tu top de canciones: hasta 10 puntos.</strong> Igual: 1ª = 10 · 2ª = 8 · 3ª = 6 · 4ª = 4 · 5ª = 2 · ninguna de Quevedo en tu top 5 = 0. Si hay una, di también qué canción es.</li>
+          <li><strong>Mete los datos tal cual salen en tu Wrapped.</strong> Nadie ve los datos de los demás: solo Miguel los ve en su mando.</li>
+          <li><strong>Clara no tiene Premium y no tiene Wrapped.</strong> Defiende su puesto durante 30 segundos. Después, todos votan qué puesto merece, del 1º al 4º: Guti, Calvo, Franches, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Un voto por móvil. Solo Miguel ve en su mando quién votó qué —los invitados, con el nombre que hayan escrito o numerados si no ponen ninguno—; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron.</li>
           <li><strong>Ese puesto le da los puntos a Clara.</strong> Si sale 1ª, se lleva los puntos del mejor Wrapped de los demás. Si sale 2ª o 3ª, la media entre los dos puestos vecinos. Si sale 4ª, 3 puntos menos que el peor. Ejemplo: si el mejor Wrapped vale 18 y Clara sale 1ª, Clara suma 18.</li>
         </ul>
       </div>
+      <div class="card wrapped-control" id="wrapped-control"></div>
       <div class="grid2" id="wrapped-grid"></div>
       <div class="btn-row">
         <button class="btn btn-ghost" data-goto="inicio">Atrás</button>
@@ -1497,10 +1541,10 @@
 /* ================= Datos ================= */
 var PLAYER_COLORS = ["#17a05a", "#e63b2e", "#ffc400", "#0e7fc4"];
 var players = [
-  { name: "Guti",    wrapped: { minutes: 0, rank: 0, song: "", topIsQuevedo: false } },
-  { name: "Clara",   wrapped: { minutes: 0, rank: 0, song: "", topIsQuevedo: false } },
-  { name: "Calvo",   wrapped: { minutes: 0, rank: 0, song: "", topIsQuevedo: false } },
-  { name: "Franches", wrapped: { minutes: 0, rank: 0, song: "", topIsQuevedo: false } }
+  { name: "Guti",    wrapped: { rank: 0, songRank: 0, song: "" } },
+  { name: "Clara",   wrapped: { rank: 0, songRank: 0, song: "" } },
+  { name: "Calvo",   wrapped: { rank: 0, songRank: 0, song: "" } },
+  { name: "Franches", wrapped: { rank: 0, songRank: 0, song: "" } }
 ];
 
 /* Clara (índice 1) no tiene Wrapped: el tribunal vota su puesto.
@@ -1521,6 +1565,25 @@ var claraManualBallots = []; /* votos en papel, sin atribuir */
 var claraMiguelBallot = null;
 var claraVotedTokens = {};
 var claraDetailsShown = false; /* todo-en-uno: desglose tras botón */
+
+/* Control de mentiras del Wrapped. Guti, Calvo y Franches declaran
+   sus datos desde su móvil (players[i].wrapped) sin ver los de los
+   demás. Miguel mete en secreto los datos reales de las capturas
+   que ya tiene (wrappedReal): viven solo en su mando (o en
+   todo-en-uno tras el interruptor de secretos) y nunca viajan a la
+   tele ni a los móviles hasta que él revela cada veredicto, uno a
+   uno. La clasificación sigue sellada. */
+var WRAPPED_PLAYERS = [0, 2, 3];
+var wrappedPhase = "declare"; /* declare | reveal | done */
+var wrappedSubmitted = [false, false, false, false];
+var wrappedSource = ["", "", "", ""]; /* movil | mano */
+var wrappedReal = [null, null, null, null].map(function () {
+  return { rank: null, songRank: null, song: "" };
+});
+var wrappedReveals = [null, null, null, null]; /* veredicto público tras revelar */
+var wrappedOverride = [null, null, null, null]; /* null=auto, true=mentiroso, false=perdonado */
+var wrappedSecretsShown = false; /* todo-en-uno: declaraciones y reales tras botón */
+var wrappedReopenArmed = false;
 function cleanGuestName(s) {
   return String(s || "").trim().replace(/\s+/g, " ").slice(0, 24);
 }
@@ -1571,8 +1634,10 @@ function resetClaraVote() {
    Penalizaciones: quiz −3 si falla y −1 si no responde; emojis y
    sonido −1 si pulsa/grita y falla el título; en el estribillo,
    cada voto «la ha liado» vale menos la mitad de la ronda y baja
-   la media (ya no hay un −5 fijo de Miguel). Wrapped y votación
-   de Clara: sin penalización. El total nunca baja de 0. */
+   la media (ya no hay un −5 fijo de Miguel). En el Wrapped, quien
+   mienta en su declaración pierde 5 puntos y se le recalculan con
+   los datos reales; la votación de Clara no penaliza. El total
+   nunca baja de 0. */
 var QUIZ_LEVELS = [
   { label: "Nivel 1 · Difícil", base: 2.5, bonus: 1 },
   { label: "Nivel 2 · Muy jodida", base: 4.5, bonus: 1 },
@@ -1586,8 +1651,8 @@ var QUIZ_HOWTO = "Hay 4 niveles. Cada concursante responde una pregunta de cada 
 /* Explicaciones de todas las pruebas con el mismo esquema corto:
    qué hay que hacer, cuánto vale, qué suma, qué resta y un ejemplo.
    Se reutilizan en la página, la tele, los móviles y el guion. */
-var WRAPPED_HOWTO = "Vale 20 puntos. Cada concursante enseña su captura del Wrapped. Miramos tres cosas: los minutos que ha escuchado a Quevedo, el puesto de Quevedo en su top de artistas y si su canción más escuchada es de Quevedo. Los minutos dan hasta 10 puntos: quien más minutos tenga se lleva los 10, y los demás, la parte que les toque. El puesto da hasta 5: 1º = 5, 2º = 4, 3º = 3, 4º = 2, 5º = 1 y fuera del top 5 = 0. Si su canción más escuchada es de Quevedo, suma 5 más. Aquí no se resta nada. Clara no tiene Premium y no tiene captura: defiende su puesto durante 30 segundos y todos votan qué puesto merece, del 1º al 4º. Solo Miguel ve en su mando quién votó qué; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped de los demás vale 18, Clara suma 18.";
-var WRAPPED_SHORT = "Vale 20 puntos. De la captura miramos los minutos de Quevedo (hasta 10), su puesto en tu top de artistas (hasta 5) y si tu canción más escuchada es suya (5). Aquí no se resta nada. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué; para los demás, solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos.";
+var WRAPPED_HOWTO = "Vale 20 puntos. Guti, Calvo y Franches meten desde su móvil dos datos de su Wrapped, sin ver los de los demás. Uno: el puesto de Quevedo en su top de artistas. Dos: el puesto de su primera canción de Quevedo en su top de canciones, y qué canción es. Cada dato vale hasta 10 puntos, igual en los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2 y fuera del top 5 = 0. Ejemplo: si Quevedo es tu artista número 4 y tu primera canción suya es la número 5 de tu top, sumas 4 + 2 = 6 puntos. Clara no tiene Premium y no tiene Wrapped: defiende su puesto durante 30 segundos y todos votan qué puesto merece, del 1º al 4º. Solo Miguel ve en su mando quién votó qué; en la tele y en los móviles solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos. Ejemplo: si sale 1ª y el mejor Wrapped de los demás vale 18, Clara suma 18.";
+var WRAPPED_SHORT = "Vale 20 puntos. Guti, Calvo y Franches declaran desde su móvil el puesto de Quevedo en su top de artistas (hasta 10) y el puesto de su primera canción de Quevedo en su top de canciones (hasta 10), sin ver los datos de los demás. En los dos: 1º = 10, 2º = 8, 3º = 6, 4º = 4, 5º = 2, fuera del top 5 = 0. Clara no tiene Premium: defiende su puesto 30 segundos y todos votan qué puesto merece. Solo Miguel ve en su mando quién votó qué; para los demás, solo sale el puesto resultante y cuántos votaron. Ese puesto le da los puntos.";
 var LYRICS_HOWTO = "Vale 20 puntos. Cada concursante canta dos estribillos de memoria, sin mirar el móvil. Tiene 30 segundos por canción. Al terminar, Miguel abre la votación: votan todos menos quien canta —Miguel, los otros tres concursantes y todo el tribunal invitado—, un voto por móvil y todos valen igual. Miguel no decide solo. Solo Miguel ve en su mando quién votó qué; para los demás es anónimo. Cada voto vale: «lo ha clavado», todos los puntos de la ronda; «a medias», la mitad; «ni idea», 0; y «la ha liado», menos la mitad. La nota es la media de los votos. Primera ronda: hasta 6 puntos, con votos de 6, 3, 0 o −3. Segunda ronda: la canción es más difícil y vale hasta 14, con votos de 14, 7, 0 o −7. Ejemplo: en la segunda ronda llegan 4 votos —dos «lo ha clavado», uno «a medias» y uno «la ha liado»— y la nota es (14 + 14 + 7 − 7) ÷ 4 = 7 puntos. Al cerrar, en la tele y en los móviles solo se dice la nota y cuántos votaron, sin desglose.";
 var LYRICS_SHORT = "Dos rondas, de memoria y sin mirar el móvil. Al terminar, votan todos menos quien canta: Miguel, los otros tres concursantes y el tribunal. Solo Miguel ve en su mando quién votó qué; para los demás, sin desglose. «Lo ha clavado» vale todo; «a medias», la mitad; «ni idea», 0; «la ha liado», menos la mitad. La nota es la media de los votos. Primera ronda: hasta 6. Segunda, más difícil: hasta 14. Ejemplo en la segunda: (14 + 14 + 7 − 7) ÷ 4 = 7 puntos.";
 var EMOJI_HOWTO = "Vale 15 puntos. Hay 6 canciones, repartidas en 4 niveles. Juegan los cuatro a la vez. Salen unos emojis: quien crea saber la canción pulsa su zumbador y dice el título en voz alta. El primero que acierta se lleva más puntos; el segundo, menos; el tercero y el cuarto, todavía menos. Cuanto más alto el nivel, más vale acertar: el primer acierto vale 1,5 puntos en el nivel 1, 2 en el 2, 2,5 en el 3 y 3,5 en el 4. Si pulsas y fallas, restas 1 y quedas bloqueado en esa pista. Si no pulsas, no sumas, pero tampoco restas. Ejemplo: en el nivel 4, el primero que acierta se lleva 3,5 puntos y el segundo, 2,1.";
@@ -1793,8 +1858,12 @@ var flashBaseline = false; /* al entrar, no se repite un destello viejo */
 var flashHideTimer = null;
 var toastHideTimer = null;
 var FLASH_KIND = { quiz: "Quiz Quevedo", letras: "Canta el estribillo",
-                   adivina: "Adivina con emojis", sonido: "Adivina por el sonido" };
-function flashClass(pts) { return pts > 0 ? "ok" : pts < 0 ? "bad" : "zero"; }
+                   adivina: "Adivina con emojis", sonido: "Adivina por el sonido",
+                   wrapped: "Spotify Wrapped · Comprobación" };
+function flashClass(pts, flash) {
+  if (flash && flash.verdict) return flash.verdict === "mentiroso" ? "bad" : "ok";
+  return pts > 0 ? "ok" : pts < 0 ? "bad" : "zero";
+}
 function flashTitle(pts) { return pts > 0 ? "¡ACIERTO!" : pts < 0 ? "FALLO" : "SIN PUNTOS"; }
 function flashPointsText(pts) {
   return fmtSigned(pts) + (Math.abs(pts) === 1 ? " punto" : " puntos");
@@ -1802,15 +1871,19 @@ function flashPointsText(pts) {
 function showFlash(flash) {
   var el = $("verdict-flash");
   if (!el || !flash) return;
-  var cls = flashClass(flash.pts);
-  el.className = "verdict-flash " + cls;
+  var cls = flashClass(flash.pts, flash);
+  el.className = "verdict-flash " + cls + (flash.lines && flash.lines.length ? " has-lines" : "");
   el.innerHTML = '<div class="vf-card">' +
     '<div class="vf-stars" aria-hidden="true">✦ ✦ ✦</div>' +
     '<div class="vf-symbol" aria-hidden="true">' +
-      (flash.pts > 0 ? "✓" : flash.pts < 0 ? "✕" : "=") + '</div>' +
-    '<div class="vf-title">' + flashTitle(flash.pts) + '</div>' +
+      (flash.symbol || (flash.pts > 0 ? "✓" : flash.pts < 0 ? "✕" : "=")) + '</div>' +
+    '<div class="vf-title">' + esc(flash.title || flashTitle(flash.pts)) + '</div>' +
     '<div><span class="vf-name">' + esc(flash.name || "—") + '</span></div>' +
     '<div class="vf-points">' + flashPointsText(flash.pts) + '</div>' +
+    (flash.lines && flash.lines.length
+      ? '<div><div class="vf-lines">' + flash.lines.map(function (ln) {
+          return '<div>' + esc(ln) + '</div>';
+        }).join("") + '</div></div>' : "") +
     '<div class="vf-detail">' + esc(FLASH_KIND[flash.kind] || "") +
       (flash.detail ? " · " + esc(flash.detail) : "") + '</div></div>';
   el.setAttribute("aria-hidden", "false");
@@ -1821,15 +1894,17 @@ function showFlash(flash) {
   flashHideTimer = setTimeout(function () {
     el.classList.remove("show");
     el.setAttribute("aria-hidden", "true");
-  }, (flash.kind === "adivina" || flash.kind === "sonido") ? 1500 : 2100);
+  }, flash.duration || ((flash.kind === "adivina" || flash.kind === "sonido") ? 1500 : 2100));
 }
 function showMandoToast(flash) {
   var el = $("mando-toast");
   if (!el || !flash) return;
-  var verb = flash.pts > 0 ? "acertó" : flash.pts < 0 ? "falló" : "se queda a cero";
-  el.className = "mando-toast " + flashClass(flash.pts);
+  var verb = flash.verdict === "mentiroso" ? "¡MENTIROSO!"
+    : flash.verdict === "verdad" ? "VERDAD"
+    : flash.pts > 0 ? "acertó" : flash.pts < 0 ? "falló" : "se queda a cero";
+  el.className = "mando-toast " + flashClass(flash.pts, flash);
   el.innerHTML = '<div class="mt-main">' +
-      (flash.pts > 0 ? "✓ " : flash.pts < 0 ? "✕ " : "= ") +
+      (flash.symbol ? flash.symbol + " " : flash.pts > 0 ? "✓ " : flash.pts < 0 ? "✕ " : "= ") +
       esc(flash.name || "—") + " " + verb + " · " + flashPointsText(flash.pts) + '</div>' +
     '<div class="mt-sub">' + esc(FLASH_KIND[flash.kind] || "") +
       (flash.detail ? " · " + esc(flash.detail) : "") + '</div>';
@@ -1851,10 +1926,17 @@ function hideFlashAndToast() {
 }
 /* Lo emite la pantalla autoritativa (mando o todo-en-uno). Viaja en
    el estado a la tele y a los concursantes; al tribunal no. */
-function emitFlash(player, pts, kind, detail) {
+function emitFlash(player, pts, kind, detail, extra) {
   lastFlash = { id: ++flashSeq, player: player,
                 name: players[player] ? players[player].name : "—",
                 pts: pts, kind: kind, detail: detail || "" };
+  if (extra) {
+    lastFlash.title = extra.title || null;
+    lastFlash.symbol = extra.symbol || null;
+    lastFlash.lines = extra.lines || null;
+    lastFlash.verdict = extra.verdict || null;
+    lastFlash.duration = extra.duration || null;
+  }
   flashSeenId = lastFlash.id;
   flashBaseline = true;
   if (remoteMode) showMandoToast(lastFlash);
@@ -1873,31 +1955,115 @@ function receiveFlash(flash, isPlayer) {
   if (isPlayer && flash.player !== myPlayer) return;
   showFlash(flash);
   if (isPlayer) {
-    vibrate(flash.pts > 0 ? 90
+    vibrate(flash.verdict === "mentiroso" ? [220, 80, 220, 80, 450]
+            : flash.verdict === "verdad" ? [90, 60, 140]
+            : flash.pts > 0 ? 90
             : flash.pts < 0 ? [170, 70, 170, 70, 340]
             : [70, 50, 70]);
   }
 }
 
 
-function rawWrappedScore(i) {
-  var w = players[i].wrapped;
-  var maxMin = Math.max.apply(null, players.map(function (p, j) {
-    return j === CLARA ? 0 : (p.wrapped.minutes || 0);
-  }));
-  var minPts = maxMin > 0 ? 10 * (w.minutes || 0) / maxMin : 0;
-  var rankPts = { 1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 0: 0 }[w.rank] || 0;
-  var songPts = w.topIsQuevedo ? 5 : 0;
-  return { total: minPts + rankPts + songPts, minPts: minPts, rankPts: rankPts, songPts: songPts };
+/* Wrapped, 20 puntos con datos comprobables en la captura: puesto
+   de Quevedo en el top de artistas (hasta 10) y puesto de su
+   primera canción de Quevedo en el top de canciones (hasta 10).
+   En los dos: 1º=10, 2º=8, 3º=6, 4º=4, 5º=2, fuera/ninguna=0.
+   Antes de revelar a alguien puntúa lo que declaró; al revelarlo,
+   sus puntos se recalculan con los datos reales y, si mintió, −5. */
+function wrappedRankPoints(rank) {
+  return { 1: 10, 2: 8, 3: 6, 4: 4, 5: 2, 0: 0 }[rank] || 0;
 }
-/* Sin captura no hay datos: se imputan los puntos del puesto votado
+function wrappedScoreFrom(data) {
+  var rankPts = wrappedRankPoints(data.rank);
+  var songPts = wrappedRankPoints(data.songRank);
+  return { total: rankPts + songPts, rankPts: rankPts, songPts: songPts, penalty: 0 };
+}
+function wrappedRankLabel(rank, song) {
+  if (!rank) return song ? "ninguna de Quevedo en su top 5" : "fuera del top 5";
+  return "n.º " + rank;
+}
+function normSongTitle(t) {
+  return String(t || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .split(" - ")[0].replace(/\(.*?\)/g, "")
+    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function wrappedDeclaredComplete(i) {
+  var w = players[i].wrapped;
+  return !!wrappedSubmitted[i] && (w.songRank === 0 || !!(w.song || "").trim());
+}
+function wrappedRealComplete(i) {
+  var r = wrappedReal[i];
+  return r.rank !== null && r.songRank !== null &&
+    (r.songRank === 0 || !!(r.song || "").trim());
+}
+function wrappedReadyToCheck() {
+  return WRAPPED_PLAYERS.every(function (i) {
+    return wrappedDeclaredComplete(i) && wrappedRealComplete(i);
+  });
+}
+/* Mentira = ponerse un puesto mejor del real (artista o canción)
+   o inventarse la canción de Quevedo. Quedarse corto no penaliza:
+   se recalcula con los datos reales y tan tranquilo. */
+function detectWrappedLies(i) {
+  var d = players[i].wrapped, r = wrappedReal[i];
+  var lies = [], understated = false;
+  function rankVal(x) { return x === 0 ? 6 : x; }
+  if (rankVal(d.rank) < rankVal(r.rank)) {
+    lies.push("Artista: declaró Quevedo " + wrappedRankLabel(d.rank) +
+              ", real: " + wrappedRankLabel(r.rank) + ".");
+  } else if (rankVal(d.rank) > rankVal(r.rank)) understated = true;
+  if (rankVal(d.songRank) < rankVal(r.songRank)) {
+    lies.push("Canción: declaró su primera de Quevedo " +
+              wrappedRankLabel(d.songRank, true) +
+              (d.song ? " («" + d.song + "»)" : "") +
+              ", real: " + wrappedRankLabel(r.songRank, true) +
+              (r.song ? " («" + r.song + "»)" : "") + ".");
+  } else if (rankVal(d.songRank) > rankVal(r.songRank)) {
+    understated = true;
+  } else if (d.songRank > 0 && r.songRank > 0 &&
+             normSongTitle(d.song) !== normSongTitle(r.song)) {
+    lies.push("Canción: declaró «" + d.song +
+              "» como su primera de Quevedo, la real es «" + r.song + "».");
+  }
+  return { lies: lies, understated: understated };
+}
+function wrappedVerdictFor(i) {
+  var det = detectWrappedLies(i);
+  var liar = wrappedOverride[i] !== null ? wrappedOverride[i] : det.lies.length > 0;
+  var base = wrappedScoreFrom(wrappedReal[i]);
+  var penalty = liar ? -5 : 0;
+  return {
+    player: i, liar: liar,
+    lies: liar ? (det.lies.length ? det.lies
+                                  : ["Sus datos no coinciden con los reales."])
+               : [],
+    understated: !liar && det.understated,
+    forgiven: !liar && det.lies.length > 0,
+    points: base.total + penalty, basePoints: base.total, penalty: penalty
+  };
+}
+function wrappedPenalty(i) {
+  var v = wrappedReveals[i];
+  return v && v.liar ? -5 : 0;
+}
+function rawWrappedScore(i) {
+  var v = wrappedReveals[i];
+  if (v) {
+    var real = wrappedScoreFrom(wrappedReal[i]);
+    return { total: v.points, rankPts: real.rankPts, songPts: real.songPts,
+             penalty: v.penalty };
+  }
+  return wrappedScoreFrom(players[i].wrapped);
+}
+/* Sin Wrapped no hay datos: se imputan los puntos del puesto votado
    a partir de los Wrapped reales de los otros tres. */
 function claraWrappedScore() {
   var cast = claraBallots.length;
   /* Urna sellada: hasta que Miguel cierra, ningún voto mueve los
      puntos (así tampoco se puede deducir un voto por el marcador). */
   if (claraPhase !== "closed" || cast === 0) {
-    return { total: 0, minPts: 0, rankPts: 0, songPts: 0, puestoMedio: null, votesCast: cast };
+    return { total: 0, rankPts: 0, songPts: 0, penalty: 0, puestoMedio: null, votesCast: cast };
   }
   var puesto = claraMedian();
   var others = [0, 2, 3].map(function (i) { return rawWrappedScore(i).total; })
@@ -1910,7 +2076,7 @@ function claraWrappedScore() {
     var lo = Math.floor(puesto), frac = puesto - lo;
     total = anchors[lo - 1] * (1 - frac) + anchors[lo] * frac;
   }
-  return { total: total, minPts: 0, rankPts: 0, songPts: 0, puestoMedio: puesto, votesCast: cast };
+  return { total: total, rankPts: 0, songPts: 0, penalty: 0, puestoMedio: puesto, votesCast: cast };
 }
 function wrappedScore(i) {
   return i === CLARA ? claraWrappedScore() : rawWrappedScore(i);
@@ -1920,7 +2086,8 @@ function totalPenalties(i) {
       remotePenalties && remotePenalties[i] != null) {
     return remotePenalties[i];
   }
-  return quiz.penalties[i] + lyrics.penalties[i] + guess.penalties[i] + sound.penalties[i];
+  return wrappedPenalty(i) + quiz.penalties[i] + lyrics.penalties[i] +
+    guess.penalties[i] + sound.penalties[i];
 }
 function totalScore(i) {
   if (typeof playerMode !== "undefined" && playerMode && remoteScores && remoteScores[i] != null) {
@@ -1953,7 +2120,7 @@ function scoreChips(order, names, scoreOf, penOf) {
       '<span class="sb-name">' + esc(names[i] || "—") + '</span>' +
       '<span class="sb-rank">' + (pos + 1) + 'º</span></div>' +
       '<div class="sb-score">' + fmt(scoreOf(i) || 0) + ' <small>pts</small></div>' +
-      (pen < 0 ? '<span class="sb-penalty">' + fmt(pen) + ' en fallos</span>' : "") + '</div>';
+      (pen < 0 ? '<span class="sb-penalty">' + fmt(pen) + ' en penalizaciones</span>' : "") + '</div>';
   }).join("");
 }
 function renderScorebar() {
@@ -2079,12 +2246,16 @@ var SCRIPT_SECTIONS = [
     '<p class="stage">[Pausa. Mira a los cuatro.]</p>' +
     '<p class="say">«Que gane el más quevedista. Empezamos.»</p>' },
   { id: "wrapped", label: "1 · Wrapped", html:
-    '<p class="stage">[Antes de meter datos. Que enseñen las capturas.]</p>' +
-    '<p class="say">«Primera prueba: Spotify Wrapped. Vale 20 puntos. Capturas sobre la mesa.»</p>' +
-    '<p class="say">«Miramos tres cosas de vuestra captura. Una: los minutos que habéis escuchado a Quevedo. Dan hasta 10 puntos: quien más minutos tenga se lleva los 10, y los demás, la parte que les toque. Ejemplo: si el que más tiene mil minutos y tú tienes quinientos, te llevas 5 puntos.»</p>' +
-    '<p class="say">«Dos: el puesto de Quevedo en vuestro top de artistas. Primero, 5 puntos. Segundo, 4. Tercero, 3. Cuarto, 2. Quinto, 1. Y fuera del top 5, cero.»</p>' +
-    '<p class="say">«Y tres: vuestra canción más escuchada. Si es de Quevedo, 5 puntos más. Si es de otro, cero. Y tranquilos: en esta prueba no se resta nada. Solo se suma.»</p>' +
-    '<p class="say">«Clara no tiene Premium y no tiene captura. Clara: tienes 30 segundos para defender tu puesto. Cuando acabes, todos votaremos qué puesto mereces, del primero al cuarto. Ese puesto te dará los puntos.»</p>' +
+    '<p class="stage">[Antes de empezar, mete en secreto en tu mando los datos reales de las capturas que te pasaron: puesto de Quevedo en el top de artistas y primera canción de Quevedo en el top de canciones de cada uno. No digas que tienes las capturas: es la sorpresa.]</p>' +
+    '<p class="say">«Primera prueba: Spotify Wrapped. Vale 20 puntos.»</p>' +
+    '<p class="say">«Guti, Calvo y Franches: desde vuestro móvil meted dos datos de vuestro Wrapped. Uno: en qué puesto está Quevedo en vuestro top de artistas. Y dos: en qué puesto está vuestra primera canción de Quevedo en vuestro top de canciones, y qué canción es. Nadie ve los datos de los demás.»</p>' +
+    '<p class="say">«Cada dato vale hasta 10 puntos, igual en los dos: primero, 10; segundo, 8; tercero, 6; cuarto, 4; quinto, 2; y fuera del top 5, cero. Ejemplo: Quevedo número 4 en artistas y su primera canción la número 5: 4 más 2, 6 puntos.»</p>' +
+    '<p class="say">«Meted los datos tal cual salen en vuestro Wrapped. Nadie ve los datos de los demás: solo yo los veo en mi mando.»</p>' +
+    '<p class="stage">[Cuando estén las tres declaraciones y tus tres datos reales, pausa. Sonríe. Ahora viene la sorpresa: pulsa «Cerrar declaraciones y empezar la comprobación» en tu mando.]</p>' +
+    '<p class="say">«Un momento, que antes de seguir queda una cosita. ¿Os acordáis de que me pasasteis vuestras capturas del Wrapped? Pues las tengo aquí. Y ahora vamos a comprobar, uno a uno, si habéis dicho la verdad.»</p>' +
+    '<p class="stage">[Pulsa «Comprobar a…» con cada uno y deja que el destello se vea entero antes de pasar al siguiente. Lee en voz alta qué dato falseó el mentiroso, si lo hay.]</p>' +
+    '<p class="say">«Verde: verdad, y tus puntos son los que declaraste. Rojo: ¡mentiroso! Señalado, puntos recalculados con los datos reales y menos 5 de penalización. Que nadie se mueva.»</p>' +
+    '<p class="say">«Y ahora, Clara. Clara no tiene Premium y no tiene Wrapped: tienes 30 segundos para defender tu puesto. Cuando acabes, todos votaremos qué puesto mereces, del primero al cuarto. Ese puesto te dará los puntos, calculados sobre los Wrapped ya comprobados.»</p>' +
     '<p class="stage">[Cronometra la defensa. Al terminar, abre la votación.]</p>' +
     '<p class="say">«Urna abierta. Votad desde vuestro móvil, qué puesto merece Clara: primera, segunda, tercera o cuarta. Vota todo el tribunal: Guti, Calvo, Franches, yo si quiero y cualquier invitado que haya entrado como tribunal. Un voto por móvil y todos valen igual. Solo yo veo en mi mando quién votó qué; en la tele y en vuestros móviles solo saldrá el puesto resultante y cuántos habéis votado.»</p>' +
     '<p class="stage">[Cuando estén todos, cierra la urna.]</p>' +
@@ -2232,6 +2403,7 @@ function gotoScreen(id) {
   setScriptSection(id);
   SCREENS.forEach(function (s) { $("screen-" + s.id).hidden = s.id !== id; });
   renderSteps(); renderScorebar();
+  if (id === "wrapped") renderWrapped();
   if (id === "quiz") renderQuiz();
   if (id === "letras") renderLyrics();
   if (id === "adivina") renderGuess();
@@ -2265,10 +2437,24 @@ document.addEventListener("input", function (e) {
   if (t.hasAttribute("data-wrapped")) {
     var p = +t.getAttribute("data-player");
     var field = t.getAttribute("data-wrapped");
-    if (field === "minutes") players[p].wrapped.minutes = Math.max(0, parseInt(t.value, 10) || 0);
-    if (field === "rank") players[p].wrapped.rank = parseInt(t.value, 10);
-    if (field === "song") players[p].wrapped.song = t.value;
-    if (field === "topIsQuevedo") players[p].wrapped.topIsQuevedo = t.value === "si";
+    if (wrappedPhase === "declare" && p !== CLARA) {
+      if (field === "rank") players[p].wrapped.rank = parseInt(t.value, 10) || 0;
+      if (field === "songRank") players[p].wrapped.songRank = parseInt(t.value, 10) || 0;
+      if (field === "song") players[p].wrapped.song = t.value;
+      if (!wrappedSubmitted[p]) { wrappedSubmitted[p] = true; wrappedSource[p] = "mano"; }
+    } else if (field === "song") {
+      players[p].wrapped.song = t.value; /* declaración jurada de Clara */
+    }
+    renderWrappedScores(); renderScorebar();
+  }
+  if (t.hasAttribute("data-wrapped-real")) {
+    var rp = +t.getAttribute("data-player");
+    var rfield = t.getAttribute("data-wrapped-real");
+    if (!wrappedReveals[rp]) {
+      if (rfield === "rank") wrappedReal[rp].rank = t.value === "" ? null : parseInt(t.value, 10);
+      if (rfield === "songRank") wrappedReal[rp].songRank = t.value === "" ? null : parseInt(t.value, 10);
+      if (rfield === "song") wrappedReal[rp].song = t.value;
+    }
     renderWrappedScores(); renderScorebar();
   }
 });
@@ -2279,7 +2465,7 @@ function claraCard(p) {
     '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[CLARA] + '"></span>' +
     '<span data-name-for="' + CLARA + '">' + esc(p.name) + '</span>' +
     '<span class="badge-nopremium">Sin Premium</span></h3>' +
-    '<p class="clara-note">Clara no tiene Premium y no tiene captura. Tiene <strong>30 segundos para defender su puesto</strong>. Después, todos votan qué puesto merece, del 1º al 4º: los demás concursantes, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Solo tú ves en tu mando quién votó qué. <strong>Ese puesto le da los puntos:</strong> si sale 1ª, los del mejor Wrapped de los demás; si sale 4ª, 3 menos que el peor. Rellena primero los datos de los demás.</p>' +
+    '<p class="clara-note">Clara no tiene Premium y no tiene Wrapped. Tiene <strong>30 segundos para defender su puesto</strong>. Después, todos votan qué puesto merece, del 1º al 4º: los demás concursantes, Miguel si quiere y cualquier invitado que entre como Tribunal invitado. Solo tú ves en tu mando quién votó qué. <strong>Ese puesto le da los puntos:</strong> si sale 1ª, los del mejor Wrapped de los demás (ya comprobados); si sale 4ª, 3 menos que el peor.</p>' +
     '<div class="field"><label for="song-' + CLARA + '">Canción que jura que es su más escuchada <span class="hint">(declaración jurada, no puntúa)</span></label>' +
     '<input type="text" id="song-' + CLARA + '" data-wrapped="song" data-player="' + CLARA + '" value="' + esc(p.wrapped.song) + '" placeholder="Ej.: Columbia" autocomplete="off"></div>' +
     '<p class="vote-title">🗳️ Urna del tribunal</p>' +
@@ -2392,26 +2578,267 @@ document.addEventListener("click", function (e) {
   if (!actionBtn || actionBtn.getAttribute("data-clara-action") !== "reset") claraResetArmed = false;
   renderWrappedScores(); renderScorebar();
 });
+function wrappedSecretsVisible() {
+  return remoteMode || wrappedSecretsShown;
+}
+function wrappedRankOptions(selected, song, allowEmpty) {
+  var opts = allowEmpty ? [[null, "Sin meter todavía"]] : [];
+  opts = opts.concat(song
+    ? [[1, "N.º 1 de su top de canciones"], [2, "N.º 2"], [3, "N.º 3"],
+       [4, "N.º 4"], [5, "N.º 5"], [0, "Ninguna de Quevedo en su top 5"]]
+    : [[1, "N.º 1 — su artista top"], [2, "N.º 2"], [3, "N.º 3"],
+       [4, "N.º 4"], [5, "N.º 5"], [0, "Fuera del top 5 / no aparece"]]);
+  return opts.map(function (o) {
+    var val = o[0] === null ? "" : o[0];
+    return '<option value="' + val + '"' +
+      (selected === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+  }).join("");
+}
+function wrappedStatusChips(i) {
+  var decl = wrappedDeclaredComplete(i)
+    ? '<span class="status-chip on">✓ Declaración ' +
+      (wrappedSource[i] === "movil" ? "desde su móvil" : "metida a mano") + '</span>'
+    : '<span class="status-chip warn">Declaración pendiente</span>';
+  var real = !remoteMode ? ""
+    : wrappedRealComplete(i)
+    ? '<span class="status-chip on">✓ Datos reales metidos</span>'
+    : '<span class="status-chip warn">Datos reales pendientes</span>';
+  var v = wrappedReveals[i];
+  var verdict = v
+    ? (v.liar ? '<span class="status-chip bad">¡MENTIROSO! −5</span>'
+              : '<span class="status-chip on">VERDAD ✓</span>')
+    : "";
+  return decl + real + verdict;
+}
+function wrappedVerdictCardHtml(v, name) {
+  var lines = v.liar ? v.lies.slice()
+    : ["Sus datos coinciden con los reales."];
+  if (v.understated) lines.push("Encima se había quedado corto: puntos con los datos reales.");
+  lines.push(v.liar
+    ? "Puntos recalculados con los datos reales: " + fmt(v.basePoints) +
+      " − 5 de penalización = " + fmt(v.points) + " en el Wrapped."
+    : "Suma " + fmt(v.points) + " puntos en el Wrapped.");
+  return '<div class="verdict-card ' + (v.liar ? "mentiroso" : "verdad") + '">' +
+    '<div class="v-title">' + (v.liar ? "✕ ¡MENTIROSO!" : "✓ VERDAD") +
+    " · " + esc(name || "—") + '</div><ul>' +
+    lines.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join("") +
+    '</ul></div>';
+}
+function wrappedVerdictsHtml(reveals, nameFn) {
+  var done = WRAPPED_PLAYERS.filter(function (i) { return reveals && reveals[i]; });
+  if (!done.length) return "";
+  return '<div class="verdict-list">' + done.map(function (i) {
+    return wrappedVerdictCardHtml(reveals[i], nameFn(i));
+  }).join("") + '</div>';
+}
+function renderWrappedControl() {
+  var el = $("wrapped-control");
+  if (!el) return;
+  var declCount = WRAPPED_PLAYERS.filter(wrappedDeclaredComplete).length;
+  var realCount = WRAPPED_PLAYERS.filter(wrappedRealComplete).length;
+  var revealedCount = WRAPPED_PLAYERS.filter(function (i) {
+    return !!wrappedReveals[i];
+  }).length;
+  var next = WRAPPED_PLAYERS.filter(function (i) { return !wrappedReveals[i]; })[0];
+  var html = '<h3>' + (remoteMode ? "🕵️ Control de mentiras" : "🎧 Wrapped") +
+    ' · solo Miguel</h3>';
+  if (wrappedPhase === "declare") {
+    html += '<p>Cada uno declara desde su móvil, sin ver los datos de los demás. ' +
+      (remoteMode
+        ? 'Tú mete en secreto los datos reales de las capturas que ya tienes, en la tarjeta de cada uno. No se lo digas a nadie: es la sorpresa del cierre.'
+        : 'Las declaraciones y tus datos de cada uno quedan ocultos tras el interruptor, por si esta pantalla se proyecta. Muéstralos solo cuando nadie mire.') +
+      '</p><div class="wc-status">' +
+      '<span class="status-chip' + (declCount === 3 ? " on" : " warn") +
+      '">Declaraciones: ' + declCount + ' de 3</span>' +
+      (remoteMode
+        ? '<span class="status-chip' + (realCount === 3 ? " on" : " warn") +
+          '">Datos reales: ' + realCount + ' de 3</span>'
+        : '<span class="status-chip' + (realCount === 3 ? " on" : " warn") +
+          '">Tus datos: ' + realCount + ' de 3</span>') + '</div>';
+    if (!remoteMode) {
+      html += '<div class="btn-row" style="margin-top:0"><button class="btn btn-ghost" data-wrapped-action="toggle-secrets">' +
+        (wrappedSecretsShown ? "🙈 Ocultar declaraciones y datos reales"
+                             : "👁️ Mostrar declaraciones y datos reales · solo Miguel") +
+        '</button></div>';
+    }
+    html += '<div class="btn-row"><button class="btn btn-coral" data-wrapped-action="start"' +
+      (wrappedReadyToCheck() ? "" : " disabled") +
+      '>' + (remoteMode ? "Cerrar declaraciones y empezar la comprobación"
+                        : "Cerrar declaraciones") + '</button></div>' +
+      (wrappedReadyToCheck()
+        ? '<p class="small muted" style="margin-top:8px">Todo listo. Anuncia la sorpresa y a comprobar uno a uno en la tele.</p>'
+        : '<p class="small muted" style="margin-top:8px">Para cerrar hacen falta las 3 declaraciones y tus 3 datos. Si un móvil falla, mete su declaración a mano en su tarjeta.</p>');
+  } else if (wrappedPhase === "reveal") {
+    html += '<p>Declaraciones cerradas. Comprueba uno a uno: en la tele saldrá el destello ' +
+      'VERDAD o ¡MENTIROSO! con qué dato falseó, los puntos recalculados y el −5 si mintió.</p>' +
+      '<div class="wc-status"><span class="status-chip warn">Comprobados: ' +
+      revealedCount + ' de 3</span></div>' +
+      '<div class="btn-row"><button class="btn btn-coral" data-wrapped-action="reveal">' +
+      '🔍 Comprobar a ' + esc(players[next].name || "—") + '</button>' +
+      '<button class="btn btn-ghost" data-wrapped-action="reopen">' +
+      (wrappedReopenArmed ? "¿Seguro? Se borran los veredictos y se reabre"
+                          : "Reabrir la comprobación") + '</button></div>';
+  } else {
+    html += '<p>Comprobación terminada. Los puntos del Wrapped ya van con los datos ' +
+      'reales (y el −5 de quien mintiera), sellados hasta la ceremonia.</p>' +
+      wrappedVerdictsHtml(wrappedReveals, function (i) { return players[i].name; }) +
+      '<div class="btn-row"><button class="btn btn-ghost" data-wrapped-action="reopen">' +
+      (wrappedReopenArmed ? "¿Seguro? Se borran los veredictos y se reabre"
+                          : "Reabrir la comprobación") + '</button></div>';
+  }
+  el.innerHTML = html;
+  WRAPPED_PLAYERS.forEach(function (i) {
+    var chipBox = $("wstatus-" + i);
+    if (chipBox) chipBox.innerHTML = wrappedStatusChips(i);
+    var manualBtn = document.querySelector('[data-wrapped-action="manual:' + i + '"]');
+    if (manualBtn) manualBtn.hidden = !!wrappedSubmitted[i] || wrappedPhase !== "declare";
+  });
+}
+function renderWrappedPreviews() {
+  WRAPPED_PLAYERS.forEach(function (i) {
+    var el = $("wpreview-" + i);
+    if (!el) return;
+    if (wrappedReveals[i]) {
+      el.className = "lie-preview " + (wrappedReveals[i].liar ? "mentiroso" : "verdad");
+      el.innerHTML = wrappedVerdictCardHtml(wrappedReveals[i], players[i].name);
+      return;
+    }
+    if (!wrappedDeclaredComplete(i) || !wrappedRealComplete(i)) {
+      el.className = "lie-preview";
+      el.innerHTML = "<strong>Comparación · solo tú:</strong> falta " +
+        [!wrappedDeclaredComplete(i) ? "su declaración" : null,
+         !wrappedRealComplete(i) ? "los datos reales" : null]
+          .filter(Boolean).join(" y ") + ".";
+      return;
+    }
+    var v = wrappedVerdictFor(i);
+    el.className = "lie-preview " + (v.liar ? "mentiroso" : "verdad");
+    el.innerHTML = "<strong>Comparación · solo tú:</strong> " +
+      (v.liar ? "¡MENTIROSO! −5 y puntos recalculados: " + fmt(v.points) + " en el Wrapped."
+       : v.forgiven ? "Los datos no coinciden, pero lo has perdonado: VERDAD, " +
+                      fmt(v.points) + " puntos con los datos reales."
+       : "VERDAD: " + fmt(v.points) + " puntos en el Wrapped." +
+         (v.understated ? " Se había quedado corto." : "")) +
+      (v.lies.length ? "<ul>" + v.lies.map(function (ln) {
+          return "<li>" + esc(ln) + "</li>";
+        }).join("") + "</ul>" : "") +
+      '<div class="btn-row" style="margin-top:10px">' +
+      (wrappedOverride[i] === null
+        ? '<button class="btn btn-ghost" data-wrapped-override="' + i + ':honest">Perdonarle</button>' +
+          '<button class="btn btn-ghost" data-wrapped-override="' + i + ':liar">Marcar mentiroso</button>'
+        : '<button class="btn btn-ghost" data-wrapped-override="' + i + ':auto">Volver a automático</button>') +
+      "</div>";
+  });
+}
+function revealNextWrapped() {
+  var next = WRAPPED_PLAYERS.filter(function (i) { return !wrappedReveals[i]; })[0];
+  if (next === undefined || wrappedPhase !== "reveal") return;
+  var v = wrappedVerdictFor(next);
+  wrappedReveals[next] = v;
+  if (WRAPPED_PLAYERS.every(function (i) { return !!wrappedReveals[i]; })) {
+    wrappedPhase = "done";
+  }
+  var lines = v.liar ? v.lies.slice() : ["Sus datos coinciden con los reales."];
+  if (v.understated) lines.push("Encima se había quedado corto.");
+  lines.push(v.liar
+    ? "Puntos recalculados con los datos reales: " + fmt(v.basePoints) +
+      " − 5 = " + fmt(v.points) + " en el Wrapped."
+    : "Suma " + fmt(v.points) + " puntos en el Wrapped.");
+  emitFlash(next, v.liar ? -5 : v.points, "wrapped",
+    v.liar ? "Señalado delante de todos" : "Sin trampa",
+    { title: v.liar ? "¡MENTIROSO!" : "VERDAD",
+      symbol: v.liar ? "✕" : "✓",
+      verdict: v.liar ? "mentiroso" : "verdad",
+      lines: lines, duration: 4800 });
+  renderWrapped();
+  renderScorebar();
+}
+document.addEventListener("click", function (e) {
+  var ov = e.target.closest("[data-wrapped-override]");
+  if (ov) {
+    var parts = ov.getAttribute("data-wrapped-override").split(":");
+    var oi = +parts[0];
+    wrappedOverride[oi] = parts[1] === "auto" ? null : parts[1] === "liar";
+    renderWrappedPreviews();
+    return;
+  }
+  var btn = e.target.closest("[data-wrapped-action]");
+  if (!btn) return;
+  var action = btn.getAttribute("data-wrapped-action");
+  if (action === "toggle-secrets") {
+    wrappedSecretsShown = !wrappedSecretsShown;
+    renderWrapped();
+  } else if (action === "start" && wrappedPhase === "declare" && wrappedReadyToCheck()) {
+    wrappedPhase = "reveal";
+    wrappedReopenArmed = false;
+    renderWrapped(); renderScorebar();
+  } else if (action === "reveal") {
+    wrappedReopenArmed = false;
+    revealNextWrapped();
+  } else if (action === "reopen") {
+    if (!wrappedReopenArmed) {
+      wrappedReopenArmed = true;
+      renderWrappedControl();
+      return;
+    }
+    wrappedReopenArmed = false;
+    wrappedPhase = "declare";
+    wrappedReveals = [null, null, null, null];
+    wrappedOverride = [null, null, null, null];
+    renderWrapped(); renderScorebar();
+  } else if (action.indexOf("manual:") === 0) {
+    var mi = +action.split(":")[1];
+    wrappedSubmitted[mi] = true;
+    if (!wrappedSource[mi]) wrappedSource[mi] = "mano";
+    renderWrappedScores(); renderScorebar();
+  }
+});
 function renderWrapped() {
+  var secrets = wrappedSecretsVisible();
   $("wrapped-grid").innerHTML = players.map(function (p, i) {
     if (i === CLARA) return claraCard(p);
-    var w = p.wrapped;
-    var rankOpts = [[1, "Nº 1 — su artista top"], [2, "Nº 2"], [3, "Nº 3"], [4, "Nº 4"], [5, "Nº 5"], [0, "Fuera del top 5 / no aparece"]]
-      .map(function (o) {
-        return '<option value="' + o[0] + '"' + (w.rank === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
-      }).join("");
+    var w = p.wrapped, r = wrappedReal[i];
+    var locked = wrappedPhase !== "declare";
+    var realLocked = !!wrappedReveals[i];
+    var body = "";
+    if (secrets) {
+      body =
+      '<div class="wrapped-secrets"><h4>🗣️ Lo que declara' +
+        (wrappedSource[i] === "movil" ? " · desde su móvil" : "") + '</h4>' +
+      '<div class="field"><label for="rank-' + i + '">Puesto de Quevedo en su top de artistas</label>' +
+      '<select id="rank-' + i + '" data-wrapped="rank" data-player="' + i + '"' +
+      (locked ? " disabled" : "") + '>' + wrappedRankOptions(w.rank, false, false) + '</select></div>' +
+      '<div class="field"><label for="songrank-' + i + '">Su primera canción de Quevedo en su top de canciones</label>' +
+      '<select id="songrank-' + i + '" data-wrapped="songRank" data-player="' + i + '"' +
+      (locked ? " disabled" : "") + '>' + wrappedRankOptions(w.songRank, true, false) + '</select></div>' +
+      '<div class="field"><label for="song-' + i + '">¿Qué canción es? <span class="hint">(si tiene alguna en su top 5)</span></label>' +
+      '<input type="text" id="song-' + i + '" data-wrapped="song" data-player="' + i +
+      '" value="' + esc(w.song) + '" placeholder="Ej.: Columbia" autocomplete="off"' +
+      (locked ? " disabled" : "") + '></div>' +
+      (!wrappedSubmitted[i] && !locked
+        ? '<div class="btn-row" style="margin:0 0 12px"><button class="btn btn-ghost" data-wrapped-action="manual:' + i + '">Marcar declaración metida a mano</button></div>'
+        : "") +
+      '</div>' +
+      '<div class="wrapped-real"><h4>🔒 Datos reales · solo tú' +
+        (remoteMode ? " · de su captura" : "") + '</h4>' +
+      '<div class="field"><label for="rrank-' + i + '">Puesto real de Quevedo en su top de artistas</label>' +
+      '<select id="rrank-' + i + '" data-wrapped-real="rank" data-player="' + i + '"' +
+      (realLocked ? " disabled" : "") + '>' + wrappedRankOptions(r.rank, false, true) + '</select></div>' +
+      '<div class="field"><label for="rsongrank-' + i + '">Su primera canción real de Quevedo en su top de canciones</label>' +
+      '<select id="rsongrank-' + i + '" data-wrapped-real="songRank" data-player="' + i + '"' +
+      (realLocked ? " disabled" : "") + '>' + wrappedRankOptions(r.songRank, true, true) + '</select></div>' +
+      '<div class="field"><label for="rsong-' + i + '">¿Qué canción es en realidad? <span class="hint">(si tiene alguna en su top 5)</span></label>' +
+      '<input type="text" id="rsong-' + i + '" data-wrapped-real="song" data-player="' + i +
+      '" value="' + esc(r.song) + '" placeholder="Ej.: Columbia" autocomplete="off"' +
+      (realLocked ? " disabled" : "") + '></div></div>' +
+      '<div class="lie-preview" id="wpreview-' + i + '"></div>';
+    } else {
+      body = '<p class="clara-note">Declaración y datos reales ocultos en esta pantalla. ' +
+        'Muéstralos solo cuando nadie mire, desde el control de mentiras de arriba.</p>';
+    }
     return '<div class="card wrapped-card">' +
       '<h3><span class="sb-dot" style="background:' + PLAYER_COLORS[i] + '"></span><span data-name-for="' + i + '">' + esc(p.name) + '</span></h3>' +
-      '<div class="field"><label for="min-' + i + '">Minutos escuchando a Quevedo</label>' +
-      '<input type="number" id="min-' + i + '" min="0" step="10" inputmode="numeric" data-wrapped="minutes" data-player="' + i + '" value="' + w.minutes + '"></div>' +
-      '<div class="field"><label for="rank-' + i + '">Puesto de Quevedo en su top de artistas</label>' +
-      '<select id="rank-' + i + '" data-wrapped="rank" data-player="' + i + '">' + rankOpts + '</select></div>' +
-      '<div class="field"><label for="song-' + i + '">Su canción más escuchada <span class="hint">(opcional, para la foto)</span></label>' +
-      '<input type="text" id="song-' + i + '" data-wrapped="song" data-player="' + i + '" value="' + esc(w.song) + '" placeholder="Ej.: Columbia" autocomplete="off"></div>' +
-      '<div class="field"><label for="top-' + i + '">¿Esa canción es de Quevedo?</label>' +
-      '<select id="top-' + i + '" data-wrapped="topIsQuevedo" data-player="' + i + '">' +
-      '<option value="si"' + (w.topIsQuevedo ? " selected" : "") + '>Sí, es de Quevedo (+5)</option>' +
-      '<option value="no"' + (!w.topIsQuevedo ? " selected" : "") + '>No, es de otro artista</option></select></div>' +
+      '<div class="wc-status" id="wstatus-' + i + '"></div>' + body +
       '<div class="wrapped-points"><span class="pts" id="wpts-' + i + '">0</span><span class="breakdown" id="wbreak-' + i + '"></span></div>' +
       '</div>';
   }).join("");
@@ -2437,10 +2864,14 @@ function renderWrappedScores() {
           ? "de 20 · urna sellada con " + s.votesCast + (s.votesCast === 1 ? " voto" : " votos") + " · al cerrar, el puesto que salga le da los puntos"
           : "de 20 · esperando a que Miguel abra la votación";
     } else {
-      brEl.textContent = "de 20 · minutos " + fmt(s.minPts) + " + puesto " + fmt(s.rankPts) + " + canción top " + fmt(s.songPts);
+      brEl.textContent = "de 20 · artista " + fmt(s.rankPts) + " + canción " + fmt(s.songPts) +
+        (s.penalty ? " · ¡mentiroso! " + fmt(s.penalty) + " de penalización" :
+         wrappedReveals[i] ? " · comprobado: verdad" : " · según su declaración, sin comprobar");
     }
   });
   renderClaraVotePanel();
+  renderWrappedControl();
+  renderWrappedPreviews();
 }
 
 /* ================= Turnos genéricos ================= */
@@ -3148,7 +3579,7 @@ var audioCtx = null;
 
 var METRICS = [
   { label: "Wrapped", max: 20, color: "#0e7fc4", get: function (i) { return wrappedScore(i).total; },
-    penalty: function () { return 0; } },
+    penalty: function (i) { return wrappedPenalty(i); } },
   { label: "Quiz", max: 30, color: "#e63b2e", get: function (i) { return quiz.points[i]; },
     penalty: function (i) { return quiz.penalties[i]; } },
   { label: "Estribillo", max: 20, color: "#f2a900", get: function (i) { return lyrics.points[i]; },
@@ -3248,7 +3679,7 @@ function renderRankList() {
       esc(nameOf(i)) + badge + '</div>' +
       '<div class="metric-bars">' + bars + '</div>' +
       (totalPen < 0
-        ? '<p class="rank-penalties">Penalizaciones por fallos: ' + fmt(totalPen) +
+        ? '<p class="rank-penalties">Penalizaciones: ' + fmt(totalPen) +
           ' puntos en total, ya restados.</p>' : "") +
       '</div>' +
       '<div class="rank-total">' + fmt(disp[i]) + '<small>puntos</small></div></div>';
@@ -3564,6 +3995,17 @@ function confetti() {
     quiz = makeRound(QUIZ); guess = makeGuess(); sound = makeSound();
     lyrics = freshLyrics(lyrics.voteEpoch + 1);
     resetClaraVote();
+    wrappedPhase = "declare";
+    wrappedSubmitted = [false, false, false, false];
+    wrappedSource = ["", "", "", ""];
+    wrappedReal = [null, null, null, null].map(function () {
+      return { rank: null, songRank: null, song: "" };
+    });
+    wrappedReveals = [null, null, null, null];
+    wrappedOverride = [null, null, null, null];
+    wrappedSecretsShown = false;
+    wrappedReopenArmed = false;
+    players.forEach(function (pl) { pl.wrapped = { rank: 0, songRank: 0, song: "" }; });
     ceremonyScript = true;
     scriptPanelShown = false;
     if (typeof renderWrapped === "function") renderWrapped();
@@ -3599,6 +4041,8 @@ var myPeer = null, myConn = null, joinRetries = 0, joinCodeWanted = "";
 var broadcastTimer = null;
 var myClaraVote = 0;
 var myClaraEpoch = 0;
+var myWrappedDeclared = null; /* mi declaración, solo en mi móvil */
+var myWrappedEditing = false;
 var myLyricsVotedEpoch = 0;
 var myGuestName = ""; /* nombre opcional del tribunal: solo lo ve Miguel */
 var nextGuestNo = 1; /* invitados sin nombre, numerados para Miguel */
@@ -3611,6 +4055,21 @@ function peerAvailable() { return typeof Peer !== "undefined"; }
 function connectedFlags() {
   if (remoteMode) return remotePresence.connected.slice();
   return roomConns.map(function (c) { return !!(c && c.open); });
+}
+
+/* Estado público del Wrapped: fase, quién ha declarado (sin los
+   datos) y los veredictos ya revelados. Las declaraciones y los
+   datos reales nunca viajan: viven solo en el mando de Miguel. */
+function wrappedPublic() {
+  return {
+    phase: wrappedPhase,
+    submitted: WRAPPED_PLAYERS.map(function (i) { return !!wrappedSubmitted[i]; }),
+    reveals: wrappedReveals.map(function (v) {
+      return v ? { player: v.player, liar: v.liar, lies: v.lies.slice(),
+                   understated: v.understated, points: v.points,
+                   basePoints: v.basePoints, penalty: v.penalty } : null;
+    })
+  };
 }
 
 /* ---------- Estado que viaja a los móviles (sin spoilers) ---------- */
@@ -3640,7 +4099,8 @@ function buildSnapshot() {
       result: claraPhase === "closed" && claraBallots.length
         ? { puesto: claraMedian(), count: claraBallots.length }
         : null
-    }
+    },
+    wrapped: wrappedPublic()
   };
   if (quiz.turn >= QUIZ.length) {
     snap.quiz = { done: true };
@@ -3704,6 +4164,7 @@ function buildGuestSnapshot(snap) {
     type: "state", screen: snap.screen, names: snap.names,
     scores: [null, null, null, null], penalties: [null, null, null, null],
     connected: snap.connected, clara: snap.clara, flash: null,
+    wrapped: snap.wrapped,
     quiz: { done: false }, lyrics: snap.lyrics,
     guess: { done: false }, sound: { done: false },
     final: { stage: 0, revealed: [], duel: null, gap: null, count: null,
@@ -3724,7 +4185,7 @@ function buildTvSnapshot() {
     screen: snap.screen, names: snap.names, flash: snap.flash,
     scores: snap.scores, penalties: snap.penalties, connected: snap.connected,
     guests: guestCount(),
-    wrapped: [null, null, null, null], /* sellado: no viaja a la tele */
+    wrapped: snap.wrapped, /* solo fase, declaraciones hechas y veredictos revelados */
     clara: {
       phase: claraPhase, epoch: claraEpoch,
       result: claraPhase === "closed" && claraBallots.length
@@ -3973,6 +4434,32 @@ function applyPlayerIntent(player, token, msg, conn, voter) {
         raceBuzz(sound, player)) {
       renderSound();
     }
+  } else if (msg.type === "wrapped-declare") {
+    /* Declaración privada: solo la ve Miguel en su mando. No viaja
+       de vuelta a ningún móvil ni a la tele. */
+    if (WRAPPED_PLAYERS.indexOf(player) >= 0 && wrappedPhase === "declare" &&
+        currentScreen === "wrapped") {
+      var dRank = parseInt(msg.rank, 10), dSongRank = parseInt(msg.songRank, 10);
+      if (dRank >= 0 && dRank <= 5 && dSongRank >= 0 && dSongRank <= 5) {
+        players[player].wrapped = {
+          rank: dRank, songRank: dSongRank,
+          song: typeof msg.song === "string" ? msg.song.trim().slice(0, 60) : ""
+        };
+        wrappedSubmitted[player] = true;
+        wrappedSource[player] = "movil";
+        /* Refresca los campos del mando sin pisar lo que Miguel
+           esté escribiendo en ese momento. */
+        [["rank-", dRank], ["songrank-", dSongRank]].forEach(function (pair) {
+          var input = $(pair[0] + player);
+          if (input && document.activeElement !== input) input.value = String(pair[1]);
+        });
+        var songInput = $("song-" + player);
+        if (songInput && document.activeElement !== songInput) {
+          songInput.value = players[player].wrapped.song;
+        }
+        renderWrappedScores(); renderScorebar();
+      }
+    }
   } else if (msg.type === "clara-vote") {
     /* El desglose solo lo ve Miguel: aquí se guarda quién votó qué
        (concursante con nombre; invitado con su nombre opcional o
@@ -4108,6 +4595,8 @@ function waitingSnapshot() {
     scores: [null, null, null, null], penalties: [null, null, null, null],
     connected: roomConns.map(function (c) { return !!(c && c.open); }),
     clara: { phase: "idle", epoch: 0, result: null },
+    wrapped: { phase: "declare", submitted: [false, false, false],
+               reveals: [null, null, null, null] },
     quiz: { done: false },
     lyrics: { done: false, votePhase: "idle", voteEpoch: 0, last: null },
     guess: { done: false }, sound: { done: false },
@@ -4346,6 +4835,7 @@ function leavePlayerMode() {
   if (myPeer) { try { myPeer.destroy(); } catch (e) {} myPeer = null; }
   playerMode = false; myPlayer = -1; remoteState = null; remoteScores = null; remotePenalties = null;
   lastFinalStageSeen = -1; myClaraVote = 0; myLyricsVotedEpoch = 0; myGuestName = "";
+  myWrappedDeclared = null; myWrappedEditing = false;
   showRoleGate();
 }
 
@@ -4371,7 +4861,7 @@ function enterRemoteMode() {
   $("room-create").hidden = true;
   $("room-close").hidden = true;
   $("room-join-col").hidden = true;
-  renderPresence(); renderScorebar(); renderSteps(); renderScript();
+  renderPresence(); renderScorebar(); renderSteps(); renderScript(); renderWrapped();
   window.scrollTo({ top: 0 });
 }
 function leaveRemoteMode() {
@@ -4410,6 +4900,7 @@ function joinRoom(code, identity, remoteKeyGiven, guestName) {
   joinRetries = 0;
   myGuestName = identity === TRIBUNAL ? cleanGuestName(guestName) : "";
   myClaraVote = 0; myLyricsVotedEpoch = 0;
+  myWrappedDeclared = null; myWrappedEditing = false;
   if (identity === REMOTE) {
     myRemoteKey = (remoteKeyGiven || "").trim().toUpperCase();
     if (!myRemoteKey) {
@@ -4568,6 +5059,63 @@ function wireClaraBallot(body, epoch) {
     });
   });
 }
+function wrappedDeclareFormHtml() {
+  var d = myWrappedDeclared || { rank: null, songRank: null, song: "" };
+  return '<div class="card player-card" style="text-align:left">' +
+    '<p class="question" style="text-align:center">🎧 Declara tu Wrapped</p>' +
+    '<p class="muted" style="text-align:center">' + WRAPPED_SHORT +
+    '<br><br>Solo Miguel ve tu declaración en su mando. Los demás no ven tus datos.</p>' +
+    '<div class="field" style="margin-top:16px"><label for="pw-rank">Puesto de Quevedo en tu top de artistas</label>' +
+    '<select id="pw-rank">' + wrappedRankOptions(d.rank, false, true) + '</select></div>' +
+    '<div class="field"><label for="pw-songrank">Tu primera canción de Quevedo en tu top de canciones</label>' +
+    '<select id="pw-songrank">' + wrappedRankOptions(d.songRank, true, true) + '</select></div>' +
+    '<div class="field"><label for="pw-song">¿Qué canción es? <span class="hint">(si tienes alguna de Quevedo en tu top 5)</span></label>' +
+    '<input type="text" id="pw-song" value="' + esc(d.song) +
+    '" placeholder="Ej.: Columbia" autocomplete="off" maxlength="60"></div>' +
+    '<button class="btn btn-primary" id="pw-submit" style="width:100%">Enviar mi declaración</button>' +
+    '<p class="small" id="pw-error" style="margin-top:10px;color:var(--bad);font-weight:800" aria-live="polite"></p></div>';
+}
+function wireWrappedDeclareForm(body) {
+  var btn = body.querySelector("#pw-submit");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var rank = body.querySelector("#pw-rank").value;
+    var songRank = body.querySelector("#pw-songrank").value;
+    var song = body.querySelector("#pw-song").value.trim();
+    var err = body.querySelector("#pw-error");
+    if (rank === "" || songRank === "") {
+      err.textContent = "Elige los dos puestos: el de Quevedo en artistas y el de tu primera canción suya. Si no aparece en tu top 5, marca esa opción.";
+      return;
+    }
+    if (+songRank > 0 && !song) {
+      err.textContent = "Has dicho que tienes una canción de Quevedo en tu top 5: escribe qué canción es.";
+      return;
+    }
+    myWrappedDeclared = { rank: +rank, songRank: +songRank, song: song };
+    myWrappedEditing = false;
+    sendToPresenter({ type: "wrapped-declare", rank: +rank,
+                      songRank: +songRank, song: song });
+    vibrate(40);
+    body.innerHTML = playerWaiting("Declaración registrada 🎧",
+      "Ya está en el mando de Miguel. Nadie más ve tus datos. " +
+      "Si te has equivocado, podrás corregirla hasta que Miguel cierre las declaraciones.");
+  });
+}
+function wrappedDeclaredSummaryHtml() {
+  var d = myWrappedDeclared;
+  var mine = d
+    ? "Declaraste: Quevedo <strong>" + wrappedRankLabel(d.rank) +
+      "</strong> en tu top de artistas y tu primera canción suya, <strong>" +
+      wrappedRankLabel(d.songRank, true) + "</strong>" +
+      (d.song ? " («" + esc(d.song) + "»)" : "") + ".<br><br>"
+    : "";
+  return '<div class="card player-card"><p class="question">Declaración registrada 🎧</p>' +
+    '<p class="muted">' + mine +
+    "Solo Miguel ve tus datos en su mando; los demás, no. " +
+    "Puedes corregirla hasta que Miguel cierre las declaraciones.</p>" +
+    '<div class="btn-row" style="justify-content:center">' +
+    '<button class="btn btn-ghost" id="pw-edit">Corregir mi declaración</button></div></div>';
+}
 function lyricsBallotHtml(l) {
   var singer = nameOf(l.player);
   return '<div class="card player-card"><p class="question">🗳️ Vota la actuación de ' +
@@ -4653,6 +5201,10 @@ function renderPlayerState() {
     } else if (st.screen === "letras" && tl.done) {
       body.innerHTML = playerWaiting("Estribillos terminados 🗳️",
         "Gracias por votar. Tu trabajo de tribunal ha terminado: a seguir la fiesta.");
+    } else if (st.wrapped && st.wrapped.phase !== "declare") {
+      body.innerHTML = '<div class="card player-card"><p class="question">Comprobación del Wrapped 🔍</p>' +
+        '<p class="muted">Mira la tele: Miguel comprueba uno a uno si cada uno dijo la verdad.</p>' +
+        wrappedVerdictsHtml(st.wrapped.reveals, function (i) { return nameOf(i); }) + '</div>';
     } else if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
         "El puesto que ha salido para Clara es el <strong>" + fmt(clara.result.puesto) + "º</strong>, de " +
@@ -4694,17 +5246,47 @@ function renderPlayerState() {
     return;
   }
   if (st.screen === "wrapped") {
+    var wp = st.wrapped || { phase: "declare", submitted: [], reveals: [] };
+    var verdicts = wrappedVerdictsHtml(wp.reveals, function (i) { return nameOf(i); });
+    if (wp.phase !== "declare") {
+      myWrappedEditing = false;
+      body.innerHTML = '<div class="card player-card"><p class="question">' +
+        (wp.phase === "done" ? "Comprobación terminada 🔍" : "Comprobación en curso 🔍") +
+        '</p><p class="muted">Declaraciones cerradas. Mira la tele: Miguel comprueba ' +
+        'uno a uno si cada uno dijo la verdad. Quien mintiera, señalado, puntos ' +
+        'recalculados con los datos reales y −5.</p>' + verdicts + '</div>';
+      return;
+    }
+    if (me !== CLARA) {
+      var mySubmitted = wp.submitted[WRAPPED_PLAYERS.indexOf(me)];
+      if (!mySubmitted || myWrappedEditing) {
+        body.innerHTML = wrappedDeclareFormHtml();
+        wireWrappedDeclareForm(body);
+      } else {
+        body.innerHTML = wrappedDeclaredSummaryHtml() +
+          (clara.phase === "closed" && clara.result
+            ? '<div class="card player-card" style="margin-top:16px"><p class="question">Urna cerrada 🗳️</p>' +
+              '<p class="muted">El puesto que ha salido para Clara es el <strong>' +
+              fmt(clara.result.puesto) + 'º</strong>, de ' + clara.result.count +
+              (clara.result.count === 1 ? " voto" : " votos") +
+              '. Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final.</p></div>'
+            : "");
+        var editBtn = body.querySelector("#pw-edit");
+        if (editBtn) editBtn.addEventListener("click", function () {
+          myWrappedEditing = true;
+          renderPlayerState();
+        });
+      }
+      return;
+    }
     if (clara.phase === "closed" && clara.result) {
       body.innerHTML = playerWaiting("Urna cerrada 🗳️",
         "El puesto que ha salido para Clara es el <strong>" + fmt(clara.result.puesto) + "º</strong>, de " +
         clara.result.count + (clara.result.count === 1 ? " voto" : " votos") +
-        "). Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Sin desglose en la tele ni en los móviles.");
-    } else if (me === CLARA) {
+        ". Sus puntos quedan sellados: solo los ve Miguel hasta la ceremonia final. Sin desglose en la tele ni en los móviles.");
+    } else {
       body.innerHTML = playerWaiting("Defiende tu puesto, Clara",
         WRAPPED_SHORT + "<br><br>Tienes 30 segundos para defender tu puesto. Después, todos votarán desde sus móviles, invitados incluidos.");
-    } else {
-      body.innerHTML = playerWaiting("Tribunal, a la espera 🗳️",
-        WRAPPED_SHORT + "<br><br>Clara defiende su puesto y Miguel abrirá la votación. Tu papeleta aparecerá aquí.");
     }
     return;
   }
@@ -5092,22 +5674,50 @@ function renderTv() {
       '</div>' + (art ? art.outerHTML : "") + '</div>' +
       '<div class="setlist" style="margin-top:22px" aria-hidden="true"><span>Quédate</span><i>✦</i><span>Columbia</span><i>✦</i><span>Playa del Inglés</span><i>✦</i><span>Vista al mar</span><i>✦</i><span>Cayó la noche</span><i>✦</i><span>Punto G</span><i>✦</i><span>Sin señal</span><i>✦</i><span>Buenas</span></div>';
   } else if (st.screen === "wrapped") {
+    var wp = st.wrapped || { phase: "declare", submitted: [], reveals: [] };
     var claraTxt = st.clara.phase === "open"
-      ? WRAPPED_SHORT + " 🗳️ Urna abierta: votad desde vuestros móviles. Aquí solo saldrá el puesto resultante y cuántos votaron, sin desglose."
+      ? "🗳️ Urna abierta: votad el puesto de Clara desde vuestros móviles. Aquí solo saldrá el puesto resultante y cuántos votaron, sin desglose."
       : st.clara.phase === "closed" && st.clara.result
         ? "🗳️ Urna cerrada. El puesto que ha salido para Clara es el " + fmt(st.clara.result.puesto) +
           "º, de " + st.clara.result.count + (st.clara.result.count === 1 ? " voto" : " votos") +
           ", y ese puesto le da los puntos. Los puntos quedan sellados: solo los ve Miguel."
-        : WRAPPED_SHORT + " Clara defiende su puesto y después se abre la votación.";
+        : "Clara no tiene Premium: defiende su puesto 30 segundos y después se abre la votación.";
+    var headTxt, extra = "";
+    if (wp.phase === "declare") {
+      headTxt = WRAPPED_SHORT + " " + claraTxt;
+    } else {
+      headTxt = (wp.phase === "done"
+        ? "Comprobación terminada. "
+        : "🔍 Comprobación: uno a uno, ¿verdad o mentira? ") +
+        "Quien mintiera queda señalado, se le recalculan los puntos con los datos reales y pierde 5 más. " +
+        claraTxt;
+      extra = wrappedVerdictsHtml(wp.reveals, function (i) { return tvName(i); });
+    }
     html = '<div class="screen-head"><span class="weight-tag">Prueba 1 · 20 puntos</span>' +
-      '<h2>Spotify Wrapped</h2><p>' + claraTxt + '</p></div>' +
+      '<h2>Spotify Wrapped</h2><p>' + headTxt + '</p></div>' +
       '<div class="tv-wrapped-grid">' + [0, 1, 2, 3].map(function (i) {
+        var status;
+        if (i === CLARA) {
+          status = '<span class="badge-nopremium">Sin Premium · vota el tribunal</span>' +
+            '<div class="tv-w-status">' +
+            (st.clara.phase === "closed" && st.clara.result
+              ? "Puesto que ha salido: " + fmt(st.clara.result.puesto) + "º"
+              : st.clara.phase === "open" ? "🗳️ Votando su puesto…" : "Defiende su puesto") +
+            '</div>';
+        } else {
+          var v = wp.reveals[i];
+          var submitted = wp.submitted[WRAPPED_PLAYERS.indexOf(i)];
+          status = '<div class="tv-w-status">' +
+            (v ? (v.liar ? "✕ ¡MENTIROSO! −5" : "✓ VERDAD")
+               : wp.phase !== "declare" ? "🔍 Sin comprobar todavía"
+               : submitted ? "✓ Declaración registrada" : "Esperando su declaración…") +
+            '</div>';
+        }
         return '<div class="tv-wrapped-card" style="border-top:12px solid ' + PLAYER_COLORS[i] + '">' +
-          '<div class="tv-w-name">' + esc(tvName(i)) + '</div>' +
-          (i === CLARA ? '<span class="badge-nopremium">Sin Premium · vota el tribunal</span>' : "") +
+          '<div class="tv-w-name">' + esc(tvName(i)) + '</div>' + status +
           '<div class="tv-w-pts">🔒</div>' +
           '<p class="muted">puntos sellados · solo los ve Miguel</p></div>';
-      }).join("") + '</div>';
+      }).join("") + '</div>' + extra;
   } else if (st.screen === "quiz") {
     var q = st.quiz;
     if (q.done) {
@@ -5300,7 +5910,7 @@ function renderTvFinal(st) {
       return '<div class="card rank-card"><div class="rank-pos">' + (r.pos + 1) + 'º</div>' +
         '<div><div class="rank-name"><span class="sb-dot" style="background:' + PLAYER_COLORS[r.player] + '"></span>' +
         esc(tvName(r.player)) + badge + '</div><div class="metric-bars">' + bars + '</div>' +
-        (r.penalties < 0 ? '<p class="rank-penalties">Penalizaciones por fallos: ' + fmt(r.penalties) +
+        (r.penalties < 0 ? '<p class="rank-penalties">Penalizaciones: ' + fmt(r.penalties) +
           ' puntos en total, ya restados.</p>' : "") + '</div>' +
         '<div class="rank-total">' + fmt(r.total) + '<small>puntos</small></div></div>';
     }).join("");
@@ -5388,7 +5998,8 @@ function enterAllInOne() {
   $("page-footer").hidden = false;
   $("room-create").hidden = false;
   $("room-join-col").hidden = false;
-  renderScorebar(); renderSteps(); renderPresence(); renderScript();
+  wrappedSecretsShown = false;
+  renderScorebar(); renderSteps(); renderPresence(); renderScript(); renderWrapped();
   window.scrollTo({ top: 0 });
 }
 function enterTvMode() {
